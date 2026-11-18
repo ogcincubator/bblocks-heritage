@@ -8,8 +8,7 @@
   "dateOfLastChange": "2026-07-16",
   "sources": [
     { "title": "CIDOC-CRM E25 Man-Made Feature", "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E25" },
-    { "title": "Getty Art & Architecture Thesaurus", "link": "https://www.getty.edu/research/tools/vocabularies/aat/" },
-    { "title": "HERITALISE D8.2 CRRS-005", "link": "https://heritalise-eccch.eu/" }
+    { "title": "Getty Art & Architecture Thesaurus", "link": "https://www.getty.edu/research/tools/vocabularies/aat/" }
   ],
   "tags": ["heritage", "cidoc-crm", "surface", "material", "conservation"],
   "group": "Conservation"

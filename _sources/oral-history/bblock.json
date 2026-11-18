@@ -20,8 +20,15 @@
       "link": "https://schema.org/AudioObject"
     },
     {
-      "title": "HERITALISE D8.2 HM-07 (Audiovisual Media / Oral Histories)",
-      "link": "https://heritalise-eccch.eu/"
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    }
+  ],
+  "links": [
+    {
+      "title": "ECHOES project (ECCCH)",
+      "href": "https://www.echoes-eccch.eu/",
+      "rel": "related"
     }
   ],
   "tags": [

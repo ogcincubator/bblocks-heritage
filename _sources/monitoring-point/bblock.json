@@ -11,8 +11,7 @@
   ],
   "sources": [
     { "title": "W3C/OGC SOSA Sensor", "link": "https://www.w3.org/TR/vocab-ssn/#SOSASensor" },
-    { "title": "CRMdig D8 Digital Device (v5.0)", "link": "https://www.cidoc-crm.org/extensions/crmdig/" },
-    { "title": "HERITALISE D8.2 REQ-009", "link": "https://heritalise-eccch.eu/" }
+    { "title": "CRMdig D8 Digital Device (v5.0)", "link": "https://www.cidoc-crm.org/extensions/crmdig/" }
   ],
   "tags": ["heritage", "cidoc-crm", "sosa", "ssn", "monitoring", "sensor"],
   "group": "Monitoring",

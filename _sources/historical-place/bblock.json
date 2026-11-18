@@ -8,8 +8,7 @@
   "dateOfLastChange": "2026-07-16",
   "sources": [
     { "title": "CIDOC-CRM E53 Place", "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E53" },
-    { "title": "CIDOC-CRM P89 falls within", "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#P89" },
-    { "title": "HERITALISE D8.2 CRRS-015", "link": "https://heritalise-eccch.eu/" }
+    { "title": "CIDOC-CRM P89 falls within", "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#P89" }
   ],
   "tags": ["heritage", "cidoc-crm", "place", "historical", "spatial"],
   "group": "Place profiles",

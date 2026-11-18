@@ -12,7 +12,10 @@
   "sources": [
     { "title": "CRMdig D1 Digital Object / D7 Digital Machine Event (v5.0)", "link": "https://www.cidoc-crm.org/extensions/crmdig/" },
     { "title": "DCAT Data Catalog Vocabulary v3", "link": "https://www.w3.org/TR/vocab-dcat-3/" },
-    { "title": "HERITALISE D8.2 REQ-007 (Survey Dataset)", "link": "https://heritalise-eccch.eu/" }
+    { "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)", "link": "https://zenodo.org/records/20445938" }
+  ],
+  "links": [
+    { "title": "ECHOES project (ECCCH)", "href": "https://www.echoes-eccch.eu/", "rel": "related" }
   ],
   "tags": ["heritage", "cidoc-crm", "crmdig", "survey", "dataset", "dcat", "point-cloud", "photogrammetry"],
   "group": "Survey & Documentation",

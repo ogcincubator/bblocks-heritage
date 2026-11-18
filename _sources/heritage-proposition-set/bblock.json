@@ -13,6 +13,9 @@
     { "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)", "link": "https://zenodo.org/records/20445938" },
     { "title": "HDTO live ontology page", "link": "https://isl.ics.forth.gr/ontology/echoes/html/HDT_v1.1.html" }
   ],
+  "links": [
+    { "title": "ECHOES project (ECCCH)", "href": "https://www.echoes-eccch.eu/", "rel": "related" }
+  ],
   "tags": ["heritage", "hdto", "digital-twin", "echoes", "eccch"],
   "group": "HDTO digital twin infrastructure",
   "seeAlso": [

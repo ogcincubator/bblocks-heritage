@@ -9,8 +9,7 @@
   "sources": [
     { "title": "W3C/OGC SOSA ObservableProperty", "link": "https://www.w3.org/TR/vocab-ssn/#SOSAObservableProperty" },
     { "title": "QUDT Quantities, Units, Dimensions and Types", "link": "https://qudt.org/" },
-    { "title": "CIDOC-CRM E55 Type", "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E55" },
-    { "title": "HERITALISE D8.2 CRRS-011", "link": "https://heritalise-eccch.eu/" }
+    { "title": "CIDOC-CRM E55 Type", "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E55" }
   ],
   "tags": ["heritage", "sosa", "qudt", "monitoring", "threshold", "conservation"],
   "group": "Monitoring"

@@ -12,7 +12,10 @@
   "sources": [
     { "title": "CRMdig D9 Data Object / D10 Software Execution (v5.0)", "link": "https://www.cidoc-crm.org/extensions/crmdig/" },
     { "title": "PROV-O: The PROV Ontology", "link": "https://www.w3.org/TR/prov-o/" },
-    { "title": "HERITALISE D8.2 CRRS-008 (Derived Survey / QA Product)", "link": "https://heritalise-eccch.eu/" }
+    { "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)", "link": "https://zenodo.org/records/20445938" }
+  ],
+  "links": [
+    { "title": "ECHOES project (ECCCH)", "href": "https://www.echoes-eccch.eu/", "rel": "related" }
   ],
   "tags": ["heritage", "cidoc-crm", "crmdig", "survey", "derived", "processing", "mesh", "prov"],
   "group": "Survey & Documentation",

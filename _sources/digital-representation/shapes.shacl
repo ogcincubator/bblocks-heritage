@@ -28,8 +28,7 @@
     sh:property [
         sh:path crm:P129_is_about ;
         sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:message "crmdig:D9_Data_Object instances must carry crm:P129_is_about" ;
+        sh:message "crm:P129_is_about (isAbout), when present, must be an IRI" ;
     ] .
 <#HC5DigitalRepresentationShape>
     a sh:NodeShape ;
@@ -37,6 +36,5 @@
     sh:property [
         sh:path crm:P129_is_about ;
         sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:message "hdto:HC5_Digital_Representation instances must carry crm:P129_is_about (what the asset represents)" ;
+        sh:message "crm:P129_is_about (what the asset represents), when present, must be an IRI" ;
     ] .

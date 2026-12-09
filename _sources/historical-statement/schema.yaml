@@ -12,7 +12,6 @@ required:
   - type
   - statementType
   - sourceRecord
-  - reviewer
   - confidence
 properties:
   id:
@@ -95,12 +94,13 @@ properties:
     format: uri
     description: >-
       URI of the person or organisation who extracted and reviewed this statement
-      (prov:wasAttributedTo). Required.
+      (prov:wasAttributedTo). Optional: absent for statements that have not been reviewed yet.
   confidence:
     type: string
     description: >-
       Qualitative confidence level assigned by the reviewer, e.g. "certain", "probable",
-      "possible", "speculative". Required.
+      "possible", "speculative". Required: use "unconfirmed" when no reviewer has assessed the
+      statement yet.
   datePeriod:
     type: string
     description: >-

@@ -43,11 +43,12 @@ allOf:
               is historical crosswalk rather than spatial containment.
           mappingConfidence:
             type: string
-            enum: [confirmed, probable, approximate, uncertain]
+            enum: [confirmed, probable, approximate, uncertain, unconfirmed]
             description: >-
               Confidence level of the crosswalk between this historical place and its
               current equivalent: confirmed (identical boundary documented), probable
               (strong archival evidence), approximate (partial overlap), uncertain
-              (speculative). Maps to crm:P3_has_note.
+              (speculative), unconfirmed (a candidate link proposed but not yet assessed by a
+              specialist; unlike uncertain, no judgement has been made). Maps to crm:P3_has_note.
         required:
           - mappingConfidence

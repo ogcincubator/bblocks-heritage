@@ -43,6 +43,7 @@ allOf:
           - type: object
             required:
               - choType
+              - isAbout
             properties:
               choType:
                 type: string

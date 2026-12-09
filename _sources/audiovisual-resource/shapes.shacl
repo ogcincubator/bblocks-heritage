@@ -11,6 +11,5 @@
     sh:property [
         sh:path crm:P129_is_about ;
         sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:message "hdto:HC7_Digital_Audiovisual_Object instances must carry crm:P129_is_about" ;
+        sh:message "crm:P129_is_about, when present, must be an IRI" ;
     ] .

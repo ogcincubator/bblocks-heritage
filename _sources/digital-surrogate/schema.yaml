@@ -9,6 +9,7 @@ allOf:
   - $ref: bblocks://ogc.heritage.digital-representation
   - type: object
     required:
+      - isAbout
       - type
       - wasDerivedFrom
       - digitisationEvent

@@ -22,7 +22,7 @@ renamed E22 from "Man-Made Object" to "Human-Made Object", and the IRI is now
 incorporates biological material (its own example is a Victorian butterfly frame) to be typed as
 both E20 and E22; `type` selects a single class here, so such items are typed by their dominant
 nature (a taxidermy mount is a `NaturalSpecimen`, a mounted-specimen display case a `HumanMadeObject`).
-It is deliberately minimal: identity (`identifier`, `title`), typing and material via Getty AAT
+It is deliberately minimal: identity (`identifier`, `title`, optional `alternativeIdentifiers` and `alternativeTitles`), typing and material via Getty AAT
 URIs, current location, and an optional persistent identifier. Everything else attaches to it by
 reference:
 

@@ -22,6 +22,5 @@
     sh:property [
         sh:path prov:wasAttributedTo ;
         sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:message "reviewer (prov:wasAttributedTo) must be present and an IRI." ;
+        sh:message "reviewer (prov:wasAttributedTo), when present, must be an IRI." ;
     ] .

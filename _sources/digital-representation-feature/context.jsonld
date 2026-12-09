@@ -10,6 +10,10 @@
       "@id": "crm:P129_is_about",
       "@type": "@id"
     },
+    "archivalContext": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    },
     "mediaType": "dct:format",
     "persistentIdentifier": "crm:P1_is_identified_by",
     "url": {

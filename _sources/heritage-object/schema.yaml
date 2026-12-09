@@ -16,7 +16,34 @@ $defs:
         description: A local catalogue or inventory number (CIDOC-CRM P1_is_identified_by).
       title:
         type: string
-        description: A human-readable title or name for the object (CIDOC-CRM P102_has_title).
+        description: >-
+          A human-readable title or name for the object (CIDOC-CRM P102_has_title). Required: when
+          no name is recorded, use the identifier or code as the label rather than an invented
+          placeholder.
+      alternativeIdentifiers:
+        type: array
+        description: >-
+          Further identifiers of the same object (formal code, legacy or source codes), as strings
+          (CIDOC-CRM P1_is_identified_by). Keep codes as text: leading zeros are significant.
+        items:
+          type: string
+          minLength: 1
+      alternativeTitles:
+        type: array
+        description: >-
+          Further titles or names, each with an optional BCP 47 language tag, for objects known under
+          several names (CIDOC-CRM P102_has_title).
+        items:
+          type: object
+          required:
+            - value
+          properties:
+            value:
+              type: string
+              minLength: 1
+            language:
+              type: string
+              description: BCP 47 language tag, e.g. "it" or "en".
       description:
         type: string
         description: Free-text description or curatorial note (CIDOC-CRM P3_has_note).

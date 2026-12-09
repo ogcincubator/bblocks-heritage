@@ -2,8 +2,10 @@
 @prefix sh:  <http://www.w3.org/ns/shacl#> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 
-# type: "SourceCarrier" maps via context to crm:E31_Document,
-# enabling sh:targetClass here.
+# type: "SourceCarrier" maps via context to crm:E31_Document, enabling sh:targetClass here.
+# carrierType is optional: archive indexes often register a source before its carrier type is
+# known, and a placeholder would misstate the record. When present it must be an IRI (a Getty AAT
+# URI). The title is required; when a source has none, use its identifier as the label.
 <#SourceCarrierShape>
     a sh:NodeShape ;
     sh:targetClass crm:E31_Document ;
@@ -13,9 +15,8 @@
         [
             sh:property [
                 sh:path crm:P2_has_type ;
-                sh:minCount 1 ;
                 sh:nodeKind sh:IRI ;
-                sh:message "carrierType is required and must be a Getty AAT URI identifying the physical carrier type." ;
+                sh:message "carrierType, when present, must be a URI (a Getty AAT concept identifying the physical carrier type)." ;
             ] ;
             sh:property [
                 sh:path crm:P102_has_title ;

@@ -23,6 +23,18 @@
       "@container": "@set"
     },
     "title": "crm:P102_has_title",
+    "alternativeIdentifiers": {
+      "@id": "crm:P1_is_identified_by",
+      "@container": "@set"
+    },
+    "alternativeTitles": {
+      "@id": "crm:P102_has_title",
+      "@container": "@set",
+      "@context": {
+        "value": "@value",
+        "language": "@language"
+      }
+    },
     "description": "crm:P3_has_note",
     "objectType": {
       "@id": "crm:P2_has_type",

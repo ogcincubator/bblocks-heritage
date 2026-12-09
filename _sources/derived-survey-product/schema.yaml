@@ -10,6 +10,7 @@ allOf:
   - $ref: bblocks://ogc.heritage.digital-representation
   - type: object
     required:
+      - isAbout
       - type
       - title
       - parentDataset

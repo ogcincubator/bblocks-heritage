@@ -20,8 +20,8 @@ OA `oa:hasBody` / `oa:SpecificResource` pattern.
 | `describedObject` | `crm:P140_assigned_attribute_to` | URI of the heritage entity described |
 | `sourceRecord` | `crm:P16_used_specific_object` | URI → source-carrier or digital-surrogate |
 | `evidenceLocator` | `oa:hasBody` | W3C OA SpecificResource; `@type: @json` |
-| `reviewer` | `prov:wasAttributedTo` | URI of the person/org who extracted the statement |
-| `confidence` | `crm:P3_has_note` | Qualitative confidence label |
+| `reviewer` | `prov:wasAttributedTo` | URI of the person/org who extracted the statement (optional: unreviewed statements have none) |
+| `confidence` | `crm:P3_has_note` | Qualitative confidence label; `unconfirmed` when not yet assessed |
 | `datePeriod` | `crm:P4_has_time-span` | Period the statement pertains to |
 
 ## Inner `statement` sub-object (E33 Linguistic Object)

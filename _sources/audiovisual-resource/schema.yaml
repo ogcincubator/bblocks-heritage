@@ -4,7 +4,7 @@ description: >-
   An audio or video resource documenting or interpreting a heritage entity: a recorded story, a
   documentary, drone footage, an art film, a narrated video loop. Profiles
   digital-representation and fixes its HDTO co-type to HC7 Digital Audiovisual Object. The
-  media type must be audio/* or video/*; duration, language, transcript, creator and rights are
+  media type must be audio/*, video/* or image/*; duration, language, transcript, creator and rights are
   optional. Interviews with consent handling are the oral-history profile of this block.
 x-jsonld-context: context.jsonld
 allOf:
@@ -20,10 +20,11 @@ allOf:
           of HC5 per D7.1).
       mediaType:
         type: string
-        pattern: "^(audio|video)/"
+        pattern: "^(audio|video|image)/"
         description: >-
           IANA media type of the recording file (dct:format), e.g. "audio/mp4", "audio/mpeg",
-          "video/mp4". Must be an audio/* or video/* type.
+          "video/mp4", or "image/jpeg" for a photograph (HC7 covers photos, video and other
+          audiovisual captures). Must be an audio/*, video/* or image/* type.
       title:
         type: string
         description: Human-readable title of the resource (dct:title).

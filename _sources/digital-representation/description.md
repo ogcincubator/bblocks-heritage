@@ -5,7 +5,7 @@ represents or documents a heritage object, modelled as a CIDOC-CRM `E73_Informat
 
 Like `actor` and `event`, this block profiles a PROV-O class: a `DigitalRepresentation` *is* a
 PROV-O `Entity`, so its provenance chain (`wasAttributedTo`, `wasGeneratedBy`, `wasDerivedFrom`)
-comes for free from `ogc.ogc-utils.prov-entity`. This block adds `isAbout` (a required link back
+comes for free from `ogc.ogc-utils.prov-entity`. This block adds `isAbout` (an optional link back
 to the [`heritage-object`](../heritage-object) it represents), `mediaType` and an optional
 `persistentIdentifier`.
 

@@ -1,9 +1,9 @@
 ## Heritage Audiovisual Resource
 
-An audio or video resource about a heritage entity: a recorded story, a documentary, drone
+An audio, video or image (photograph) resource about a heritage entity: a recorded story, a documentary, drone
 footage, an art film, a narrated video loop. It is a profile of
 [`digital-representation`](../digital-representation) that fixes the HDTO co-type to
-**HC7 Digital Audiovisual Object** and requires an `audio/*` or `video/*` media type.
+**HC7 Digital Audiovisual Object** and requires an `audio/*`, `video/*` or `image/*` media type.
 
 Optional properties: `title`, `language`, `duration`, `transcriptUri`, `creator`, `contributor`,
 `rights`. Provenance (`wasAttributedTo`, `wasGeneratedBy`, `wasDerivedFrom`) is inherited from

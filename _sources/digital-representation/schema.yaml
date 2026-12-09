@@ -18,7 +18,17 @@ $defs:
         format: uri
         description: >-
           URI of the heritage object (or other CRM entity) this digital asset represents or
-          documents (CIDOC-CRM P129_is_about).
+          documents (CIDOC-CRM P129_is_about). Optional on the base block (HDTO does not require
+          HP22), so that assets whose subject is not yet established can be exchanged without
+          asserting one; profiles that need it (surrogates, 3D models, ...) require it themselves.
+      archivalContext:
+        type: string
+        format: uri
+        description: >-
+          URI of the place, collection or other record under which this asset is filed or catalogued
+          in an archive (dct:relation). Deliberately weak: it records archival association only, and
+          asserts neither that the asset depicts the context nor that it is about it (use `isAbout`
+          for that).
       mediaType:
         type: string
         description: >-
@@ -55,7 +65,6 @@ $defs:
           or one of HC5's own HDTO subclasses HC7/HC8, which `audiovisual-resource`/`three-d-model`
           narrow to via their own fixed `const`.
     required:
-      - isAbout
       - crmdigType
       - hdtoType
 allOf:

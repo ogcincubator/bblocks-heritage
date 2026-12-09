@@ -25,7 +25,7 @@ source, its crosswalk to a current space or place, and the confidence of that ma
 | `datePeriod` | no* | `crm:P4_has_time-span` | Period or date range when this name was in use |
 | `historicalSource` | no* | `crm:P70i_is_documented_in` (@id) | Source carrier or surrogate URI |
 | `currentEquivalent` | no | `crm:P89_falls_within` (@id) | Contemporary space or place URI |
-| `mappingConfidence` | yes | `crm:P3_has_note` | `confirmed`, `probable`, `approximate`, `uncertain` |
+| `mappingConfidence` | yes | `crm:P3_has_note` | `confirmed`, `probable`, `approximate`, `uncertain`, `unconfirmed` |
 
 \* `datePeriod` or `historicalSource` (or both) should be provided to support archival crosswalk traceability.
 
@@ -37,6 +37,12 @@ source, its crosswalk to a current space or place, and the confidence of that ma
   in the authoring intent.
 - `mappingConfidence` maps to `crm:P3_has_note` with a literal value. Enum values follow a
   scale from archivally confirmed identity to speculative association.
+- `unconfirmed` is not a point on that scale: it marks a candidate crosswalk nobody has assessed yet
+  (for example a link proposed by an automated or structural review and awaiting specialist
+  identity review), whereas `uncertain` means someone assessed it and judged it weak. It records a
+  review state inside a confidence field, which was chosen as the cheap option; add a separate review
+  status if the distinction ever needs more than this. The link is still emitted as
+  `crm:P89_falls_within`, so consumers must read the confidence next to it.
 - SHACL targets `sh:targetSubjectsOf crm:P4_has_time-span` to avoid a class-based target
   (JSON-FG Feature produces `geojson:Feature`, not `crm:E53_Place`, after uplift). The shape
   only checks IRI validity on optional links; required fields are validated by JSON Schema.

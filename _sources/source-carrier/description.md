@@ -25,7 +25,7 @@ The JSON `type: "SourceCarrier"` token maps to `crm:E31_Document` via the JSON-L
 | Property | JSON key | CRM / DCT mapping | Required |
 |----------|----------|--------------------|----------|
 | Type token | `type` | `@type` → `crm:E31_Document` | yes |
-| Carrier type | `carrierType` | `crm:P2_has_type` (Getty AAT URI) | yes |
+| Carrier type | `carrierType` | `crm:P2_has_type` (Getty AAT URI) | no |
 | Title | `title` | `crm:P102_has_title` | yes |
 | Creator(s) | `creator` | `dct:creator` | no |
 | Date / period | `datePeriod` | `crm:P4_has_time-span` | no |

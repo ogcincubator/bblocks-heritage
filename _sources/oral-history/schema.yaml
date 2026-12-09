@@ -11,6 +11,7 @@ allOf:
   - $ref: bblocks://ogc.heritage.audiovisual-resource
   - type: object
     required:
+      - isAbout
       - type
       - interviewee
       - language
@@ -18,6 +19,10 @@ allOf:
       - iiifManifest
       - rights
     properties:
+      mediaType:
+        pattern: "^(audio|video)/"
+        description: >-
+          An oral history is a recording, so an audio/* or video/* media type.
       type:
         const: OralHistory
         description: Fixed type token (maps to crm:E73_Information_Object).

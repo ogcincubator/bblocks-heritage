@@ -38,8 +38,12 @@ allOf:
               - choType
             properties:
               choType:
-                const: HeritageObject
+                enum:
+                  - HeritageObject
+                  - HumanMadeObject
+                  - NaturalSpecimen
                 description: >-
-                  CIDOC-CRM class discriminator for this record (maps to
-                  crm:E22_Man-Made_Object via a second alias to @type, alongside the
-                  fixed GeoJSON `type: "Feature"`).
+                  CIDOC-CRM class discriminator for this record (HeritageObject maps to
+                  crm:E19_Physical_Object, HumanMadeObject to crm:E22_Human-Made_Object,
+                  NaturalSpecimen to crm:E20_Biological_Object, via a second alias to @type,
+                  alongside the fixed GeoJSON `type: "Feature"`). Profiles narrow it to one value.

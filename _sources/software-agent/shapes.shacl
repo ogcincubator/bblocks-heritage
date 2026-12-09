@@ -1,0 +1,18 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+<#SoftwareAgentShape>
+    a sh:NodeShape ;
+    sh:targetClass crmdig:D14_Software ;
+    sh:property [
+        sh:path owl:versionInfo ;
+        sh:nodeKind sh:Literal ;
+        sh:message "version must be a literal string" ;
+    ] ;
+    sh:property [
+        sh:path rdfs:seeAlso ;
+        sh:nodeKind sh:IRI ;
+        sh:message "seeAlso must uplift to an IRI" ;
+    ] .

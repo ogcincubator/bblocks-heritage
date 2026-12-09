@@ -18,7 +18,7 @@ source, its crosswalk to a current space or place, and the confidence of that ma
 | Property | Required | CRM mapping | Description |
 |---|---|---|---|
 | *(inherited)* `identifier` | yes | `crm:P1_is_identified_by` | Inventory or gazetteer identifier |
-| *(inherited)* `name` | yes | `crm:P87_is_identified_by` | Historical place name or room code |
+| *(inherited)* `name` | yes | `rdfs:label` | Historical place name or room code |
 | *(inherited)* `placeType` | no | `crm:P2_has_type` (@id) | Getty AAT URI for the type of feature |
 | *(inherited)* `partOf` | no | `crm:P89_falls_within` (@id) | Broader spatial container (spatial hierarchy) |
 | *(inherited)* `sameAs` | no | `owl:sameAs` (@id) | Authority record URI (Getty TGN, Wikidata) |

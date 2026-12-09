@@ -1,19 +1,32 @@
 {
   "name": "Heritage Monitoring Point",
-  "abstract": "A physical sensor or monitoring device installed at a heritage resource, modelled as a SOSA Sensor with a CIDOC-CRM E22 Man-Made Object identity layer. Profiles ogc.sosa.properties.sensor.",
+  "abstract": "A physical sensor or monitoring device installed at a heritage resource, modelled as a SOSA Sensor with a CRMdig D8 Digital Device identity layer. Profiles ogc.sosa.properties.sensor.",
   "status": "under-development",
   "dateTimeAddition": "2026-07-16T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.2",
-  "dateOfLastChange": "2026-09-16",
+  "version": "0.4",
+  "dateOfLastChange": "2026-12-09",
   "rdfType": [
     "http://www.cidoc-crm.org/extensions/crmdig/D8_Digital_Device"
   ],
   "sources": [
-    { "title": "W3C/OGC SOSA Sensor", "link": "https://www.w3.org/TR/vocab-ssn/#SOSASensor" },
-    { "title": "CRMdig D8 Digital Device (v5.0)", "link": "https://www.cidoc-crm.org/extensions/crmdig/" }
+    {
+      "title": "W3C/OGC SOSA Sensor",
+      "link": "https://www.w3.org/TR/vocab-ssn/#SOSASensor"
+    },
+    {
+      "title": "CRMdig D8 Digital Device (v5.0)",
+      "link": "https://www.cidoc-crm.org/extensions/crmdig/"
+    }
   ],
-  "tags": ["heritage", "cidoc-crm", "sosa", "ssn", "monitoring", "sensor"],
+  "tags": [
+    "heritage",
+    "cidoc-crm",
+    "sosa",
+    "ssn",
+    "monitoring",
+    "sensor"
+  ],
   "group": "Monitoring",
   "isProfileOf": "bblocks://ogc.sosa.properties.sensor"
 }

@@ -5,9 +5,13 @@
 # These constraints check the RDF graph produced after JSON-LD uplift. They are not redundant
 # with the JSON Schema: "format: uri" in the schema only checks string syntax before uplift, it
 # does not guarantee the uplifted value actually became an IRI node rather than a literal.
+#
+# `type` selects E19, E22 or E20. SHACL target classes are not expanded through the CRM class
+# hierarchy unless the ontology is loaded into the data graph, so all three are listed
+# explicitly rather than relying on E22 and E20 being subclasses of E19.
 <#HeritageObjectLinksAreIRIs>
     a sh:NodeShape ;
-    sh:targetClass crm:E22_Man-Made_Object ;
+    sh:targetClass crm:E19_Physical_Object, crm:E22_Human-Made_Object, crm:E20_Biological_Object ;
     sh:property [
         sh:path crm:P2_has_type ;
         sh:nodeKind sh:IRI ;

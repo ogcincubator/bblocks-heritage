@@ -1,0 +1,31 @@
+{
+  "name": "Heritage Device",
+  "abstract": "A capture or recording device used on heritage data (3D scanner, 360 camera, drone, audio recorder), recorded as a PROV-O Agent co-typed as CRMdig D8 Digital Device. Profile of actor.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-09T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.2",
+  "dateOfLastChange": "2026-12-09",
+  "sources": [
+    {
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    },
+    {
+      "title": "CRMdig",
+      "link": "https://cidoc-crm.org/crmdig/"
+    }
+  ],
+  "tags": [
+    "heritage",
+    "paradata",
+    "device",
+    "crmdig",
+    "prov"
+  ],
+  "group": "Core",
+  "isProfileOf": "bblocks://ogc.heritage.actor",
+  "rdfType": [
+    "http://www.cidoc-crm.org/extensions/crmdig/D8_Digital_Device"
+  ]
+}

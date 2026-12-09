@@ -1,11 +1,10 @@
 {
   "@context": {
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
-    "sci": "http://www.ics.forth.gr/isl/CRMsci/",
     "prov": "http://www.w3.org/ns/prov#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "choType": "@type",
-    "ConditionAssessment": "sci:E14_Condition_Assessment",
+    "ConditionAssessment": "crm:E14_Condition_Assessment",
     "affectedObject": {
       "@id": "crm:P140_assigned_attribute_to",
       "@type": "@id"

@@ -4,7 +4,7 @@
   "status": "under-development",
   "dateTimeAddition": "2026-06-25T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.3",
+  "version": "0.4",
   "sources": [
     {
       "title": "PDF/A (ISO 19005)",
@@ -34,5 +34,5 @@
   ],
   "group": "Digital representation profiles",
   "isProfileOf": "bblocks://ogc.heritage.digital-representation",
-  "dateOfLastChange": "2026-09-16"
+  "dateOfLastChange": "2026-12-09"
 }

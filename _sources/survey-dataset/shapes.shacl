@@ -1,3 +1,4 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix dct:     <http://purl.org/dc/terms/> .
 @prefix crmdig:  <http://www.cidoc-crm.org/extensions/crmdig/> .
@@ -11,20 +12,26 @@
 <#SurveyDatasetShape>
     a sh:NodeShape ;
     sh:targetClass crmdig:D1_Digital_Object ;
-    sh:property [
-        sh:path dct:title ;
-        sh:minCount 1 ;
-        sh:datatype <http://www.w3.org/2001/XMLSchema#string> ;
-        sh:message "title (dct:title) is required." ;
-    ] ;
-    sh:property [
-        sh:path crmdig:L11i_was_output_of ;
-        sh:minCount 1 ;
-        sh:message "acquisitionEvent (crmdig:L11i_was_output_of, i.e. the D7 acquisition event) is required." ;
-    ] ;
-    sh:property [
-        sh:path crm:P129_is_about ;
-        sh:minCount 1 ;
-        sh:nodeKind sh:IRI ;
-        sh:message "isAbout (crm:P129_is_about) is required — URI of the surveyed heritage asset." ;
-    ] .
+    sh:message "A survey dataset (a GeoJSON Feature that is a D1 Digital Object) must satisfy the survey-dataset requirements (digital surrogates, which are D1 but not Features, are exempt)." ;
+    sh:or (
+        [ sh:not [ sh:class geojson:Feature ] ]
+        [
+            sh:property [
+                sh:path dct:title ;
+                sh:minCount 1 ;
+                sh:datatype <http://www.w3.org/2001/XMLSchema#string> ;
+                sh:message "title (dct:title) is required." ;
+            ] ;
+            sh:property [
+                sh:path crmdig:L11i_was_output_of ;
+                sh:minCount 1 ;
+                sh:message "acquisitionEvent (crmdig:L11i_was_output_of, i.e. the D7 acquisition event) is required." ;
+            ] ;
+            sh:property [
+                sh:path crm:P129_is_about ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:IRI ;
+                sh:message "isAbout (crm:P129_is_about) is required — URI of the surveyed heritage asset." ;
+            ]
+        ]
+    ) .

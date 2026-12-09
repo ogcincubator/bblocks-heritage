@@ -1,0 +1,16 @@
+examples:
+  - title: A recorded story (HHAS)
+    content: >-
+      An audio recording of a story told in Scottish Gaelic, linked to the heritage site it
+      interprets.
+    snippets:
+      - language: json
+        ref: examples/story-recording.json
+
+  - title: Drone footage of a landscape site (HHAS)
+    content: >-
+      A video file captured by drone over an archaeological landscape, attributed to the
+      capturing organization.
+    snippets:
+      - language: json
+        ref: examples/drone-footage.json

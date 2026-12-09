@@ -9,7 +9,7 @@ content) / HP34 (superseded content, for versioning).
 
 D7.1's own worked example (the Deryneia icon, §3 Figures 16-17) shows a real HC16 instance is
 **not a flat metadata bag** — it decomposes into a provenance-linked process chain per
-digitization/study method: a `D2 Digitization Process` → `D14 Software`/`D6 Digital Device` →
+digitization/study method: a `D2 Digitization Process` → `D14 Software`/`D8 Digital Device` →
 `D9 Data Object` (or `HC7 Digital Audiovisual Object`) output, sometimes continuing into an
 `HC17 Observation with Inference` node for interpretive conclusions.
 

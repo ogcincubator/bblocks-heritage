@@ -2,7 +2,7 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: Heritage Site
 description: |
   A designated cultural heritage site or pilot study area, typed as CIDOC-CRM E27 Site
-  (a subclass of E53 Place and E26 Physical Feature). Profiles ogc.heritage.place,
+  (a subclass of E26 Physical Feature). Profiles ogc.heritage.place,
   inheriting JSON-FG geometry and core CIDOC-CRM place attributes, and adding site-level
   designation, responsible organisation and rights fields.
 
@@ -25,11 +25,41 @@ allOf:
               Examples: palace complex, garden, World Heritage Site, national monument.
               Maps to crm:P2_has_type.
           designation:
-            type: string
+            type: array
             description: >-
-              Formal heritage designation code or label, e.g. a UNESCO World Heritage List
-              reference number or national inventory entry. Maps to crm:P1_is_identified_by
-              as a second identifier alongside the local inventory identifier.
+              Formal heritage designations of the site (a site can have several: a listing, a
+              scheduling, a World Heritage inscription). Each entry maps to a
+              crm:P1_is_identified_by identifier node.
+            items:
+              type: object
+              required:
+                - reference
+              properties:
+                reference:
+                  type: string
+                  description: >-
+                    The designation's reference or label, e.g. "LB31781", "SM1870",
+                    "World Heritage List no. 823" (crm:P190_has_symbolic_content).
+                authority:
+                  type: string
+                  description: >-
+                    Body that made the designation, e.g. "Historic Environment Scotland",
+                    "UNESCO" (dct:publisher).
+                category:
+                  type: string
+                  description: Designation category or grade, e.g. "Category B", "Grade 1" (dct:type).
+                uri:
+                  type: string
+                  format: uri
+                  description: URI of the designation record, e.g. a trove.scot or HES page (@id).
+          theme:
+            type: array
+            description: >-
+              Themes the site is associated with (e.g. climate change, decolonization, a
+              Sustainable Development Goal, a threat), as SKOS concept URIs. Maps to dct:subject.
+            items:
+              type: string
+              format: uri
           responsibleOrganisation:
             type: string
             description: >-
@@ -40,14 +70,21 @@ allOf:
             description: >-
               Access and use rights statement, preferably a Creative Commons or rights
               statement URI (dct:rights).
+          crmType:
+            type: string
+            const: crm:E27_Site
+            description: >-
+              Fixed CIDOC-CRM class (E27 Site). Maps via context directly to rdf:type, because
+              the JSON-FG envelope fixes `type` to the literal "Feature" and so emits no CRM class
+              of its own. Gives SHACL shapes a class to target.
           hdtoType:
             type: string
             const: hdto:HC3_Tangible_Heritage_Entity
             description: >-
               Fixed HDTO co-type (ECCCH Heritage Digital Twin Ontology, D7.1). Maps via context
               directly to rdf:type. Required so every instance is HDTO-typed on a plain JSON-LD
-              parse — this block has no other CIDOC-CRM class triple to derive it from (it
-              profiles `place`, whose JSON-FG envelope fixes `type` to the literal `"Feature"`).
+              parse, without a post-processing step.
         required:
           - siteType
+          - crmType
           - hdtoType

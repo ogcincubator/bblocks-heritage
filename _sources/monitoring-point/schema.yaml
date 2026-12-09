@@ -2,8 +2,8 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: Heritage Monitoring Point
 description: |
   A physical sensor or monitoring device installed at a heritage resource. Profiles
-  ogc.sosa.properties.sensor and adds a CIDOC-CRM E22 Man-Made Object identity layer
-  (local inventory identifier, sensor category, heritage location link) and a mandatory
+  ogc.sosa.properties.sensor and adds a CIDOC-CRM identity layer (crmdig:D8 Digital Device)
+  (local inventory identifier, sensor category, heritage location link) and an optional
   GeoJSON point for the sensor's physical position.
 x-jsonld-context: context.jsonld
 allOf:
@@ -14,8 +14,13 @@ allOf:
         const: MonitoringPoint
         description: >-
           Fixed type token. Maps to crmdig:D8_Digital_Device in the JSON-LD context (corrected
-          2026-09-16 from an earlier crm:E22_Man-Made_Object workaround — see description.md),
+          2026-09-16 from an earlier crm:E22_Human-Made_Object workaround — see description.md),
           enabling SHACL shapes to target monitoring points by class.
+      sosaType:
+        const: sosa:Sensor
+        description: >-
+          Fixed SOSA co-type, mapped to rdf:type, so monitoring points can be told apart from other
+          crmdig:D8_Digital_Device records (for example `device`) by SHACL.
       identifier:
         type: string
         description: >-
@@ -47,7 +52,8 @@ allOf:
         type: object
         description: >-
           GeoJSON Point giving the sensor's physical position. Use 3D coordinates
-          [longitude, latitude, elevation_m] where known.
+          [longitude, latitude, elevation_m] where known. Optional: a handheld meter or a
+          room-level station has no fixed position, only the `locatedIn` space.
         properties:
           type:
             type: string
@@ -64,7 +70,7 @@ allOf:
     required:
       - id
       - type
+      - sosaType
       - identifier
       - sensorType
       - locatedIn
-      - position

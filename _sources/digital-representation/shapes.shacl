@@ -20,7 +20,7 @@
 # a plain JSON-LD parse, no post-processing step needed. This shape only fires for nodes whose
 # hdtoType is exactly hdto:HC5_Digital_Representation (plain digital-representation,
 # archival-document) — sh:targetClass is exact-match, not rdfs:subClassOf-aware, so HC7/HC8 nodes
-# (oral-history/three-d-model, which set hdtoType to the more specific class instead) need their
+# (audiovisual-resource/three-d-model, which set hdtoType to the more specific class instead) need their
 # own companion shape; see those blocks' shapes.shacl.
 <#D9DataObjectShape>
     a sh:NodeShape ;

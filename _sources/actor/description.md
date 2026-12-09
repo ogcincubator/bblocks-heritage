@@ -5,8 +5,9 @@ activities — a creator, custodian, restorer, donor — modelled as a CIDOC-CRM
 
 Rather than reinventing agent identity, this block profiles
 [`ogc.ogc-utils.prov-agent`](https://ogcincubator.github.io/bblock-prov-schema/register/bblock/ogc.ogc-utils.prov-agent):
-an `Actor` *is* a PROV-O Agent. `agentType` discriminates `Person` / `Organization` /
-`SoftwareAgent` (mapped to PROV-O's corresponding RDF classes), `name` and `id` carry identity,
+an `Actor` *is* a PROV-O Agent. `agentType` discriminates `prov:Person` / `prov:Organization` /
+`prov:SoftwareAgent` (written as compact IRIs, which map to PROV-O's classes; a bare
+`Person` would expand as a relative IRI), `name` and `id` carry identity,
 and `actedOnBehalfOf` expresses delegation (e.g. a conservator acting for a museum). This block
 adds two CIDOC-CRM-specific properties: `identifier` (a local authority/catalogue number) and
 `sameAs` (a link to an external authority record, typically Getty ULAN).

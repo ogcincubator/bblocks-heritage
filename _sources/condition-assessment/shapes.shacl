@@ -1,13 +1,12 @@
 @prefix sh:  <http://www.w3.org/ns/shacl#> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
-@prefix sci: <http://www.ics.forth.gr/isl/CRMsci/> .
 
-# properties.choType: "ConditionAssessment" maps via context to sci:E14_Condition_Assessment
+# properties.choType: "ConditionAssessment" maps via context to crm:E14_Condition_Assessment
 # (a second alias to @type, alongside the fixed GeoJSON `type: "Feature"`), so sh:targetClass
 # still works for standalone blocks with that const.
 <#ConditionAssessmentShape>
     a sh:NodeShape ;
-    sh:targetClass sci:E14_Condition_Assessment ;
+    sh:targetClass crm:E14_Condition_Assessment ;
     sh:property [
         sh:path crm:P140_assigned_attribute_to ;
         sh:minCount 1 ;

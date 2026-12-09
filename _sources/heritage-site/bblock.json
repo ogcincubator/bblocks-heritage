@@ -4,8 +4,8 @@
   "status": "under-development",
   "dateTimeAddition": "2026-07-16T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.3",
-  "dateOfLastChange": "2026-09-16",
+  "version": "0.5",
+  "dateOfLastChange": "2026-12-09",
   "sources": [
     {
       "title": "CIDOC-CRM E27 Site",
@@ -30,5 +30,8 @@
     "site"
   ],
   "group": "Place profiles",
-  "isProfileOf": "bblocks://ogc.heritage.place"
+  "isProfileOf": "bblocks://ogc.heritage.place",
+  "rdfType": [
+    "http://www.cidoc-crm.org/cidoc-crm/E27_Site"
+  ]
 }

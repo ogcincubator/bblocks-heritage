@@ -2,7 +2,7 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: Heritage Route
 description: |
   A road, visitor path, internal track or circulation route within or between heritage zones,
-  typed as CIDOC-CRM E26 Physical Feature (a subclass of E53 Place). Profiles
+  typed as CIDOC-CRM E26 Physical Feature (a subclass of E18 Physical Thing). Profiles
   ogc.heritage.place, inheriting JSON-FG geometry and core CIDOC-CRM place attributes,
   and adding route type, surface condition, width, accessibility rating, permitted use
   and a parent-site reference.
@@ -16,6 +16,13 @@ allOf:
       properties:
         type: object
         properties:
+          crmType:
+            type: string
+            const: crm:E26_Physical_Feature
+            description: >-
+              Fixed CIDOC-CRM class (E26 Physical Feature). Maps via context directly to rdf:type,
+              because the JSON-FG envelope fixes `type` to the literal "Feature" and so emits no
+              CRM class of its own.
           routeType:
             type: string
             format: uri
@@ -52,3 +59,4 @@ allOf:
               this route lies or which it connects. Maps to crm:P89_falls_within.
         required:
           - routeType
+          - crmType

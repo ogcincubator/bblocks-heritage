@@ -29,7 +29,7 @@
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "MT-SPC-VP-SALON",
     "title": "Villa Portelli \u2014 Grand Salon",
     "description": "The principal reception room of Villa Portelli, used for cultural events and visitor interpretation. Linked oral histories are associated with this space.",

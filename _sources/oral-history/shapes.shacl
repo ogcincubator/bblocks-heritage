@@ -5,12 +5,11 @@
 @prefix hdto:   <http://isl.ics.forth.gr/ontology/echoes/> .
 
 # type: "OralHistory" maps via context to crm:E73_Information_Object.
-# No other block in this register uses that class as a type const, so targetClass is unambiguous.
-# (digital-representation has rdfType E73 in bblock.json metadata but no type const in schema,
-# so its instances do not carry an explicit crm:E73_Information_Object triple in the uplifted graph.)
+# E73 is not unique to oral histories (digital-representation-feature emits it too), so the shape
+# targets the subjects of schema:interviewee, which only oral histories carry.
 <#OralHistoryShape>
     a sh:NodeShape ;
-    sh:targetClass crm:E73_Information_Object ;
+    sh:targetSubjectsOf schema:interviewee ;
     sh:property [
         sh:path schema:interviewee ;
         sh:nodeKind sh:IRI ;
@@ -18,9 +17,9 @@
         sh:message "interviewee (schema:interviewee) must be present and an IRI referencing an actor." ;
     ] ;
     sh:property [
-        sh:path crm:P72_has_language ;
+        sh:path dct:language ;
         sh:minCount 1 ;
-        sh:message "language (crm:P72_has_language) is required." ;
+        sh:message "language (dct:language) is required." ;
     ] ;
     sh:property [
         sh:path dct:accessRights ;
@@ -28,15 +27,10 @@
         sh:message "consentStatus (dct:accessRights) is required." ;
     ] ;
     sh:property [
-        sh:path crm:P70i_is_documented_in ;
+        sh:path dct:hasFormat ;
         sh:nodeKind sh:IRI ;
         sh:minCount 1 ;
-        sh:message "iiifManifest (crm:P70i_is_documented_in) is required." ;
-    ] ;
-    sh:property [
-        sh:path dct:format ;
-        sh:minCount 1 ;
-        sh:message "mediaType (dct:format) is required." ;
+        sh:message "iiifManifest (dct:hasFormat) is required." ;
     ] ;
     sh:property [
         sh:path crm:P129_is_about ;
@@ -45,14 +39,4 @@
         sh:message "isAbout (crm:P129_is_about) is required — URI of the heritage entity the recording addresses." ;
     ] .
 
-# HDTO co-typing validation. hdtoType (required, narrowed to HC7 in schema.yaml) maps via the
-# inherited digital-representation context directly to rdf:type, no post-processing step needed.
-<#HC7DigitalAudiovisualObjectShape>
-    a sh:NodeShape ;
-    sh:targetClass hdto:HC7_Digital_Audiovisual_Object ;
-    sh:property [
-        sh:path crm:P129_is_about ;
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1 ;
-        sh:message "hdto:HC7_Digital_Audiovisual_Object instances must carry crm:P129_is_about" ;
-    ] .
+# The HC7 co-typing shape lives in audiovisual-resource, which this block profiles.

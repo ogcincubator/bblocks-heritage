@@ -4,7 +4,7 @@
   "status": "under-development",
   "dateTimeAddition": "2026-06-25T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.3",
+  "version": "0.5",
   "rdfType": [
     "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object"
   ],
@@ -37,5 +37,5 @@
   ],
   "group": "Core",
   "isProfileOf": "bblocks://ogc.ogc-utils.prov-entity",
-  "dateOfLastChange": "2026-09-16"
+  "dateOfLastChange": "2026-12-09"
 }

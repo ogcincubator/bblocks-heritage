@@ -3,12 +3,11 @@
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 
-# Heritage-site instances are JSON-FG Features; `type` is fixed to "Feature" so there is no
-# crm:E27_Site class triple after uplift (same gotcha as ogc.heritage.place).
-# Target on crm:P2_has_type, which siteType (required) always produces.
+# Heritage-site instances are JSON-FG Features; `type` is fixed to "Feature", so the required
+# `crmType` property (fixed crm:E27_Site, mapped to rdf:type) supplies the class to target.
 <#HeritageSiteShape>
     a sh:NodeShape ;
-    sh:targetSubjectsOf crm:P2_has_type ;
+    sh:targetClass crm:E27_Site ;
     sh:property [
         sh:path crm:P2_has_type ;
         sh:nodeKind sh:IRI ;
@@ -26,13 +25,5 @@
         sh:message "rights must be a string or IRI" ;
     ] .
 
-# HDTO co-typing validation. hdtoType (required in schema.yaml) maps via context.jsonld directly
-# to rdf:type, asserted on a plain JSON-LD parse with no post-processing step.
-<#HC3TangibleHeritageEntityShape>
-    a sh:NodeShape ;
-    sh:targetClass hdto:HC3_Tangible_Heritage_Entity ;
-    sh:property [
-        sh:path crm:P2_has_type ;
-        sh:minCount 1 ;
-        sh:message "hdto:HC3_Tangible_Heritage_Entity instances must carry a type assertion (crm:P2_has_type)" ;
-    ] .
+# No HC3 shape here: HC3 is shared with heritage-object (which has its own, requiring P1) and a
+# site-specific P2 requirement on every HC3 node would wrongly hit objects without an objectType.

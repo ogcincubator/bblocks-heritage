@@ -4,7 +4,12 @@
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "sosa": "http://www.w3.org/ns/sosa/",
     "geojson": "https://purl.org/geojson/vocab#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "type": "@type",
+    "sosaType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "MonitoringPoint": "crmdig:D8_Digital_Device",
     "identifier": "crm:P1_is_identified_by",
     "sensorType": {
@@ -20,6 +25,9 @@
     "position": {
       "@id": "geojson:geometry",
       "@type": "@json"
-    }
+    },
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "name": "rdfs:label",
+    "description": "crm:P3_has_note"
   }
 }

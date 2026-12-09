@@ -1,9 +1,10 @@
 # Heritage Route
 
 A road, visitor path, internal track or circulation route within or between heritage zones,
-typed as **CIDOC-CRM E26 Physical Feature** — a subclass of E53 Place that represents a
-spatially bounded physical feature of the landscape or built environment rather than a
-manufactured object. Routes are used for access management, visitor navigation, traffic
+typed as **CIDOC-CRM E26 Physical Feature** — a subclass of E18 Physical Thing that represents a
+physical feature attached in an integral way to the landscape or built environment rather than a
+manufactured object. The required `properties.crmType` (fixed `crm:E26_Physical_Feature`) maps to
+`rdf:type`, since the JSON-FG `type` is the literal `"Feature"`. Routes are used for access management, visitor navigation, traffic
 analysis and infrastructure documentation at heritage sites.
 
 This block profiles `ogc.heritage.place`, inheriting JSON-FG geometry encoding, coordinate
@@ -37,7 +38,7 @@ on the link properties.
 
 ## Design notes
 
-- E26 Physical Feature is a superclass of E25 Man-Made Feature and E27 Site in CIDOC-CRM.
+- E26 Physical Feature is a superclass of E25 Human-Made Feature and E27 Site in CIDOC-CRM.
   Using E26 directly is appropriate for a route, which may span built and natural surfaces
   and is not itself a manufactured artefact or a designated site.
 - Geometry is inherited as a mandatory JSON-FG `geometry` field (centreline as LineString

@@ -2,12 +2,12 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: Heritage Building
 description: |
   A principal building or architectural unit (palace wing, chapel, outbuilding, villa)
-  modelled as a CIDOC-CRM E22 Man-Made Object. Profiles ogc.heritage.heritage-object-feature
+  modelled as a CIDOC-CRM E22 Human-Made Object. Profiles ogc.heritage.heritage-object-feature
   and adds site containment, construction history, operational status and an optional IFC
   cross-reference. Geometry (footprint) is inherited from heritage-object-feature: embedded
   directly, given by reference/topology, or omitted entirely.
 
-  Instances carry `properties.choType: "HeritageObject"` (inherited); the building category
+  Instances carry `properties.choType: "HumanMadeObject"`; the building category
   is conveyed through `objectType` pointing to a Getty AAT architectural concept.
 x-jsonld-context: context.jsonld
 allOf:
@@ -17,6 +17,11 @@ allOf:
       properties:
         type: object
         properties:
+          choType:
+            const: HumanMadeObject
+            description: >-
+              Narrows the inherited choType enum to crm:E22_Human-Made_Object: buildings are
+              human-made.
           parentSite:
             type: string
             format: uri

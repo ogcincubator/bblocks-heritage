@@ -1,12 +1,12 @@
 @prefix sh:  <http://www.w3.org/ns/shacl#> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 
-# properties.choType: "Surface" maps via context to crm:E25_Man-Made_Feature (a second
+# properties.choType: "Surface" maps via context to crm:E25_Human-Made_Feature (a second
 # alias to @type, alongside the fixed GeoJSON `type: "Feature"`).
 # No other block in the register uses this class, so sh:targetClass is safe.
 <#SurfaceShape>
     a sh:NodeShape ;
-    sh:targetClass crm:E25_Man-Made_Feature ;
+    sh:targetClass crm:E25_Human-Made_Feature ;
     sh:property [
         sh:path crm:P56i_is_found_on ;
         sh:minCount 1 ;

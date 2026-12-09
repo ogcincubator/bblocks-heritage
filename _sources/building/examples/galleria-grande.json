@@ -29,7 +29,7 @@
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-BLD-GG",
     "title": "Galleria Grande, Reggia di Venaria Reale",
     "description": "The main ceremonial gallery of the Reggia di Venaria, designed by Michelangelo Garove and completed by Filippo Juvara.",

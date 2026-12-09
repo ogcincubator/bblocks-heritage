@@ -13,7 +13,13 @@ allOf:
   - type: object
     required:
       - id
+      - crmType
     properties:
+      crmType:
+        const: crm:E5_Event
+        description: >-
+          Fixed CIDOC-CRM class (E5 Event), mapped via context to rdf:type alongside the PROV-O
+          class the inherited `provType` emits.
       identifier:
         type: string
         description: A local identifier for this event (CIDOC-CRM P1_is_identified_by).

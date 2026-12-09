@@ -3,13 +3,20 @@ title: Heritage Archival Document
 description: |
   A `digital-representation` constrained to archival document formats — PDF/A or LIDO/XML — with
   a mandatory persistent identifier, for long-term archival reference (D8.2 profile C).
+x-jsonld-context: context.jsonld
 allOf:
   - "$ref": bblocks://ogc.heritage.digital-representation
   - type: object
     required:
       - mediaType
       - persistentIdentifier
+      - crmType
     properties:
+      crmType:
+        const: crm:E31_Document
+        description: >-
+          Fixed CIDOC-CRM co-type (E31 Document), mapped to rdf:type. D7.1 directs digital
+          documents to E31 (HC5 documents are documents in the sense of E31).
       hdtoType:
         const: hdto:HC5_Digital_Representation
         description: >-

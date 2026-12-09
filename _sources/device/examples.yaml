@@ -1,0 +1,12 @@
+examples:
+  - title: A handheld 3D scanner
+    content: A scanner recorded as a device with model and manufacturer.
+    snippets:
+      - language: json
+        ref: examples/scanner.json
+
+  - title: A 360 camera
+    content: A camera recorded with only the required properties.
+    snippets:
+      - language: json
+        ref: examples/camera-360.json

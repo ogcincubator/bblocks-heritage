@@ -1,0 +1,15 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix crm:    <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+
+# Targets D8 Digital Device, which monitoring-point also uses; monitoring-point instances are
+# additionally sosa:Sensor and its own shape targets that class, so devices do not inherit its
+# requirements.
+<#DeviceShape>
+    a sh:NodeShape ;
+    sh:targetClass crmdig:D8_Digital_Device ;
+    sh:property [
+        sh:path crm:P2_has_type ;
+        sh:nodeKind sh:IRI ;
+        sh:message "deviceType must uplift to an IRI" ;
+    ] .

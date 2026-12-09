@@ -1,14 +1,14 @@
 ## Architectural Space
 
 An `ArchitecturalSpace` is an interior room, bay, hall, corridor, vault, opening or zone
-within a building, modelled as CIDOC-CRM **E22 Man-Made Object**. It profiles
+within a building, modelled as CIDOC-CRM **E22 Human-Made Object**. It profiles
 [`ogc.heritage.heritage-object-feature`](../heritage-object-feature) and adds a containment
 hierarchy, historical name crosswalk, floor/bay identifiers, and an optional IFC IfcSpace
 reference (all nested under `properties`).
 
 The space category is conveyed through `properties.objectType` pointing to a Getty AAT spatial
-concept (e.g. `aat:300004829` *room*). `properties.choType` is fixed to `"HeritageObject"` from
-the parent (a second alias to `@type`, alongside the fixed `type: "Feature"`).
+concept (e.g. `aat:300004829` *room*). `properties.choType` is fixed to `"HumanMadeObject"`,
+narrowing the parent's enum (a second alias to `@type`, alongside the fixed `type: "Feature"`).
 
 Properties added by this block (all nested under `properties`):
 

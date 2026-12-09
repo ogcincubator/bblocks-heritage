@@ -1,0 +1,69 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Heritage Audiovisual Resource
+description: >-
+  An audio or video resource documenting or interpreting a heritage entity: a recorded story, a
+  documentary, drone footage, an art film, a narrated video loop. Profiles
+  digital-representation and fixes its HDTO co-type to HC7 Digital Audiovisual Object. The
+  media type must be audio/* or video/*; duration, language, transcript, creator and rights are
+  optional. Interviews with consent handling are the oral-history profile of this block.
+x-jsonld-context: context.jsonld
+allOf:
+  - "$ref": bblocks://ogc.heritage.digital-representation
+  - type: object
+    required:
+      - mediaType
+    properties:
+      hdtoType:
+        const: hdto:HC7_Digital_Audiovisual_Object
+        description: >-
+          Narrows the inherited hdtoType to HC7 Digital Audiovisual Object (HC7 is a subclass
+          of HC5 per D7.1).
+      mediaType:
+        type: string
+        pattern: "^(audio|video)/"
+        description: >-
+          IANA media type of the recording file (dct:format), e.g. "audio/mp4", "audio/mpeg",
+          "video/mp4". Must be an audio/* or video/* type.
+      title:
+        type: string
+        description: Human-readable title of the resource (dct:title).
+      language:
+        type: string
+        description: >-
+          BCP 47 language code of the spoken or written content, e.g. "gd" (Scottish Gaelic),
+          "en", "mt" (dct:language).
+      duration:
+        type: string
+        description: >-
+          Duration in ISO 8601 duration format (schema:duration), e.g. "PT1H23M45S".
+      transcriptUri:
+        type: string
+        format: uri
+        description: URI of a text transcript (crm:P70i_is_documented_in).
+      creator:
+        oneOf:
+          - type: string
+            format: uri
+          - type: array
+            items:
+              type: string
+              format: uri
+        description: >-
+          URI(s) of the person(s) or organization(s) that made the resource (dct:creator),
+          e.g. a filmmaker or storyteller. Use `wasAttributedTo` (inherited from PROV-O) for
+          the attribution of the digital asset itself.
+      contributor:
+        oneOf:
+          - type: string
+            format: uri
+          - type: array
+            items:
+              type: string
+              format: uri
+        description: >-
+          URI(s) of other persons or organizations who contributed (dct:contributor), e.g.
+          narrator, sound technician, transcriber.
+      rights:
+        type: string
+        description: >-
+          Licence or copyright statement (dct:rights), e.g. a Creative Commons URI.

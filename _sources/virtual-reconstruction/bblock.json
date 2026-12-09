@@ -1,0 +1,26 @@
+{
+  "name": "Heritage Virtual Reconstruction",
+  "abstract": "A digital reconstruction of a heritage site, building or object as it may have been at a stated period, with the evidence it rests on, typed as HDTO HC7 (which D7.1 reserves for VR/AR products). Profile of digital-representation; a local extension, since HDTO v1.1 has no reconstruction class.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-09T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "dateOfLastChange": "2026-12-09",
+  "rdfType": [
+    "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object"
+  ],
+  "sources": [
+    {
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    }
+  ],
+  "tags": [
+    "heritage",
+    "reconstruction",
+    "hypothesis",
+    "vr"
+  ],
+  "group": "Digital representation profiles",
+  "isProfileOf": "bblocks://ogc.heritage.digital-representation"
+}

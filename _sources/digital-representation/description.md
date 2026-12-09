@@ -17,6 +17,10 @@ format-specific profiles constrain it for a particular kind of asset:
   persistent identifier (profile C)
 - [`fabrication-output`](../fabrication-output) — STL/3MF outputs with a mandatory PROV
   derivation chain back to their source 3D model (profile F)
+- [`audiovisual-resource`](../audiovisual-resource) — audio/video resources (HC7); the
+  [`oral-history`](../oral-history) profile builds on it
+- [`virtual-reconstruction`](../virtual-reconstruction) — reconstructions of lost or past states,
+  with the period depicted and the evidence they rest on (HC7)
 
 ## HDTO alignment
 
@@ -31,7 +35,7 @@ asserted on a plain JSON-LD parse, no post-processing step needed:
   than left as documentation-only metadata.
 - `hdtoType`, required with an `enum` of `hdto:HC5_Digital_Representation` /
   `hdto:HC7_Digital_Audiovisual_Object` / `hdto:HC8_3D_Model` (HC7/HC8 ⊑ HC5 per D7.1).
-  `oral-history` and `three-d-model` narrow this to their own specific HC7/HC8 `const` via their
+  `audiovisual-resource` (and `oral-history` through it) and `three-d-model` narrow this to their own specific HC7/HC8 `const` via their
   own schema; a plain `digital-representation` or `archival-document` instance defaults to HC5.
 
 **Cross-block D9 collision, resolved:** `derived-survey-product` also profiles this block and

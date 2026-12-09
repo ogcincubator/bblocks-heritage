@@ -4,14 +4,16 @@ A `MonitoringPoint` is a physical sensor or monitoring device installed at a her
 for environmental and condition monitoring. It profiles
 [`ogc.sosa.properties.sensor`](https://www.w3.org/TR/vocab-ssn/#SOSASensor) — the SOSA/SSN
 Sensor entity representing a device that can generate observations pertaining to an observable
-property — and adds a CIDOC-CRM **E22 Man-Made Object** identity layer.
+property — and adds a CRMdig **D8 Digital Device** identity layer.
 
 The `type` field is set to `"MonitoringPoint"`, which the JSON-LD context maps to
-`crmdig:D8_Digital_Device`, enabling SHACL targeting by class.
+`crmdig:D8_Digital_Device`. The required `sosaType` (fixed `sosa:Sensor`, mapped to `rdf:type`)
+is what SHACL shapes target, so monitoring points are not confused with other D8 records
+(for example the `device` block's capture equipment).
 
 ### HDTO correction (2026-09-16)
 
-Previously this block mapped `type: "MonitoringPoint"` to `crm:E22_Man-Made_Object`, noted at
+Previously this block mapped `type: "MonitoringPoint"` to `crm:E22_Human-Made_Object`, noted at
 the time as a workaround since SOSA Sensor has no native `type` property. **This was corrected**
 per HDTO's own OGC SensorThings API -> HDTO/CRM crosswalk table (D7.1 Table 1, p.28), which gives
 an explicit target for each STA entity:
@@ -27,7 +29,7 @@ an explicit target for each STA entity:
 | FeatureOfInterest | crm:E55 Type / S15 / E70 |
 
 `MonitoringPoint` corresponds to STA's Sensor entity, so it now targets `crmdig:D8_Digital_Device`
-instead of `crm:E22_Man-Made_Object` — a breaking change to the SHACL `sh:targetClass` (all
+instead of `crm:E22_Human-Made_Object` — a breaking change to the SHACL target class (all
 existing examples were re-validated against the new target; both still pass). The `crmdig:`
 namespace used is `http://www.cidoc-crm.org/extensions/crmdig/` (CRMdig v5.0, per HDTO's own live
 ontology page), matching the register-wide namespace decision recorded in `PLAN.md`'s "HDTO
@@ -44,11 +46,12 @@ Properties added by this block:
 
 | Property | CRM mapping | Notes |
 |---|---|---|
-| `type` (required) | `crmdig:D8_Digital_Device` | Fixed const; enables `sh:targetClass` |
+| `type` (required) | `crmdig:D8_Digital_Device` | Fixed const |
+| `sosaType` (required) | `rdf:type sosa:Sensor` | Fixed const; the SHACL target class |
 | `identifier` (required) | `crm:P1_is_identified_by` | Local pilot inventory code |
 | `sensorType` (required) | `crm:P2_has_type` (@id) | Getty AAT sensor/equipment category URI |
 | `locatedIn` (required) | `crm:P53_has_former_or_current_location` (@id) | URI of containing `architectural-space`, `heritage-object`, or `place` |
-| `position` (required) | `geojson:geometry` (@json) | GeoJSON Point; use 3D coordinates where known |
+| `position` (optional) | `geojson:geometry` (@json) | GeoJSON Point; use 3D coordinates where known |
 | `operationalStatus` | `crm:P44_has_condition` | "active", "decommissioned", "under maintenance" |
 | `responsibleOrganisation` | `crm:P50_has_current_keeper` | Operating body name or URI |
 

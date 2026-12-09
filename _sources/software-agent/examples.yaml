@@ -1,0 +1,12 @@
+examples:
+  - title: Agisoft Metashape (photogrammetry software)
+    content: A photogrammetry package recorded as a software agent.
+    snippets:
+      - language: json
+        ref: examples/metashape.json
+
+  - title: Unreal Engine 5 (real-time engine)
+    content: The engine used to build a virtual reconstruction, without version information.
+    snippets:
+      - language: json
+        ref: examples/unreal-engine.json

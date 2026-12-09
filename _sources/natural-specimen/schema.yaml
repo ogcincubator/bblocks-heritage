@@ -1,0 +1,29 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Heritage Natural Specimen
+description: |
+  A natural-history specimen (fossil, taxidermy mount, herbarium sheet, zoological specimen),
+  modelled as a CIDOC-CRM E20 Biological Object. Profiles ogc.heritage.heritage-object: it fixes
+  `type` to `NaturalSpecimen` and adds an optional scientific name and geological age.
+  CRM defines E20 as items that live, have lived, or are natural products of or from living
+  organisms, which covers fossils and preserved animal remains. Mineral and other non-biological
+  geological specimens are not E20: use the generic `HeritageObject` base for those.
+x-jsonld-context: context.jsonld
+allOf:
+  - "$ref": bblocks://ogc.heritage.heritage-object
+  - type: object
+    required:
+      - type
+    properties:
+      type:
+        const: NaturalSpecimen
+        description: Fixed type token (maps to crm:E20_Biological_Object).
+      scientificName:
+        type: string
+        description: >-
+          Scientific (Latin) name of the taxon, at whatever rank is known (e.g. "Ammonoidea",
+          "Cervus elaphus"). Maps to dwc:scientificName.
+      geologicalAge:
+        type: string
+        description: >-
+          Geological age or period of a fossil specimen, free text or a chronostratigraphic term
+          (e.g. "Upper Jurassic", "150-160 Ma"). Maps to dct:temporal.

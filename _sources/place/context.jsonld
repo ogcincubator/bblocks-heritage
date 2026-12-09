@@ -4,7 +4,8 @@
     "owl": "http://www.w3.org/2002/07/owl#",
     "id": "@id",
     "identifier": "crm:P1_is_identified_by",
-    "name": "crm:P87_is_identified_by",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "name": "rdfs:label",
     "placeType": {
       "@id": "crm:P2_has_type",
       "@type": "@id"
@@ -15,6 +16,11 @@
     },
     "sameAs": {
       "@id": "owl:sameAs",
+      "@type": "@id"
+    },
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "crmType": {
+      "@id": "rdf:type",
       "@type": "@id"
     }
   }

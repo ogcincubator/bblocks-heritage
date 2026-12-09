@@ -4,7 +4,7 @@
   "status": "under-development",
   "dateTimeAddition": "2026-06-25T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.1",
+  "version": "0.3",
   "rdfType": [
     "http://www.cidoc-crm.org/cidoc-crm/E53_Place"
   ],
@@ -18,7 +18,13 @@
       "link": "http://docs.ogc.org/per/21-017r1.html"
     }
   ],
-  "tags": ["cidoc-crm", "heritage", "place", "json-fg"],
+  "tags": [
+    "cidoc-crm",
+    "heritage",
+    "place",
+    "json-fg"
+  ],
   "group": "Core",
-  "isProfileOf": "bblocks://ogc.geo.json-fg.feature-lenient"
+  "isProfileOf": "bblocks://ogc.geo.json-fg.feature-lenient",
+  "dateOfLastChange": "2026-12-09"
 }

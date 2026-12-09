@@ -5,16 +5,32 @@
     "type": "Polygon",
     "coordinates": [
       [
-        [7.619, 45.132],
-        [7.631, 45.132],
-        [7.631, 45.140],
-        [7.619, 45.140],
-        [7.619, 45.132]
+        [
+          7.619,
+          45.132
+        ],
+        [
+          7.631,
+          45.132
+        ],
+        [
+          7.631,
+          45.14
+        ],
+        [
+          7.619,
+          45.14
+        ],
+        [
+          7.619,
+          45.132
+        ]
       ]
     ]
   },
   "properties": {
     "identifier": "RV-ZONE-CGA",
+    "crmType": "crm:E53_Place",
     "name": "Central Garden Axis",
     "placeType": "http://vocab.getty.edu/aat/300008087",
     "partOf": "https://heritalise-eccch.eu/resource/site/reggia-di-venaria"

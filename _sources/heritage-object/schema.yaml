@@ -1,8 +1,11 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Heritage Object
 description: |
-  A physical cultural heritage item (artwork, building element, garden feature, museum object...),
-  modelled as a CIDOC-CRM E22 Man-Made Object.
+  A physical cultural heritage item (artwork, building element, garden feature, museum object,
+  natural-history specimen...), modelled as a CIDOC-CRM E19 Physical Object. The more specific
+  CRM class is chosen with `type`: `HeritageObject` (E19, the generic default), `HumanMadeObject`
+  (E22 Human-Made Object) or `NaturalSpecimen` (E20 Biological Object); see the `human-made-object`
+  and `natural-specimen` profiles.
 x-jsonld-context: context.jsonld
 $defs:
   properties:
@@ -41,13 +44,31 @@ $defs:
         type: string
         format: uri
         description: A persistent identifier (e.g. ARK, DOI, Handle) minted for this object.
+      dimensions:
+        type: string
+        description: >-
+          Overall dimensions with units, free text (e.g. "120 x 80 x 15 cm"). Maps to dct:extent.
+      culturalSignificance:
+        type: string
+        description: >-
+          Statement of the object's cultural or heritage significance. Maps to dct:description,
+          kept distinct from `description` (crm:P3_has_note).
+      theme:
+        type: array
+        description: >-
+          Themes the object is associated with (e.g. climate change, decolonization, a Sustainable
+          Development Goal), as SKOS concept URIs. Maps to dct:subject.
+        items:
+          type: string
+          format: uri
       hdtoType:
         type: string
         const: hdto:HC3_Tangible_Heritage_Entity
         description: >-
           Fixed HDTO co-type (ECCCH Heritage Digital Twin Ontology, D7.1). Maps via context
-          directly to rdf:type, alongside crm:E22_Man-Made_Object — additive, not a replacement
-          (D7.1 Figure 20's own worked example shows the same node typed as both classes at once).
+          directly to rdf:type, alongside the CIDOC-CRM class selected by `type` — additive, not a
+          replacement (D7.1 Figure 20's own worked example shows the same node typed as both
+          classes at once).
           Required so every valid instance is HDTO-typed on a plain JSON-LD parse, with no extra
           post-processing step needed.
     required:
@@ -63,7 +84,15 @@ allOf:
         format: uri
         description: The persistent or local URI identifying this object.
       type:
-        const: HeritageObject
+        enum:
+          - HeritageObject
+          - HumanMadeObject
+          - NaturalSpecimen
+        description: >-
+          CIDOC-CRM class of the object: HeritageObject maps to crm:E19_Physical_Object (generic,
+          use when the object is neither clearly human-made nor a natural specimen),
+          HumanMadeObject to crm:E22_Human-Made_Object and NaturalSpecimen to
+          crm:E20_Biological_Object. Profiles narrow this to a single value.
     required:
       - id
       - type

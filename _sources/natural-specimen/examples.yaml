@@ -1,0 +1,16 @@
+examples:
+  - title: A Jurassic ammonite fossil (HHAS)
+    content: >-
+      A fossil from the Helmsdale to Brora Jurassic coast, with scientific name at order level
+      and a geological age.
+    snippets:
+      - language: json
+        ref: examples/ammonite.json
+
+  - title: A taxidermy mount (WHM)
+    content: >-
+      A taxidermy mount from the Natural World room, typed as a natural specimen, with scientific
+      name and no geological age.
+    snippets:
+      - language: json
+        ref: examples/red-deer-mount.json

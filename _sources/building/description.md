@@ -1,7 +1,7 @@
 ## Heritage Building
 
 A `Building` is a principal building or architectural unit — a palace wing, chapel,
-outbuilding, or villa — modelled as CIDOC-CRM **E22 Man-Made Object**. It profiles
+outbuilding, or villa — modelled as CIDOC-CRM **E22 Human-Made Object**. It profiles
 [`ogc.heritage.heritage-object-feature`](../heritage-object-feature), inheriting the inventory
 identifier, title, object type, materials and provenance fields (nested under `properties`),
 and adds site containment, construction history, operational status, and an optional IFC GUID
@@ -9,8 +9,9 @@ for HBIM cross-referencing.
 
 The building category is conveyed through `properties.objectType` pointing to a Getty AAT
 architectural concept (e.g. `aat:300007733` *palace*). `properties.choType` is fixed to
-`"HeritageObject"` from the parent (a second alias to `@type`, alongside the fixed
-`type: "Feature"`); overriding it would make the schema unsatisfiable.
+`"HumanMadeObject"`, narrowing the parent's enum (a second alias to `@type`, alongside the fixed
+`type: "Feature"`), so buildings are typed `crm:E22_Human-Made_Object` rather than the generic
+E19 Physical Object.
 
 Properties added by this block (all nested under `properties`):
 

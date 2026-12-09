@@ -4,6 +4,10 @@
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "hdto": "http://isl.ics.forth.gr/ontology/echoes/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "hdtoType": {
       "@id": "rdf:type",
       "@type": "@id"
@@ -12,7 +16,23 @@
       "@id": "crm:P2_has_type",
       "@type": "@id"
     },
-    "designation": "crm:P1_is_identified_by",
+    "designation": {
+      "@id": "crm:P1_is_identified_by",
+      "@container": "@set",
+      "@context": {
+        "reference": "crm:P190_has_symbolic_content",
+        "authority": "dct:publisher",
+        "category": "dct:type",
+        "uri": {
+          "@id": "@id"
+        }
+      }
+    },
+    "theme": {
+      "@id": "dct:subject",
+      "@type": "@id",
+      "@container": "@set"
+    },
     "responsibleOrganisation": "crm:P50_has_current_keeper",
     "rights": "dct:rights"
   }

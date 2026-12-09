@@ -1,0 +1,10 @@
+{
+  "id": "https://heritalise-eccch.eu/resource/object/ammonite-hhas-fossil-001",
+  "type": "NaturalSpecimen",
+  "identifier": "HHAS-FOSSIL-001",
+  "title": "Ammonite",
+  "description": "Jurassic ammonite from the East Sutherland coast, one of about 250 fossil specimens in the Timespan collection.",
+  "scientificName": "Ammonoidea",
+  "geologicalAge": "Upper Jurassic, 150-160 Ma",
+  "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
+}

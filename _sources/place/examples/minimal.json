@@ -3,10 +3,14 @@
   "type": "Feature",
   "geometry": {
     "type": "Point",
-    "coordinates": [7.6285, 45.1338]
+    "coordinates": [
+      7.6285,
+      45.1338
+    ]
   },
   "properties": {
     "identifier": "RV-SITE",
+    "crmType": "crm:E53_Place",
     "name": "Reggia di Venaria"
   }
 }

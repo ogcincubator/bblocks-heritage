@@ -1,0 +1,24 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Heritage Human-Made Object
+description: |
+  A human-made physical heritage item (artwork, tool, furniture, decorative object, architectural
+  element...), modelled as a CIDOC-CRM E22 Human-Made Object. Profiles
+  ogc.heritage.heritage-object: it fixes `type` to `HumanMadeObject` and adds an optional
+  production period. Use it instead of the generic E19 base whenever the object is known to be
+  human-made; E22 is a subclass of E24 Physical Human-Made Thing, the domain of the CRM
+  production properties.
+x-jsonld-context: context.jsonld
+allOf:
+  - "$ref": bblocks://ogc.heritage.heritage-object
+  - type: object
+    required:
+      - type
+    properties:
+      type:
+        const: HumanMadeObject
+        description: Fixed type token (maps to crm:E22_Human-Made_Object).
+      productionPeriod:
+        type: string
+        description: >-
+          Date or date range of production, ISO 8601 or free text (e.g. "1900/1930",
+          "late 19th century"). Maps to dct:created.

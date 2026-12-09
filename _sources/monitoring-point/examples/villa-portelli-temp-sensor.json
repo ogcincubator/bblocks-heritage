@@ -1,6 +1,7 @@
 {
   "id": "https://heritalise-eccch.eu/resource/monitoring-point/villa-portelli-salon-t01",
   "type": "MonitoringPoint",
+  "sosaType": "sosa:Sensor",
   "name": "Villa Portelli Grand Salon — Temperature Sensor T01",
   "description": "Resistance temperature detector installed near the main entrance of the Grand Salon to monitor visitor-induced thermal loads.",
   "identifier": "MT-MP-VP-SALON-T01",

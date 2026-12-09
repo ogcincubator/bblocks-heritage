@@ -1,7 +1,7 @@
 ## Condition Assessment
 
 A `ConditionAssessment` records a qualitative conservation inspection of a heritage resource
-at a specific point in time. It is anchored to **CRMsci E14 Condition Assessment**, which
+at a specific point in time. It is anchored to **CIDOC-CRM E14 Condition Assessment**, which
 specialises CRM E13 Attribute Assignment for the specific task of evaluating the physical
 state of a heritage object or place.
 
@@ -10,8 +10,8 @@ continuous sensor-based measurements (CRMsci E16 Measurement / SOSA Observation)
 assessment is a human-led inspection event that produces a qualitative finding (E3 Condition
 State), not a numeric sensor reading.
 
-Encoded as a GeoJSON/JSON-FG Feature: CIDOC-CRM/CRMsci attributes nest under `properties`, and
-`properties.choType` carries the CRMsci class as a second alias to `@type`, alongside the fixed
+Encoded as a GeoJSON/JSON-FG Feature: CIDOC-CRM attributes nest under `properties`, and
+`properties.choType` carries the CRM class as a second alias to `@type`, alongside the fixed
 `type: "Feature"`. Localisation is optional — `geometry` may be `null` (no spatial
 localisation), an embedded GeoJSON geometry, or replaced by a `topology` reference
 (`ogc.geo.topo.features.topo-feature`) into geometry already recorded on the affected object.
@@ -20,7 +20,7 @@ localisation), an embedded GeoJSON geometry, or replaced by a `topology` referen
 
 | Property | CRM / PROV mapping | Required | Notes |
 |---|---|---|---|
-| `choType` | `sci:E14_Condition_Assessment` (via second `@type` alias) | yes | Fixed const; enables `sh:targetClass` |
+| `choType` | `crm:E14_Condition_Assessment` (via second `@type` alias) | yes | Fixed const; enables `sh:targetClass` |
 | `affectedObject` | `crm:P140_assigned_attribute_to` (@id) | yes | URI of the `heritage-object`, `architectural-space` or `place` being assessed |
 | `conditionState` | `crm:P35_has_identified` (@json) | yes | E3 Condition State sub-object: `conditionType` (Getty AAT URI), `severity` (minor/moderate/severe/critical), `extent` (text) |
 | `assessmentDate` | `crm:P4_has_time-span` (xsd:date) | yes | ISO 8601 date |

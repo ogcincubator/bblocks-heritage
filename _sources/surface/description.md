@@ -8,7 +8,7 @@ polygon footprint delineating the spatial extent of the surface.
 
 ## Semantic anchor
 
-The block is modelled as **CIDOC-CRM E25 Man-Made Feature** (`crm:E25_Man-Made_Feature`), a
+The block is modelled as **CIDOC-CRM E25 Human-Made Feature** (`crm:E25_Human-Made_Feature`), a
 subclass of E26 Physical Feature, representing a surface as a feature *recognised on* a physical
 object rather than an independently manufactured entity. The mandatory link `crm:P56i_is_found_on`
 connects the surface to its host heritage object or space.
@@ -18,7 +18,7 @@ connects the surface to its host heritage object or space.
 | Property | Required | CRM mapping | Description |
 |---|---|---|---|
 | `id` | no | `@id` | Persistent URI for this surface record |
-| `type` | yes | `@type` → `crm:E25_Man-Made_Feature` | Fixed token `Surface` |
+| `type` | yes | `@type` → `crm:E25_Human-Made_Feature` | Fixed token `Surface` |
 | `hostObject` | yes | `crm:P56i_is_found_on` (@id) | URI of the host heritage-object, architectural-space or building |
 | `material` | yes | `crm:P45_consists_of` (@id) | Getty AAT URI for the primary surface material |
 | `technique` | no | `crm:P33_used_specific_technique` (@id) | Getty AAT URI for the application technique |
@@ -38,19 +38,19 @@ connects the surface to its host heritage object or space.
   a surface always has area extent (not a point or line).
 - `conditionAssessment` and `reviewStatus` are left unmapped in context — they carry workflow
   or cross-reference payload with no suitable CRM predicate and are not validated by SHACL.
-- `sh:targetClass crm:E25_Man-Made_Feature` is safe: no other block in the register instantiates
+- `sh:targetClass crm:E25_Human-Made_Feature` is safe: no other block in the register instantiates
   that class.
 - `crm:P56i_is_found_on` is the inverse of `P56_bears_feature`; it records that this surface
   feature is found on (borne by) the host object.
 
 ## Standard alignments
 
-- **CIDOC-CRM** (● mandatory): E25 Man-Made Feature; P56i found on (host linkage); P45 consists
+- **CIDOC-CRM** (● mandatory): E25 Human-Made Feature; P56i found on (host linkage); P45 consists
   of (material); P33 technique; P4 time-span (phase); P3 note (exposure); P44 condition.
 - **Getty AAT** (● mandatory): material and technique URIs.
 - **GeoJSON / JSON-FG** (● mandatory): footprint geometry via `geojson:geometry`.
 - **JSON-LD** (● mandatory): full context mapping.
-- **CRMsci E14 Condition Assessment** (○ optional): linked via `conditionAssessment` URI.
+- **CIDOC-CRM E14 Condition Assessment** (○ optional): linked via `conditionAssessment` URI.
 
 ## Use cases
 

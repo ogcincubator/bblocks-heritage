@@ -2,7 +2,7 @@
   "@context": {
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "choType": "@type",
-    "Surface": "crm:E25_Man-Made_Feature",
+    "Surface": "crm:E25_Human-Made_Feature",
     "hostObject": {
       "@id": "crm:P56i_is_found_on",
       "@type": "@id"

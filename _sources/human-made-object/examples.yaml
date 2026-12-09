@@ -1,0 +1,14 @@
+examples:
+  - title: A catalogued fishing creel with production period (WHM)
+    content: >-
+      A museum artefact typed as a human-made object, with an approximate production period.
+    snippets:
+      - language: json
+        ref: examples/fishing-creel.json
+
+  - title: A minimal human-made object (HHAS)
+    content: >-
+      Only `id`, `type`, `identifier`, `title` and the HDTO co-type are required.
+    snippets:
+      - language: json
+        ref: examples/herring-barrel.json

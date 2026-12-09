@@ -1,15 +1,24 @@
 {
   "name": "Architectural Space",
-  "abstract": "An interior room, bay, hall, zone or level within a building, modelled as CIDOC-CRM E22 Man-Made Object. Profile of heritage-object adding containment hierarchy, historical name crosswalk, floor/bay identifiers and optional IFC space reference.",
+  "abstract": "An interior room, bay, hall, zone or level within a building, modelled as CIDOC-CRM E22 Human-Made Object. Profile of heritage-object-feature adding containment hierarchy, historical name crosswalk, floor/bay identifiers and optional IFC space reference.",
   "status": "under-development",
   "dateTimeAddition": "2026-07-16T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.2",
-  "dateOfLastChange": "2026-07-16",
+  "version": "0.4",
+  "dateOfLastChange": "2026-12-09",
   "sources": [
-    { "title": "CIDOC-CRM E22 Man-Made Object", "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22" }
+    {
+      "title": "CIDOC-CRM E22 Human-Made Object",
+      "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22"
+    }
   ],
-  "tags": ["heritage", "cidoc-crm", "architecture", "space", "room"],
+  "tags": [
+    "heritage",
+    "cidoc-crm",
+    "architecture",
+    "space",
+    "room"
+  ],
   "group": "Heritage object profiles",
   "isProfileOf": "bblocks://ogc.heritage.heritage-object-feature"
 }

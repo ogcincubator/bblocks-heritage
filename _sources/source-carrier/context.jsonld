@@ -15,7 +15,7 @@
       "@type": "@id"
     },
     "datePeriod": "crm:P4_has_time-span",
-    "language": "crm:P72_has_language",
+    "language": "dct:language",
     "repository": "crm:P50_has_current_keeper",
     "archivalCode": "crm:P1_is_identified_by",
     "collection": "dct:isPartOf",
@@ -24,6 +24,11 @@
     "rights": "dct:rights",
     "documentsObject": {
       "@id": "crm:P70_documents",
+      "@type": "@id"
+    },
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "crmType": {
+      "@id": "rdf:type",
       "@type": "@id"
     }
   }

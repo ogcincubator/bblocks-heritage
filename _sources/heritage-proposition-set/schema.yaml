@@ -37,7 +37,7 @@ properties:
       (e.g. `digital-representation`/`three-d-model`/`survey-dataset`/`observation` instances it
       aggregates as evidence for the documented `heritage-object`). Modelled as a flat reference
       list (crm:P148_has_component) — the deeper process/software/device provenance chain D7.1's
-      worked example shows (D2 Digitization Process, D14 Software, D6 Digital Device, D9 Data
+      worked example shows (D2 Digitization Process, D14 Software, D8 Digital Device, D9 Data
       Object) is not modelled here; see `description.md`.
   composedBy:
     type: string

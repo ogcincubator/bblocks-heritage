@@ -52,7 +52,7 @@ $defs:
         description: >-
           HDTO co-type (D7.1). Maps via context directly to rdf:type. Required on every instance;
           value must be HC5 (the family default — used when this block is not further profiled)
-          or one of HC5's own HDTO subclasses HC7/HC8, which `oral-history`/`three-d-model`
+          or one of HC5's own HDTO subclasses HC7/HC8, which `audiovisual-resource`/`three-d-model`
           narrow to via their own fixed `const`.
     required:
       - isAbout

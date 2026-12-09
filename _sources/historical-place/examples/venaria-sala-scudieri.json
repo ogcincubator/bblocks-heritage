@@ -5,16 +5,32 @@
     "type": "Polygon",
     "coordinates": [
       [
-        [7.6045, 45.1285],
-        [7.6050, 45.1285],
-        [7.6050, 45.1289],
-        [7.6045, 45.1289],
-        [7.6045, 45.1285]
+        [
+          7.6045,
+          45.1285
+        ],
+        [
+          7.605,
+          45.1285
+        ],
+        [
+          7.605,
+          45.1289
+        ],
+        [
+          7.6045,
+          45.1289
+        ],
+        [
+          7.6045,
+          45.1285
+        ]
       ]
     ]
   },
   "properties": {
     "identifier": "ASTo-VR-inv1720-sala-scudieri",
+    "crmType": "crm:E53_Place",
     "name": "Sala degli Scudieri",
     "placeType": "http://vocab.getty.edu/aat/300004704",
     "datePeriod": "1720–1798",

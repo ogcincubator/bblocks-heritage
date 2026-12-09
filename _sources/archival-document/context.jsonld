@@ -1,0 +1,10 @@
+{
+  "@context": {
+    "crm": "http://www.cidoc-crm.org/cidoc-crm/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    }
+  }
+}

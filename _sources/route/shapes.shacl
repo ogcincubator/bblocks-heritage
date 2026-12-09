@@ -6,7 +6,7 @@
 # Target on crm:P2_has_type, which routeType (required) always produces.
 <#RouteShape>
     a sh:NodeShape ;
-    sh:targetSubjectsOf crm:P2_has_type ;
+    sh:targetClass crm:E26_Physical_Feature ;
     sh:property [
         sh:path crm:P2_has_type ;
         sh:nodeKind sh:IRI ;

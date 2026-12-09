@@ -1,3 +1,4 @@
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix sh:  <http://www.w3.org/ns/shacl#> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 
@@ -6,14 +7,20 @@
 <#SourceCarrierShape>
     a sh:NodeShape ;
     sh:targetClass crm:E31_Document ;
-    sh:property [
-        sh:path crm:P2_has_type ;
-        sh:minCount 1 ;
-        sh:nodeKind sh:IRI ;
-        sh:message "carrierType is required and must be a Getty AAT URI identifying the physical carrier type." ;
-    ] ;
-    sh:property [
-        sh:path crm:P102_has_title ;
-        sh:minCount 1 ;
-        sh:message "title (crm:P102_has_title) is required." ;
-    ] .
+    sh:message "A source carrier must satisfy the source-carrier requirements (digital documents, which are also E31 but are D9 Data Objects, are exempt)." ;
+    sh:or (
+        [ sh:class crmdig:D9_Data_Object ]
+        [
+            sh:property [
+                sh:path crm:P2_has_type ;
+                sh:minCount 1 ;
+                sh:nodeKind sh:IRI ;
+                sh:message "carrierType is required and must be a Getty AAT URI identifying the physical carrier type." ;
+            ] ;
+            sh:property [
+                sh:path crm:P102_has_title ;
+                sh:minCount 1 ;
+                sh:message "title (crm:P102_has_title) is required." ;
+            ]
+        ]
+    ) .

@@ -2,13 +2,13 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: Architectural Space
 description: |
   An interior room, bay, hall, corridor, vault, opening or zone within a building, modelled
-  as a CIDOC-CRM E22 Man-Made Object. Profiles ogc.heritage.heritage-object-feature and adds
+  as a CIDOC-CRM E22 Human-Made Object. Profiles ogc.heritage.heritage-object-feature and adds
   the containment link to a parent building, historical name crosswalk (for legacy
   Guarini-style inventories), floor/bay subdivision identifiers and an optional IFC IfcSpace
   reference. Geometry (footprint) is inherited from heritage-object-feature: embedded
   directly, given by reference/topology, or omitted entirely.
 
-  Instances carry `properties.choType: "HeritageObject"` (inherited). Space category is
+  Instances carry `properties.choType: "HumanMadeObject"`. Space category is
   conveyed via `properties.objectType` (Getty AAT room/space concept).
 x-jsonld-context: context.jsonld
 allOf:
@@ -18,6 +18,11 @@ allOf:
       properties:
         type: object
         properties:
+          choType:
+            const: HumanMadeObject
+            description: >-
+              Narrows the inherited choType enum to crm:E22_Human-Made_Object: rooms and spaces are
+              human-made.
           parentBuilding:
             type: string
             format: uri
@@ -69,6 +74,16 @@ allOf:
             description: >-
               True when environmental or condition monitoring equipment is deployed in this
               space (links to monitoring-point records).
+          area:
+            type: string
+            description: >-
+              Floor area with units, free text (e.g. "35 m2"). Maps to dct:extent.
+          originalFunction:
+            type: string
+            format: uri
+            description: >-
+              The function the space was originally built for, as a controlled vocabulary URI
+              (e.g. Getty AAT). Maps to crm:P103_was_intended_for.
           ifcSpaceRef:
             type: string
             description: >-

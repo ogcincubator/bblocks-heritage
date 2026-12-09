@@ -1,0 +1,14 @@
+examples:
+  - title: Reconstruction of Helmsdale in 1890 (HHAS)
+    content: >-
+      A glTF export of a reconstruction, with the period it depicts and two pieces of evidence.
+    snippets:
+      - language: json
+        ref: examples/helmsdale-1890.json
+
+  - title: Reconstruction of an Iron Age roundhouse (HHAS)
+    content: >-
+      A reconstruction attributed to the software it was built with, based on an excavation record.
+    snippets:
+      - language: json
+        ref: examples/roundhouse.json

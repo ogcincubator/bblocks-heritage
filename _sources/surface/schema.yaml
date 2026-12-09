@@ -2,7 +2,7 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: Heritage Surface
 description: >-
   A material finish layer or physical surface feature recognised on an architectural
-  component or heritage object (CIDOC-CRM E25 Man-Made Feature), encoded as a GeoJSON/
+  component or heritage object (CIDOC-CRM E25 Human-Made Feature), encoded as a GeoJSON/
   JSON-FG Feature: CIDOC-CRM attributes nest under `properties` (GeoJSON convention), and
   a `choType` property carries the CIDOC-CRM class as a second alias to `@type`,
   alongside the fixed `type: "Feature"`. Geometry is either embedded directly (`geometry`)
@@ -21,7 +21,7 @@ $defs:
       choType:
         const: Surface
         description: >-
-          CIDOC-CRM class discriminator for this record (maps to crm:E25_Man-Made_Feature
+          CIDOC-CRM class discriminator for this record (maps to crm:E25_Human-Made_Feature
           via a second alias to @type, alongside the fixed GeoJSON `type: "Feature"`).
       hostObject:
         type: string

@@ -9,7 +9,7 @@
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-ARCH-NV-003",
     "title": "North gallery vault, bay 3",
     "objectType": "http://vocab.getty.edu/aat/300002862",

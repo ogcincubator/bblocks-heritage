@@ -2,8 +2,11 @@
 
 An audio or video oral history recording, community narrative, or witness testimony associated
 with a heritage site. Modelled as a **CIDOC-CRM E73 Information Object** (the recording as
-an information-bearing object) and profiling `ogc.heritage.digital-representation` for its
-PROV-O provenance chain, `isAbout` link, and media type field.
+an information-bearing object) and profiling [`audiovisual-resource`](../audiovisual-resource) (itself a profile of
+`digital-representation`) for the HC7 co-type, PROV-O provenance chain, `isAbout` link, audio/video
+media type and the generic recording properties (`language`, `duration`, `transcriptUri`,
+`creator`, `contributor`, `rights`). Resources that are not interviews belong in
+`audiovisual-resource` directly.
 
 This block adds mandatory fields for the **interviewee**, **language**, **consent status**
 (required for legal compliance), and an **IIIF Presentation API manifest** enabling playback
@@ -15,17 +18,17 @@ for web-visible metadata (`schema:interviewee`, `schema:duration`).
 | JSON property | Predicate | Notes |
 |---|---|---|
 | `type` | `rdf:type crm:E73_Information_Object` | Fixed const `"OralHistory"` |
-| `title` | `dct:title` | Human-readable recording title |
+| `title` | `dct:title` | Inherited; human-readable recording title |
 | `interviewee` | `schema:interviewee` | URI → actor; mandatory |
-| `language` | `crm:P72_has_language` | BCP 47 code; mandatory |
+| `language` | `dct:language` | Inherited; BCP 47 code; required here |
 | `consentStatus` | `dct:accessRights` | Consent/access label; mandatory |
-| `iiifManifest` | `crm:P70i_is_documented_in` | IIIF manifest URI; mandatory |
+| `iiifManifest` | `dct:hasFormat` | IIIF manifest URI; mandatory |
 | `mediaType` | `dct:format` | Inherited; must be audio/* or video/* |
 | `rights` | `dct:rights` | Licence; inherited and required here |
 | `isAbout` | `crm:P129_is_about` | Inherited; URI of heritage entity; required |
-| `transcriptUri` | `crm:P70i_is_documented_in` | Optional transcript URI (same predicate as iiifManifest) |
-| `duration` | `schema:duration` | ISO 8601 duration, e.g. "PT1H23M" |
-| `contributor` | `dct:contributor` | Interviewer, technician, etc. |
+| `transcriptUri` | `crm:P70i_is_documented_in` | Inherited; optional transcript URI |
+| `duration` | `schema:duration` | Inherited; ISO 8601 duration, e.g. "PT1H23M" |
+| `contributor` | `dct:contributor` | Inherited; interviewer, technician, etc. |
 | `theme` | `dct:subject` | Thematic keywords or controlled terms |
 | `historicalPeriod` | `crm:P4_has_time-span` | Period addressed in the narrative |
 
@@ -50,9 +53,8 @@ Canvas, enabling rich viewer integration without modifying this block's schema.
 
 ## SHACL targeting
 
-`sh:targetClass crm:E73_Information_Object` is unambiguous: no other block in this register
-uses E73 as a type const (the parent `digital-representation` has it in its bblock.json
-metadata but no `type: const` in schema, so instances do not emit that RDF triple).
+The shape targets the subjects of `schema:interviewee` rather than the E73 class, since other
+blocks (for example `digital-representation-feature`) also emit E73.
 
 ## Pilot use case
 

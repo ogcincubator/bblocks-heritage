@@ -1,11 +1,11 @@
 {
   "name": "Oral History",
-  "abstract": "An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.digital-representation and adds schema.org AudioObject/VideoObject alignment for web visibility.",
+  "abstract": "An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.audiovisual-resource (HDTO HC7) and adds schema.org AudioObject/VideoObject alignment for web visibility.",
   "status": "under-development",
   "dateTimeAddition": "2026-07-16T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.3",
-  "dateOfLastChange": "2026-09-16",
+  "version": "0.5",
+  "dateOfLastChange": "2026-12-09",
   "sources": [
     {
       "title": "CIDOC-CRM E73 Information Object",
@@ -43,6 +43,6 @@
   ],
   "group": "Archival & Documentation",
   "isProfileOf": [
-    "bblocks://ogc.heritage.digital-representation"
+    "bblocks://ogc.heritage.audiovisual-resource"
   ]
 }

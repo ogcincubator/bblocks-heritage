@@ -4,7 +4,7 @@
   "status": "under-development",
   "dateTimeAddition": "2026-06-25T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.1",
+  "version": "0.2",
   "rdfType": [
     "http://www.cidoc-crm.org/cidoc-crm/E39_Actor"
   ],
@@ -18,7 +18,13 @@
       "link": "https://www.w3.org/TR/prov-o/"
     }
   ],
-  "tags": ["cidoc-crm", "heritage", "actor", "prov"],
+  "tags": [
+    "cidoc-crm",
+    "heritage",
+    "actor",
+    "prov"
+  ],
   "group": "Core",
-  "isProfileOf": "bblocks://ogc.ogc-utils.prov-agent"
+  "isProfileOf": "bblocks://ogc.ogc-utils.prov-agent",
+  "dateOfLastChange": "2026-12-09"
 }

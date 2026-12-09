@@ -29,7 +29,7 @@ The JSON `type: "SourceCarrier"` token maps to `crm:E31_Document` via the JSON-L
 | Title | `title` | `crm:P102_has_title` | yes |
 | Creator(s) | `creator` | `dct:creator` | no |
 | Date / period | `datePeriod` | `crm:P4_has_time-span` | no |
-| Language | `language` | `crm:P72_has_language` (BCP 47) | no |
+| Language | `language` | `dct:language` (BCP 47) | no |
 | Repository | `repository` | `crm:P50_has_current_keeper` | no |
 | Archival code | `archivalCode` | `crm:P1_is_identified_by` | no |
 | Collection / series | `collection` | `dct:isPartOf` | no |
@@ -40,10 +40,12 @@ The JSON `type: "SourceCarrier"` token maps to `crm:E31_Document` via the JSON-L
 
 ## Design notes
 
-- **E31 Document as dual nature** — In CIDOC-CRM, E31 Document is a subclass of both E22 Man-Made
-  Object (it has physical existence) and E73 Information Object (it carries propositional content).
-  This block exploits both: the physical attributes (format, condition, repository) and the
-  documentary function (`P70_documents` the heritage subject).
+- **E31 Document is immaterial** — In CIDOC-CRM 7.1.3, E31 Document is a subclass of E73
+  Information Object only: it is the propositional content, not the physical item. This block
+  also records physical attributes (format, condition, repository), whose CRM domains
+  (E18 Physical Thing, via `P44` and `P50`) E31 does not have. The carrier is therefore co-typed
+  E22 Human-Made Object (`crmType`) as well as E31, the pragmatic stand-in for CRM's own pattern
+  of a physical object that `P128 carries` a document.
 - **`carrierType` as Getty AAT URI** — Use Getty AAT to distinguish carrier subtypes rather than a
   free text `subtype` field. Example URIs: manuscript (300265483), photograph (300046300),
   architectural drawing (300034787), photographic negative (300127173), bound volume (300028051).

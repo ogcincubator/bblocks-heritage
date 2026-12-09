@@ -11,6 +11,10 @@
     "eventType": {
       "@id": "crm:P2_has_type",
       "@type": "@id"
+    },
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
     }
   }
 }

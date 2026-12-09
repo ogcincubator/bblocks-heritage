@@ -4,18 +4,44 @@
   "status": "under-development",
   "dateTimeAddition": "2026-07-16T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.2",
-  "dateOfLastChange": "2026-09-16",
+  "version": "0.3",
+  "dateOfLastChange": "2026-12-09",
   "sources": [
-    { "title": "CRMdig D1 Digital Object / D7 Digital Machine Event", "link": "https://www.cidoc-crm.org/extensions/crmdig/" },
-    { "title": "PROV-O: The PROV Ontology", "link": "https://www.w3.org/TR/prov-o/" },
-    { "title": "IIIF Presentation API 3.0", "link": "https://iiif.io/api/presentation/3.0/" },
-    { "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)", "link": "https://zenodo.org/records/20445938" }
+    {
+      "title": "CRMdig D1 Digital Object / D7 Digital Machine Event",
+      "link": "https://www.cidoc-crm.org/extensions/crmdig/"
+    },
+    {
+      "title": "PROV-O: The PROV Ontology",
+      "link": "https://www.w3.org/TR/prov-o/"
+    },
+    {
+      "title": "IIIF Presentation API 3.0",
+      "link": "https://iiif.io/api/presentation/3.0/"
+    },
+    {
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    }
   ],
   "links": [
-    { "title": "ECHOES project (ECCCH)", "href": "https://www.echoes-eccch.eu/", "rel": "related" }
+    {
+      "title": "ECHOES project (ECCCH)",
+      "href": "https://www.echoes-eccch.eu/",
+      "rel": "related"
+    }
   ],
-  "tags": ["heritage", "cidoc-crm", "crmdig", "digital-surrogate", "digitisation", "prov", "iiif"],
+  "tags": [
+    "heritage",
+    "cidoc-crm",
+    "crmdig",
+    "digital-surrogate",
+    "digitisation",
+    "prov",
+    "iiif"
+  ],
   "group": "Archival & Documentation",
-  "isProfileOf": ["bblocks://ogc.heritage.digital-representation"]
+  "isProfileOf": [
+    "bblocks://ogc.heritage.digital-representation"
+  ]
 }

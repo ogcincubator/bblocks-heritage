@@ -1,0 +1,16 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+
+# HDTO co-typing validation. hdtoType (narrowed to HC7 in schema.yaml) maps via the inherited
+# digital-representation context directly to rdf:type, so every instance of this block and of its
+# oral-history profile is asserted hdto:HC7_Digital_Audiovisual_Object on a plain JSON-LD parse.
+<#HC7DigitalAudiovisualObjectShape>
+    a sh:NodeShape ;
+    sh:targetClass hdto:HC7_Digital_Audiovisual_Object ;
+    sh:property [
+        sh:path crm:P129_is_about ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:message "hdto:HC7_Digital_Audiovisual_Object instances must carry crm:P129_is_about" ;
+    ] .

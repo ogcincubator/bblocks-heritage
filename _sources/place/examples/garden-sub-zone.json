@@ -5,16 +5,32 @@
     "type": "Polygon",
     "coordinates": [
       [
-        [7.620, 45.136],
-        [7.625, 45.136],
-        [7.625, 45.140],
-        [7.620, 45.140],
-        [7.620, 45.136]
+        [
+          7.62,
+          45.136
+        ],
+        [
+          7.625,
+          45.136
+        ],
+        [
+          7.625,
+          45.14
+        ],
+        [
+          7.62,
+          45.14
+        ],
+        [
+          7.62,
+          45.136
+        ]
       ]
     ]
   },
   "properties": {
     "identifier": "RV-ZONE-NP",
+    "crmType": "crm:E53_Place",
     "name": "North Parterre",
     "placeType": "http://vocab.getty.edu/aat/300008106",
     "partOf": "https://heritalise-eccch.eu/resource/place/central-garden-axis"

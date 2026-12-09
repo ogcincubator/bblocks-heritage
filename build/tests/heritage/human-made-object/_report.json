@@ -1,0 +1,225 @@
+{
+  "title": "Validation report for ogc.heritage.human-made-object - Heritage Human-Made Object",
+  "bblockName": "Heritage Human-Made Object",
+  "bblockId": "ogc.heritage.human-made-object",
+  "result": true,
+  "items": [
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/heritage/human-made-object/example_1_1.json",
+        "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/human-made-object/example_1_1.json",
+        "exampleIndex": 1,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using examples/fishing-creel.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "example_1_1.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD example_1_1.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "example_1_1.ttl",
+              "size": 6,
+              "isError": false,
+              "message": "Output Turtle example_1_1.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/human-made-object/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/human-made-object/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/human-made-object/shapes.shacl",
+              "focusNodes": {
+                "<file:///github/workspace/_sources/human-made-object/shapes.shacl#HumanMadeObjectShape>": {
+                  "nodes": [
+                    "<https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/human-made-object/shapes.shacl:\n - Shape <file:///github/workspace/_sources/human-made-object/shapes.shacl#HumanMadeObjectShape>: <https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/heritage-object/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/heritage-object/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/heritage-object/shapes.shacl",
+              "focusNodes": {
+                "<file:///github/workspace/_sources/heritage-object/shapes.shacl#HC3TangibleHeritageEntityShape>": {
+                  "nodes": [
+                    "<https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45>"
+                  ]
+                },
+                "<file:///github/workspace/_sources/heritage-object/shapes.shacl#HeritageObjectLinksAreIRIs>": {
+                  "nodes": [
+                    "<https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/heritage-object/shapes.shacl:\n - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HC3TangibleHeritageEntityShape>: <https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45>\n - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HeritageObjectLinksAreIRIs>: <https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45>\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/heritage/human-made-object/example_2_1.json",
+        "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/human-made-object/example_2_1.json",
+        "exampleIndex": 2,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using examples/herring-barrel.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "example_2_1.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD example_2_1.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "example_2_1.ttl",
+              "size": 4,
+              "isError": false,
+              "message": "Output Turtle example_2_1.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/human-made-object/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/human-made-object/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/human-made-object/shapes.shacl",
+              "focusNodes": {
+                "<file:///github/workspace/_sources/human-made-object/shapes.shacl#HumanMadeObjectShape>": {
+                  "nodes": [
+                    "<https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/human-made-object/shapes.shacl:\n - Shape <file:///github/workspace/_sources/human-made-object/shapes.shacl#HumanMadeObjectShape>: <https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/heritage-object/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/heritage-object/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/heritage-object/shapes.shacl",
+              "focusNodes": {
+                "<file:///github/workspace/_sources/heritage-object/shapes.shacl#HC3TangibleHeritageEntityShape>": {
+                  "nodes": [
+                    "<https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001>"
+                  ]
+                },
+                "<file:///github/workspace/_sources/heritage-object/shapes.shacl#HeritageObjectLinksAreIRIs>": {
+                  "nodes": [
+                    "<https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/heritage-object/shapes.shacl:\n - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HC3TangibleHeritageEntityShape>: <https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001>\n - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HeritageObjectLinksAreIRIs>: <https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001>\n"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  }
+}

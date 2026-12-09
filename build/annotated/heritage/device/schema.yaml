@@ -1,0 +1,48 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Heritage Device
+description: 'A capture or recording device used to produce heritage data: a 3D scanner,
+  a 360 camera, a drone, an audio recorder. Profiles actor (PROV-O Agent) and co-types
+  the instance crmdig:D8_Digital_Device, the same class monitoring-point uses for
+  sensors, so devices can be named as agents of capture events (`wasAssociatedWith`).
+  Installed sensors that produce observations are monitoring-point records, not this
+  block.'
+allOf:
+- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/schema.yaml
+- type: object
+  required:
+  - name
+  - crmdigType
+  properties:
+    crmdigType:
+      const: crmdig:D8_Digital_Device
+      description: Fixed CRMdig co-type (D8 Digital Device). Maps via context directly
+        to rdf:type.
+      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      x-jsonld-type: '@id'
+    deviceType:
+      type: string
+      format: uri
+      description: Category of device as a controlled vocabulary URI, typically Getty
+        AAT (crm:P2_has_type), e.g. a scanner or a camera.
+      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P2_has_type
+      x-jsonld-type: '@id'
+    model:
+      type: string
+      description: Manufacturer's model name, e.g. "Leo" (crm:P1_is_identified_by);
+        the value is shared by every unit of that model, so it designates the model
+        rather than one device.
+      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
+    manufacturer:
+      type: string
+      description: Name of the manufacturer, e.g. "Artec 3D" (dct:creator).
+      x-jsonld-id: http://purl.org/dc/terms/creator
+x-jsonld-prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  crm: http://www.cidoc-crm.org/cidoc-crm/
+  dct: http://purl.org/dc/terms/
+  crmdig: http://www.cidoc-crm.org/extensions/crmdig/
+x-bblocks-metadata:
+  itemIdentifier: ogc.heritage.device
+  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
+  version: '0.2'
+  dateOfLastChange: '2026-12-09'

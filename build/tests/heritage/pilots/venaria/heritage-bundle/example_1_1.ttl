@@ -1,0 +1,191 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix hbim: <https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#> .
+@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/pilots/venaria/classifications/HMD-902> a skos:Concept ;
+    skos:notation "SynStair" ;
+    skos:note "Source status: role SYN_TERM_ROLE; individual approval NO; production active NO." ;
+    skos:prefLabel "Synthetic stair"@en .
+
+<https://example.org/pilots/venaria/classifications/HMD-903> a skos:Concept ;
+    skos:notation "SynFloor" ;
+    skos:note "Source status: role SYN_TERM_ROLE; individual approval NO; production active NO." ;
+    skos:prefLabel "Synthetic floor"@en .
+
+<https://example.org/pilots/venaria/documentary_claims/SYN-REL-0001> a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to <https://example.org/pilots/venaria/historical_spaces/9002> ;
+    crm:P16_used_specific_object <https://example.org/pilots/venaria/documents/syn-doc-0002> ;
+    crm:P2_has_type "synthetic index relation" ;
+    crm:P3_has_note "unconfirmed" ;
+    crm:P4_has_time-span "1990-01-02" .
+
+<https://example.org/pilots/venaria/documentary_claims/SYN-REL-0002> a crm:E13_Attribute_Assignment ;
+    crm:P140_assigned_attribute_to <https://example.org/pilots/venaria/historical_spaces/9002> ;
+    crm:P16_used_specific_object <https://example.org/pilots/venaria/documents/syn-doc-0003> ;
+    crm:P2_has_type "synthetic index relation" ;
+    crm:P3_has_note "unconfirmed" ;
+    crm:P4_has_time-span "1991-03-04" .
+
+<https://example.org/pilots/venaria/documents/syn-doc-0001> a hdto:HC5_Digital_Representation,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    dct:relation <https://example.org/pilots/venaria/historical_spaces/9001> ;
+    crm:P1_is_identified_by "SYN-REC-0001" .
+
+<https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000001> a hdto:HC5_Digital_Representation,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    crm:P1_is_identified_by "SynGuid000000000000001" ;
+    hbim:ifcClass "IFCSTAIR" ;
+    hbim:ifcGlobalId "SynGuid000000000000001" ;
+    hbim:ifcProperty [ hbim:lexicalValue ".F." ;
+            hbim:propertyName "IsExternal" ;
+            hbim:propertySet "Pset_StairCommon" ;
+            hbim:value false ;
+            hbim:valueType "IFCBOOLEAN" ],
+        [ hbim:lexicalValue "150." ;
+            hbim:propertyName "RiserHeight" ;
+            hbim:propertySet "Pset_StairCommon" ;
+            hbim:unit "mm" ;
+            hbim:value 1.5e+02 ;
+            hbim:valueType "IFCPOSITIVELENGTHMEASURE" ],
+        [ hbim:lexicalValue "4." ;
+            hbim:propertyName "NumberOfRiser" ;
+            hbim:propertySet "Pset_StairCommon" ;
+            hbim:unit "1" ;
+            hbim:value 4 ;
+            hbim:valueType "IFCCOUNTMEASURE" ] ;
+    hbim:ifcStepId "2011" ;
+    hbim:ifcTag "902001" ;
+    hbim:modelIdentifier "SYN-MODEL-EXAMPLE_Complete" ;
+    hbim:modelSha256 "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" ;
+    hbim:sourceCategory "Stairs" ;
+    hbim:sourceFamilyName "Stair" ;
+    hbim:sourceTypeName "SYN_Stair_Type_A" .
+
+<https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000002> a hdto:HC5_Digital_Representation,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    crm:P1_is_identified_by "SynGuid000000000000002" ;
+    hbim:ifcClass "IFCSLAB" ;
+    hbim:ifcGlobalId "SynGuid000000000000002" ;
+    hbim:ifcProperty [ hbim:lexicalValue ".F." ;
+            hbim:propertyName "IsExternal" ;
+            hbim:propertySet "Pset_SlabCommon" ;
+            hbim:value false ;
+            hbim:valueType "IFCBOOLEAN" ] ;
+    hbim:ifcStepId "2012" ;
+    hbim:ifcTag "902002" ;
+    hbim:modelIdentifier "SYN-MODEL-EXAMPLE_Complete" ;
+    hbim:modelSha256 "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" ;
+    hbim:sourceCategory "Floors" ;
+    hbim:sourceFamilyName "Floor" ;
+    hbim:sourceTypeName "SYN_Floor_Type_B" .
+
+<https://example.org/pilots/venaria/managed_objects/SYN-OBJECT-0001> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E22_Human-Made_Object ;
+    crm:P102_has_title "SYN_GAM_EXT_Wall_X1" ;
+    crm:P1_is_identified_by "SYN-OBJECT-0001",
+        "SYN_GAM_EXT_Wall_X1" ;
+    crm:P2_has_type <https://example.org/pilots/venaria/classifications/HMD-901> ;
+    crm:P53_has_former_or_current_location <https://example.org/pilots/venaria/spaces/L1-SYN0003> .
+
+<https://example.org/pilots/venaria/photographs/SYN-INV-000001> a hdto:HC7_Digital_Audiovisual_Object,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    dct:format "image/jpeg" ;
+    dct:relation <https://example.org/pilots/venaria/historical_spaces/9001> ;
+    crm:P1_is_identified_by "SYN-INV-000001" .
+
+<https://example.org/pilots/venaria/photographs/SYN-INV-000002> a hdto:HC7_Digital_Audiovisual_Object,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    dct:format "image/jpeg" ;
+    dct:relation <https://example.org/pilots/venaria/historical_spaces/9001> ;
+    crm:P1_is_identified_by "SYN-INV-000002" .
+
+<https://example.org/pilots/venaria/photographs/SYN-INV-000003> a hdto:HC7_Digital_Audiovisual_Object,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    dct:format "image/jpeg" ;
+    dct:relation <https://example.org/pilots/venaria/historical_spaces/9002> ;
+    crm:P1_is_identified_by "SYN-INV-000003" .
+
+<https://example.org/pilots/venaria/types/SYN-TYPE-0001> a skos:Concept ;
+    skos:broadMatch <https://example.org/pilots/venaria/families/SYN-FAMILY-0001> ;
+    skos:notation "SYN-TYPE-0001" ;
+    skos:note "Source status: SYN_TYPE_ROLE; SYN_DRAFT_STATUS_B." ;
+    skos:prefLabel "SYN_REF_TYPE" .
+
+<https://example.org/pilots/venaria/documents/syn-doc-0002> a crm:E22_Human-Made_Object,
+        crm:E31_Document ;
+    crm:P102_has_title "syn-doc-0002" .
+
+<https://example.org/pilots/venaria/documents/syn-doc-0003> a crm:E22_Human-Made_Object,
+        crm:E31_Document ;
+    crm:P102_has_title "syn-doc-0003" .
+
+<https://example.org/pilots/venaria/families/SYN-FAMILY-0001> a skos:Concept ;
+    skos:notation "SYN-FAMILY-0001" ;
+    skos:note "Source status: REFERENCE; SYN_DRAFT_STATUS_A." ;
+    skos:prefLabel "SYN_GAM_EXT_Wall_01" ;
+    skos:relatedMatch <https://example.org/pilots/venaria/classifications/HMD-901> .
+
+<https://example.org/pilots/venaria/spaces/L1-SYN0001> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E22_Human-Made_Object,
+        geojson:Feature ;
+    crm:P102_has_title "Sala di Prova",
+        "Test Hall"@en ;
+    crm:P1_is_identified_by "[{\"name\":\"Sala di Prova\",\"source\":\"SYN-MAP-A\"}]"^^rdf:JSON,
+        "Example main level",
+        "L1-SYN0001",
+        "R1",
+        "SYN-ALP-L1-0001" ;
+    crm:P46i_forms_part_of <https://example.org/pilots/venaria/building/ALP> .
+
+<https://example.org/pilots/venaria/spaces/L1-SYN0002> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E22_Human-Made_Object,
+        geojson:Feature ;
+    crm:P102_has_title "SYN-BET-L1-0002" ;
+    crm:P1_is_identified_by "L1-SYN0002",
+        "R2",
+        "SYN-BET-L1-0002" ;
+    crm:P46i_forms_part_of <https://example.org/pilots/venaria/building/BET> .
+
+<https://example.org/pilots/venaria/spaces/L1-SYN0003> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E22_Human-Made_Object,
+        geojson:Feature ;
+    crm:P102_has_title "SYN-GAM-L1-0003" ;
+    crm:P1_is_identified_by "007",
+        "Example ground level",
+        "L1-SYN0003",
+        "SYN-GAM-L1-0003" ;
+    crm:P46i_forms_part_of <https://example.org/pilots/venaria/building/GAM> .
+
+<https://example.org/pilots/venaria/classifications/HMD-901> a skos:Concept ;
+    skos:notation "SynPartition" ;
+    skos:note "Source status: role SYN_TERM_ROLE; individual approval NO; production active NO." ;
+    skos:prefLabel "Synthetic partition"@en .
+
+<https://example.org/pilots/venaria/historical_spaces/9001> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "Sala di prova storica" ;
+    crm:P1_is_identified_by "9001" ;
+    crm:P3_has_note "unconfirmed" ;
+    crm:P89_falls_within <https://example.org/pilots/venaria/spaces/L1-SYN0001> .
+
+<https://example.org/pilots/venaria/historical_spaces/9002> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "Loggia di esempio" ;
+    crm:P1_is_identified_by "9002" ;
+    crm:P3_has_note "unconfirmed" ;
+    crm:P89_falls_within <https://example.org/pilots/venaria/spaces/L1-SYN0002> .
+

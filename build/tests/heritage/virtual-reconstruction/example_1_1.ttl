@@ -1,0 +1,16 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-helmsdale-1890> a hdto:HC7_Digital_Audiovisual_Object,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    dct:format "model/gltf-binary" ;
+    dct:temporal "Helmsdale in 1890" ;
+    crm:P129_is_about <https://heritalise-eccch.eu/resource/site/helmsdale> ;
+    crm:P1_is_identified_by "HHAS-REC-001" ;
+    prov:wasDerivedFrom <https://heritalise-eccch.eu/resource/document/helmsdale-plan-1891>,
+        <https://heritalise-eccch.eu/resource/photo/helmsdale-harbour-1890s> .
+

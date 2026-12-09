@@ -1,5 +1,4 @@
 Validation report for ogc.heritage.monitoring-point - Heritage Monitoring Point
-Generated 2026-11-04T11:33:37.639478+00:00
 === Files ===
 Using examples/venaria-humidity-sensor.json from examples
 JSON-LD context is present - uplifting
@@ -12,10 +11,7 @@ Validation passed
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/monitoring-point/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/monitoring-point/shapes.shacl: no results
 Focus nodes for _sources/monitoring-point/shapes.shacl:
  - Shape <file:///github/workspace/_sources/monitoring-point/shapes.shacl#MonitoringPointShape>: <https://heritalise-eccch.eu/resource/monitoring-point/venaria-gg-b07-rh01>
 

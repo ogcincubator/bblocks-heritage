@@ -1,4 +1,6 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://heritalise-eccch.eu/resource/actor/unidentified-venaria-court-painter-workshop> rdfs:label "Workshop of an unidentified Venaria court painter" .
+<https://heritalise-eccch.eu/resource/actor/unidentified-venaria-court-painter-workshop> a prov:Agent ;
+    rdfs:label "Workshop of an unidentified Venaria court painter" .
 

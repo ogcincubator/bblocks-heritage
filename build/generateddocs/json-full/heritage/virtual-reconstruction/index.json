@@ -1,0 +1,109 @@
+
+
+{
+  "itemIdentifier": "ogc.heritage.virtual-reconstruction",
+  "name": "Heritage Virtual Reconstruction",
+  "abstract": "A digital reconstruction of a heritage site, building or object as it may have been at a stated period, with the evidence it rests on, typed as HDTO HC7 (which D7.1 reserves for VR/AR products). Profile of digital-representation; a local extension, since HDTO v1.1 has no reconstruction class.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-09T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "dateOfLastChange": "2026-12-09",
+  "rdfType": [
+    "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object"
+  ],
+  "sources": [
+    {
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    }
+  ],
+  "tags": [
+    "heritage",
+    "reconstruction",
+    "hypothesis",
+    "vr"
+  ],
+  "group": "Digital representation profiles",
+  "isProfileOf": [
+    "ogc.heritage.digital-representation"
+  ],
+  "shaclShapes": {
+    "ogc.heritage.digital-representation": [
+      "https://ogcincubator.github.io/bblocks-heritage/_sources/digital-representation/shapes.shacl"
+    ],
+    "ogc.model.cross-domain.prov": [
+      "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.heritage.digital-representation"
+  ],
+  "ldContext": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/context.jsonld",
+  "schema": {
+    "application/yaml": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/schema.yaml",
+    "application/json": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/schema.json"
+  },
+  "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/virtual-reconstruction/schema.yaml",
+  "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/virtual-reconstruction/context.jsonld",
+  "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/resolvedProperties.json",
+  "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/virtual-reconstruction/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/virtual-reconstruction/",
+  "description": "## Heritage Virtual Reconstruction\n\nA reconstruction is an interpretation, not a record: it shows how a place or object may have looked\nat some period, on the strength of evidence. This is a profile of\n[`digital-representation`](../digital-representation) with the HDTO co-type **HC7**, not\n[`three-d-model`](../three-d-model) (HC8): D7.1 gives VR and AR products to HC7 because they may\ncontain information unrelated to the current state of the entity, whereas HC8 is a model produced\nby digitization or acquisition of what exists. It reuses `three-d-model`'s media types and adds two\nthings:\n\n- `depictedPeriod` (`dct:temporal`): the period it shows.\n- `wasDerivedFrom` (inherited from PROV-O, at least one required): what it rests on. Point it at\n  surveys, records, or a [`heritage-proposition-set`](../heritage-proposition-set) that documents\n  the argument (HC16, with HC17 inference as the structure HDTO offers for this).\n\n**Local extension.** HDTO v1.1 has no reconstruction or hypothesis class; HC9 Study mentions a 3D\nreconstitution only as an example of a study. Revisit this block if a later HDTO adds one.\n\n**Formats.** glTF, OBJ and 3D Tiles as in `three-d-model`, plus Unreal Engine packages as\n`application/x-unreal-asset`, an unregistered placeholder type (IANA has none). Real or virtual\nphotosphere tours are an [`aggregation`](../aggregation) of photospheres, not a new block.\n\n**Known gap.** Nothing in the RDF marks an instance as a reconstruction rather than any other HC7\nobject, apart from `depictedPeriod`; a marker concept URI would fix that.\n\nRecording the software that produced the reconstruction ([`software-agent`](../software-agent)) and\nthe capture event is recommended, not required.\n\nMotivated by the Timespan Museum (HHAS) requirements: Unreal Engine reconstructions of Kilphedir\nBroch, Beatrice field, Auliston, Fort William and Helmsdale in 1890.\n",
+  "examples": [
+    {
+      "title": "Reconstruction of Helmsdale in 1890 (HHAS)",
+      "content": "A glTF export of a reconstruction, with the period it depicts and two pieces of evidence.",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/virtual-reconstruction/examples/helmsdale-1890.json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/virtual-reconstruction/example_1_1.json",
+          "sizeBytes": 562,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-helmsdale-1890\",\n  \"provType\": \"Entity\",\n  \"identifier\": \"HHAS-REC-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/site/helmsdale\",\n  \"mediaType\": \"model/gltf-binary\",\n  \"depictedPeriod\": \"Helmsdale in 1890\",\n  \"wasDerivedFrom\": [\n    \"https://heritalise-eccch.eu/resource/photo/helmsdale-harbour-1890s\",\n    \"https://heritalise-eccch.eu/resource/document/helmsdale-plan-1891\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC7_Digital_Audiovisual_Object\"\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/virtual-reconstruction/example_1_1.jsonld",
+          "sizeBytes": 689,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-helmsdale-1890\",\n  \"provType\": \"Entity\",\n  \"identifier\": \"HHAS-REC-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/site/helmsdale\",\n  \"mediaType\": \"model/gltf-binary\",\n  \"depictedPeriod\": \"Helmsdale in 1890\",\n  \"wasDerivedFrom\": [\n    \"https://heritalise-eccch.eu/resource/photo/helmsdale-harbour-1890s\",\n    \"https://heritalise-eccch.eu/resource/document/helmsdale-plan-1891\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC7_Digital_Audiovisual_Object\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/virtual-reconstruction/example_1_1.ttl",
+          "sizeBytes": 811,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-helmsdale-1890> a hdto:HC7_Digital_Audiovisual_Object,\n        crmdig:D9_Data_Object,\n        prov:Entity ;\n    dct:format \"model/gltf-binary\" ;\n    dct:temporal \"Helmsdale in 1890\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/site/helmsdale> ;\n    crm:P1_is_identified_by \"HHAS-REC-001\" ;\n    prov:wasDerivedFrom <https://heritalise-eccch.eu/resource/document/helmsdale-plan-1891>,\n        <https://heritalise-eccch.eu/resource/photo/helmsdale-harbour-1890s> .\n\n"
+        }
+      ]
+    },
+    {
+      "title": "Reconstruction of an Iron Age roundhouse (HHAS)",
+      "content": "A reconstruction attributed to the software it was built with, based on an excavation record.",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/virtual-reconstruction/examples/roundhouse.json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/virtual-reconstruction/example_2_1.json",
+          "sizeBytes": 585,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-roundhouse\",\n  \"provType\": \"Entity\",\n  \"identifier\": \"HHAS-REC-002\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/site/kilphedir-broch\",\n  \"mediaType\": \"model/gltf-binary\",\n  \"depictedPeriod\": \"Iron Age\",\n  \"wasDerivedFrom\": [\n    \"https://heritalise-eccch.eu/resource/document/kilphedir-excavation-record\"\n  ],\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/software/unreal-engine-5\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC7_Digital_Audiovisual_Object\"\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/virtual-reconstruction/example_2_1.jsonld",
+          "sizeBytes": 712,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-roundhouse\",\n  \"provType\": \"Entity\",\n  \"identifier\": \"HHAS-REC-002\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/site/kilphedir-broch\",\n  \"mediaType\": \"model/gltf-binary\",\n  \"depictedPeriod\": \"Iron Age\",\n  \"wasDerivedFrom\": [\n    \"https://heritalise-eccch.eu/resource/document/kilphedir-excavation-record\"\n  ],\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/software/unreal-engine-5\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC7_Digital_Audiovisual_Object\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/virtual-reconstruction/example_2_1.ttl",
+          "sizeBytes": 825,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-roundhouse> a hdto:HC7_Digital_Audiovisual_Object,\n        crmdig:D9_Data_Object,\n        prov:Entity ;\n    dct:format \"model/gltf-binary\" ;\n    dct:temporal \"Iron Age\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/site/kilphedir-broch> ;\n    crm:P1_is_identified_by \"HHAS-REC-002\" ;\n    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/software/unreal-engine-5> ;\n    prov:wasDerivedFrom <https://heritalise-eccch.eu/resource/document/kilphedir-excavation-record> .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Virtual Reconstruction\ndescription: 'A digital reconstruction of a heritage site, building or object as it\n  may have been at a stated period: a modelled scene, a game-engine build, a 3D model\n  of a lost state. Profiles digital-representation and fixes the HDTO co-type to HC7:\n  D7.1''s HC7 scope note places VR and AR products there, because they may contain\n  information unrelated to the current state of the entity, which is what distinguishes\n  them from HC8 3D models of what survives. Requires the period it depicts and the\n  evidence it is derived from (`wasDerivedFrom`, inherited from PROV-O), so a reconstruction\n  is never mistaken for a record of what survives. HDTO v1.1 has no reconstruction\n  or hypothesis class; this block is a local extension.'\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml\n- type: object\n  required:\n  - isAbout\n  - mediaType\n  - depictedPeriod\n  - wasDerivedFrom\n  properties:\n    hdtoType:\n      const: hdto:HC7_Digital_Audiovisual_Object\n      description: Narrows the inherited hdtoType to HC7 Digital Audiovisual Object\n        (HC7 is a subclass of HC5 per D7.1), the class D7.1 gives to VR/AR products.\n    mediaType:\n      type: string\n      enum:\n      - model/gltf-binary\n      - model/gltf+json\n      - model/obj\n      - application/json\n      - application/x-unreal-asset\n      description: '`model/gltf-binary` (.glb) or `model/gltf+json` (.gltf) for glTF\n        2.0, `model/obj` for Wavefront OBJ, `application/json` for an OGC 3D Tiles\n        tileset, or `application/x-unreal-asset` for an Unreal Engine asset or project\n        package. The last has no IANA registration; the `x-` form is a placeholder\n        until one exists.'\n    depictedPeriod:\n      type: string\n      description: The period or date the reconstruction depicts, free text or a period\n        term (e.g. \"Iron Age\", \"Helmsdale in 1890\", \"c. 600 BC\"). Maps to dct:temporal.\n      x-jsonld-id: http://purl.org/dc/terms/temporal\n    wasDerivedFrom:\n      type: array\n      minItems: 1\n      description: URI(s) of the evidence the reconstruction is based on (surveys,\n        excavation records, photographs, documents, or a heritage-proposition-set\n        documenting the interpretive argument). Inherited from PROV-O; at least one\n        is required here.\nx-jsonld-prefixes:\n  dct: http://purl.org/dc/terms/\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.virtual-reconstruction\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-09'\n",
+  "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
+  "gitPath": "_sources/virtual-reconstruction"
+}

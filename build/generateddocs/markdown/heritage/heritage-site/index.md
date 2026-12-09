@@ -1,7 +1,7 @@
 
 # Heritage Site (Schema)
 
-`ogc.heritage.heritage-site` *v0.3*
+`ogc.heritage.heritage-site` *v0.5*
 
 A designated heritage site or pilot area, typed as CIDOC-CRM E27 Site. Extends 'place' with site-level designation, responsible organisation and rights fields.
 
@@ -12,22 +12,23 @@ A designated heritage site or pilot area, typed as CIDOC-CRM E27 Site. Extends '
 ## Heritage Site
 
 A `HeritageSite` is a designated cultural heritage site or pilot study area, modelled as
-CIDOC-CRM **E27 Site** — a subclass of E53 Place that carries the semantic notion of a
-purposefully established or recognised location (a palace complex, garden, protected
-landscape, archaeological zone).
+CIDOC-CRM **E27 Site** — a subclass of E26 Physical Feature that CRM defines as pieces of land
+or sea floor (a palace complex, garden, protected landscape, archaeological zone).
 
 This block profiles [`ogc.heritage.place`](../place): a `HeritageSite` *is* a JSON-FG
 Feature. Geometry (a bounding polygon or representative point) stays at the top level under
 `geometry`; CIDOC-CRM attributes are nested under `properties`. The same JSON-FG consequence
-applies: `type` is fixed to `"Feature"`, so the uplifted RDF graph carries no explicit E27
-class triple — SHACL shapes target by `sh:targetSubjectsOf crm:P2_has_type`.
+applies: `type` is fixed to `"Feature"`, so the required `properties.crmType` (fixed
+`crm:E27_Site`, mapped to `rdf:type`) supplies the CRM class, and SHACL shapes target it.
 
 Properties added by this block (beyond those inherited from `place`):
 
 | Property | CRM mapping | Notes |
 |---|---|---|
+| `crmType` (required) | `rdf:type` | Fixed `crm:E27_Site` |
 | `siteType` (required) | `crm:P2_has_type` (@id) | Controlled vocabulary URI, typically Getty AAT |
-| `designation` | `crm:P1_is_identified_by` | Formal designation code or label (e.g. UNESCO list number) |
+| `designation` | `crm:P1_is_identified_by` (nodes) | Repeatable `{reference, authority?, category?, uri?}` designations (e.g. LB31781, SM1870, UNESCO list number) |
+| `theme` | `dct:subject` | Optional SKOS concept URIs (climate change, SDGs, threats) |
 | `responsibleOrganisation` | `crm:P50_has_current_keeper` | Name or URI of the managing body |
 | `rights` | `dct:rights` | Access/reuse rights URI (Creative Commons, rightsstatements.org) |
 
@@ -48,10 +49,9 @@ top-level boundary; the place hierarchy handles subdivision.
 
 Every instance requires `properties.hdtoType`, a fixed `const` of
 `hdto:HC3_Tangible_Heritage_Entity`, mapped via `context.jsonld` directly to `rdf:type` — asserted
-on a plain JSON-LD parse, no post-processing step needed. Unlike `heritage-object`, this block has
-no other CIDOC-CRM class triple to derive HC3 from (it profiles `place`, whose JSON-FG envelope
-fixes `type` to the literal `"Feature"`), so `hdtoType` is declared directly rather than derived
-from an existing class.
+on a plain JSON-LD parse, no post-processing step needed. Like `heritage-object`, HC3 is a
+superclass-compatible co-type of the CRM class (HC3 ⊑ E18, and E27 ⊑ E26 ⊑ E18); it is declared
+directly so a plain JSON-LD parse asserts it.
 
 ## Examples
 
@@ -93,10 +93,16 @@ The Reggia di Venaria pilot area as a heritage site: UNESCO World Heritage desig
     "identifier": "RV-SITE-001",
     "name": "Reggia di Venaria Reale",
     "siteType": "http://vocab.getty.edu/aat/300006915",
-    "designation": "UNESCO World Heritage List no. 823",
+    "designation": [
+      {
+        "reference": "World Heritage List no. 823",
+        "authority": "UNESCO"
+      }
+    ],
     "responsibleOrganisation": "Consorzio delle Residenze Reali Sabaude",
     "rights": "https://creativecommons.org/licenses/by/4.0/",
     "sameAs": "http://vocab.getty.edu/tgn/7011057",
+    "crmType": "crm:E27_Site",
     "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
   }
 }
@@ -140,10 +146,16 @@ The Reggia di Venaria pilot area as a heritage site: UNESCO World Heritage desig
     "identifier": "RV-SITE-001",
     "name": "Reggia di Venaria Reale",
     "siteType": "http://vocab.getty.edu/aat/300006915",
-    "designation": "UNESCO World Heritage List no. 823",
+    "designation": [
+      {
+        "reference": "World Heritage List no. 823",
+        "authority": "UNESCO"
+      }
+    ],
     "responsibleOrganisation": "Consorzio delle Residenze Reali Sabaude",
     "rights": "https://creativecommons.org/licenses/by/4.0/",
     "sameAs": "http://vocab.getty.edu/tgn/7011057",
+    "crmType": "crm:E27_Site",
     "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
   }
 }
@@ -157,16 +169,19 @@ The Reggia di Venaria pilot area as a heritage site: UNESCO World Heritage desig
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/site/reggia-di-venaria> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E27_Site,
         geojson:Feature ;
+    rdfs:label "Reggia di Venaria Reale" ;
     dct:rights "https://creativecommons.org/licenses/by/4.0/" ;
-    crm:P1_is_identified_by "RV-SITE-001",
-        "UNESCO World Heritage List no. 823" ;
+    crm:P1_is_identified_by [ dct:publisher "UNESCO" ;
+            crm:P190_has_symbolic_content "World Heritage List no. 823" ],
+        "RV-SITE-001" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300006915> ;
     crm:P50_has_current_keeper "Consorzio delle Residenze Reali Sabaude" ;
-    crm:P87_is_identified_by "Reggia di Venaria Reale" ;
     owl:sameAs <http://vocab.getty.edu/tgn/7011057> ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 7.617e+00 4.513e+01 ) ( 7.642e+00 4.513e+01 ) ( 7.642e+00 4.5145e+01 ) ( 7.617e+00 4.5145e+01 ) ( 7.617e+00 4.513e+01 ) ) ) ] .
@@ -213,9 +228,15 @@ The Villa Portelli garden (Malta pilot) as a heritage site: national monument de
     "identifier": "MT-SITE-GARDEN-01",
     "name": "Villa Portelli Garden",
     "siteType": "http://vocab.getty.edu/aat/300008012",
-    "designation": "Grade 1 Scheduled Monument (Malta)",
+    "designation": [
+      {
+        "reference": "Grade 1 Scheduled Monument",
+        "authority": "Superintendence of Cultural Heritage, Malta"
+      }
+    ],
     "responsibleOrganisation": "Heritage Malta",
     "rights": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "crmType": "crm:E27_Site",
     "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
   }
 }
@@ -259,9 +280,15 @@ The Villa Portelli garden (Malta pilot) as a heritage site: national monument de
     "identifier": "MT-SITE-GARDEN-01",
     "name": "Villa Portelli Garden",
     "siteType": "http://vocab.getty.edu/aat/300008012",
-    "designation": "Grade 1 Scheduled Monument (Malta)",
+    "designation": [
+      {
+        "reference": "Grade 1 Scheduled Monument",
+        "authority": "Superintendence of Cultural Heritage, Malta"
+      }
+    ],
     "responsibleOrganisation": "Heritage Malta",
     "rights": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "crmType": "crm:E27_Site",
     "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
   }
 }
@@ -274,16 +301,19 @@ The Villa Portelli garden (Malta pilot) as a heritage site: national monument de
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/site/villa-portelli-garden> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E27_Site,
         geojson:Feature ;
+    rdfs:label "Villa Portelli Garden" ;
     dct:rights "https://creativecommons.org/licenses/by-nc/4.0/" ;
-    crm:P1_is_identified_by "Grade 1 Scheduled Monument (Malta)",
+    crm:P1_is_identified_by [ dct:publisher "Superintendence of Cultural Heritage, Malta" ;
+            crm:P190_has_symbolic_content "Grade 1 Scheduled Monument" ],
         "MT-SITE-GARDEN-01" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300008012> ;
     crm:P50_has_current_keeper "Heritage Malta" ;
-    crm:P87_is_identified_by "Villa Portelli Garden" ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 1.4512e+01 3.5895e+01 ) ( 1.4516e+01 3.5895e+01 ) ( 1.4516e+01 3.5898e+01 ) ( 1.4512e+01 3.5898e+01 ) ( 1.4512e+01 3.5895e+01 ) ) ) ] .
 
@@ -298,7 +328,7 @@ title: Heritage Site
 description: 'A designated cultural heritage site or pilot study area, typed as CIDOC-CRM
   E27 Site
 
-  (a subclass of E53 Place and E26 Physical Feature). Profiles ogc.heritage.place,
+  (a subclass of E26 Physical Feature). Profiles ogc.heritage.place,
 
   inheriting JSON-FG geometry and core CIDOC-CRM place attributes, and adding site-level
 
@@ -330,11 +360,49 @@ allOf:
           x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P2_has_type
           x-jsonld-type: '@id'
         designation:
-          type: string
-          description: Formal heritage designation code or label, e.g. a UNESCO World
-            Heritage List reference number or national inventory entry. Maps to crm:P1_is_identified_by
-            as a second identifier alongside the local inventory identifier.
+          type: array
+          description: 'Formal heritage designations of the site (a site can have
+            several: a listing, a scheduling, a World Heritage inscription). Each
+            entry maps to a crm:P1_is_identified_by identifier node.'
+          items:
+            type: object
+            required:
+            - reference
+            properties:
+              reference:
+                type: string
+                description: The designation's reference or label, e.g. "LB31781",
+                  "SM1870", "World Heritage List no. 823" (crm:P190_has_symbolic_content).
+                x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P190_has_symbolic_content
+              authority:
+                type: string
+                description: Body that made the designation, e.g. "Historic Environment
+                  Scotland", "UNESCO" (dct:publisher).
+                x-jsonld-id: http://purl.org/dc/terms/publisher
+              category:
+                type: string
+                description: Designation category or grade, e.g. "Category B", "Grade
+                  1" (dct:type).
+                x-jsonld-id: http://purl.org/dc/terms/type
+              uri:
+                type: string
+                format: uri
+                description: URI of the designation record, e.g. a trove.scot or HES
+                  page (@id).
+                x-jsonld-id: '@id'
           x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
+          x-jsonld-container: '@set'
+        theme:
+          type: array
+          description: Themes the site is associated with (e.g. climate change, decolonization,
+            a Sustainable Development Goal, a threat), as SKOS concept URIs. Maps
+            to dct:subject.
+          items:
+            type: string
+            format: uri
+          x-jsonld-id: http://purl.org/dc/terms/subject
+          x-jsonld-type: '@id'
+          x-jsonld-container: '@set'
         responsibleOrganisation:
           type: string
           description: Name or URI of the body responsible for managing or custodying
@@ -345,18 +413,26 @@ allOf:
           description: Access and use rights statement, preferably a Creative Commons
             or rights statement URI (dct:rights).
           x-jsonld-id: http://purl.org/dc/terms/rights
+        crmType:
+          type: string
+          const: crm:E27_Site
+          description: Fixed CIDOC-CRM class (E27 Site). Maps via context directly
+            to rdf:type, because the JSON-FG envelope fixes `type` to the literal
+            "Feature" and so emits no CRM class of its own. Gives SHACL shapes a class
+            to target.
+          x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+          x-jsonld-type: '@id'
         hdtoType:
           type: string
           const: hdto:HC3_Tangible_Heritage_Entity
-          description: "Fixed HDTO co-type (ECCCH Heritage Digital Twin Ontology,
-            D7.1). Maps via context directly to rdf:type. Required so every instance
-            is HDTO-typed on a plain JSON-LD parse \u2014 this block has no other
-            CIDOC-CRM class triple to derive it from (it profiles `place`, whose JSON-FG
-            envelope fixes `type` to the literal `\"Feature\"`)."
+          description: Fixed HDTO co-type (ECCCH Heritage Digital Twin Ontology, D7.1).
+            Maps via context directly to rdf:type. Required so every instance is HDTO-typed
+            on a plain JSON-LD parse, without a post-processing step.
           x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
           x-jsonld-type: '@id'
       required:
       - siteType
+      - crmType
       - hdtoType
 x-jsonld-prefixes:
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
@@ -366,8 +442,8 @@ x-jsonld-prefixes:
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.heritage-site
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.5'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -471,9 +547,27 @@ Links to the schema:
       "@id": "crm:P2_has_type",
       "@type": "@id"
     },
-    "designation": "crm:P1_is_identified_by",
+    "designation": {
+      "@context": {
+        "reference": "crm:P190_has_symbolic_content",
+        "authority": "dct:publisher",
+        "category": "dct:type",
+        "uri": "@id"
+      },
+      "@id": "crm:P1_is_identified_by",
+      "@container": "@set"
+    },
+    "theme": {
+      "@id": "dct:subject",
+      "@type": "@id",
+      "@container": "@set"
+    },
     "responsibleOrganisation": "crm:P50_has_current_keeper",
     "rights": "dct:rights",
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "hdtoType": {
       "@id": "rdf:type",
       "@type": "@id"
@@ -489,7 +583,7 @@ Links to the schema:
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "hdto": "http://isl.ics.forth.gr/ontology/echoes/",
     "identifier": "crm:P1_is_identified_by",
-    "name": "crm:P87_is_identified_by",
+    "name": "rdfs:label",
     "placeType": {
       "@id": "crm:P2_has_type",
       "@type": "@id"
@@ -513,7 +607,7 @@ You can find the full JSON-LD context here:
 ## Sources
 
 * [CIDOC-CRM E27 Site](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E27)
-* [HERITALISE D8.2 REQ-001](https://heritalise-eccch.eu/)
+* [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers
 

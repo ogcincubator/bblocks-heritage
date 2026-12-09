@@ -1,5 +1,6 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-surrogate/context.jsonld",
+  "provType": "Entity",
   "id": "https://data.heritagemalta.org/digital-surrogate/villap-photo-neg-1953-001-dig",
   "type": "DigitalSurrogate",
   "isAbout": "https://data.heritagemalta.org/place/villa-portelli",

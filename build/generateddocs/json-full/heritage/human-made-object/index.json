@@ -1,0 +1,109 @@
+
+
+{
+  "itemIdentifier": "ogc.heritage.human-made-object",
+  "name": "Heritage Human-Made Object",
+  "abstract": "A human-made physical heritage item (artwork, tool, furniture, architectural element), modelled as a CIDOC-CRM E22 Human-Made Object. Profile of heritage-object adding an optional production period.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-09T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "dateOfLastChange": "2026-12-09",
+  "rdfType": [
+    "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object"
+  ],
+  "sources": [
+    {
+      "title": "CIDOC-CRM E22 Human-Made Object",
+      "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22"
+    }
+  ],
+  "tags": [
+    "heritage",
+    "cidoc-crm",
+    "object",
+    "human-made"
+  ],
+  "group": "Heritage object profiles",
+  "isProfileOf": [
+    "ogc.heritage.heritage-object"
+  ],
+  "shaclShapes": {
+    "ogc.heritage.human-made-object": [
+      "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/shapes.shacl"
+    ],
+    "ogc.heritage.heritage-object": [
+      "https://ogcincubator.github.io/bblocks-heritage/_sources/heritage-object/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.heritage.heritage-object"
+  ],
+  "ldContext": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/context.jsonld",
+  "schema": {
+    "application/yaml": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/schema.yaml",
+    "application/json": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/schema.json"
+  },
+  "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/schema.yaml",
+  "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/context.jsonld",
+  "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/resolvedProperties.json",
+  "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/human-made-object/",
+  "description": "## Heritage Human-Made Object\n\nA `HumanMadeObject` is a heritage object known to be made by people: an artwork, a tool, a piece\nof furniture, a decorative object, an architectural element. It is a profile of\n[`heritage-object`](../heritage-object) that fixes `type` to `HumanMadeObject`\n(`crm:E22_Human-Made_Object`) and adds an optional `productionPeriod` (`dct:created`).\n\nWhy a profile rather than the generic base: `E22` is a subclass of `E24 Physical Human-Made\nThing`, the domain of the CRM production properties (`P108i was produced by`), which a plain\n`E19 Physical Object` does not have. Buildings and architectural spaces are also E22; they reach\nit through their own `choType` and do not need this block.\n\nThe sibling profile for fossils, taxidermy and other specimens is\n[`natural-specimen`](../natural-specimen).\n",
+  "examples": [
+    {
+      "title": "A catalogued fishing creel with production period (WHM)",
+      "content": "A museum artefact typed as a human-made object, with an approximate production period.",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/examples/fishing-creel.json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/human-made-object/example_1_1.json",
+          "sizeBytes": 370,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45\",\n  \"type\": \"HumanMadeObject\",\n  \"identifier\": \"WHM-1923.45\",\n  \"title\": \"Fishing creel\",\n  \"description\": \"A woven angler's creel, part of the West Highland Museum's fishing and sporting collection.\",\n  \"productionPeriod\": \"1900/1930\",\n  \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/human-made-object/example_1_1.jsonld",
+          "sizeBytes": 492,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45\",\n  \"type\": \"HumanMadeObject\",\n  \"identifier\": \"WHM-1923.45\",\n  \"title\": \"Fishing creel\",\n  \"description\": \"A woven angler's creel, part of the West Highland Museum's fishing and sporting collection.\",\n  \"productionPeriod\": \"1900/1930\",\n  \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/human-made-object/example_1_1.ttl",
+          "sizeBytes": 533,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n\n<https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45> a hdto:HC3_Tangible_Heritage_Entity,\n        crm:E22_Human-Made_Object ;\n    dct:created \"1900/1930\" ;\n    crm:P102_has_title \"Fishing creel\" ;\n    crm:P1_is_identified_by \"WHM-1923.45\" ;\n    crm:P3_has_note \"A woven angler's creel, part of the West Highland Museum's fishing and sporting collection.\" .\n\n"
+        }
+      ]
+    },
+    {
+      "title": "A minimal human-made object (HHAS)",
+      "content": "Only `id`, `type`, `identifier`, `title` and the HDTO co-type are required.",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/examples/herring-barrel.json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/human-made-object/example_2_1.json",
+          "sizeBytes": 219,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001\",\n  \"type\": \"HumanMadeObject\",\n  \"identifier\": \"HHAS-001\",\n  \"title\": \"Herring barrel\",\n  \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/human-made-object/example_2_1.jsonld",
+          "sizeBytes": 341,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001\",\n  \"type\": \"HumanMadeObject\",\n  \"identifier\": \"HHAS-001\",\n  \"title\": \"Herring barrel\",\n  \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/human-made-object/example_2_1.ttl",
+          "sizeBytes": 340,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n\n<https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001> a hdto:HC3_Tangible_Heritage_Entity,\n        crm:E22_Human-Made_Object ;\n    crm:P102_has_title \"Herring barrel\" ;\n    crm:P1_is_identified_by \"HHAS-001\" .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Human-Made Object\ndescription: 'A human-made physical heritage item (artwork, tool, furniture, decorative\n  object, architectural\n\n  element...), modelled as a CIDOC-CRM E22 Human-Made Object. Profiles\n\n  ogc.heritage.heritage-object: it fixes `type` to `HumanMadeObject` and adds an optional\n\n  production period. Use it instead of the generic E19 base whenever the object is\n  known to be\n\n  human-made; E22 is a subclass of E24 Physical Human-Made Thing, the domain of the\n  CRM\n\n  production properties.\n\n  '\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml\n- type: object\n  required:\n  - type\n  properties:\n    type:\n      const: HumanMadeObject\n      description: Fixed type token (maps to crm:E22_Human-Made_Object).\n    productionPeriod:\n      type: string\n      description: Date or date range of production, ISO 8601 or free text (e.g. \"1900/1930\",\n        \"late 19th century\"). Maps to dct:created.\n      x-jsonld-id: http://purl.org/dc/terms/created\nx-jsonld-prefixes:\n  dct: http://purl.org/dc/terms/\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.human-made-object\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-09'\n",
+  "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
+  "gitPath": "_sources/human-made-object"
+}

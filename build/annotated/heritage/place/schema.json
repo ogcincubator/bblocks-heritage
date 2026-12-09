@@ -19,6 +19,17 @@
           "type": "object",
           "description": "CIDOC-CRM E53 Place attributes, nested per JSON-FG/GeoJSON convention.",
           "properties": {
+            "crmType": {
+              "type": "string",
+              "enum": [
+                "crm:E53_Place",
+                "crm:E27_Site",
+                "crm:E26_Physical_Feature"
+              ],
+              "description": "CIDOC-CRM class of the place, mapped via context to rdf:type (the JSON-FG `type` is the literal \"Feature\", so it emits no CRM class of its own). `crm:E53_Place` is the plain case; profiles narrow it to E27 Site (heritage-site) or E26 Physical Feature (route).",
+              "x-jsonld-id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "x-jsonld-type": "@id"
+            },
             "identifier": {
               "type": "string",
               "description": "A local gazetteer or inventory identifier (CIDOC-CRM P1_is_identified_by).",
@@ -26,8 +37,8 @@
             },
             "name": {
               "type": "string",
-              "description": "The place's name (CIDOC-CRM P87_is_identified_by, via an implied E44 Place Appellation).",
-              "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P87_is_identified_by"
+              "description": "The place's name (rdfs:label). CRM 7.1.3 no longer has P87; a CRM-native name would be a typed appellation node, which this block does not model.",
+              "x-jsonld-id": "http://www.w3.org/2000/01/rdf-schema#label"
             },
             "placeType": {
               "type": "string",
@@ -52,6 +63,7 @@
             }
           },
           "required": [
+            "crmType",
             "identifier",
             "name"
           ]
@@ -65,12 +77,14 @@
   ],
   "x-jsonld-prefixes": {
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
-    "owl": "http://www.w3.org/2002/07/owl#"
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.place",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.1",
-    "dateOfLastChange": "2026-06-25"
+    "version": "0.3",
+    "dateOfLastChange": "2026-12-09"
   }
 }

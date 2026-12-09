@@ -3,16 +3,19 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/site/villa-portelli-garden> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E27_Site,
         geojson:Feature ;
+    rdfs:label "Villa Portelli Garden" ;
     dct:rights "https://creativecommons.org/licenses/by-nc/4.0/" ;
-    crm:P1_is_identified_by "Grade 1 Scheduled Monument (Malta)",
+    crm:P1_is_identified_by [ dct:publisher "Superintendence of Cultural Heritage, Malta" ;
+            crm:P190_has_symbolic_content "Grade 1 Scheduled Monument" ],
         "MT-SITE-GARDEN-01" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300008012> ;
     crm:P50_has_current_keeper "Heritage Malta" ;
-    crm:P87_is_identified_by "Villa Portelli Garden" ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 1.4512e+01 3.5895e+01 ) ( 1.4516e+01 3.5895e+01 ) ( 1.4516e+01 3.5898e+01 ) ( 1.4512e+01 3.5898e+01 ) ( 1.4512e+01 3.5895e+01 ) ) ) ] .
 

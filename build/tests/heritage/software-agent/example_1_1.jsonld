@@ -1,0 +1,10 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/software-agent/context.jsonld",
+  "id": "https://heritalise-eccch.eu/resource/software/agisoft-metashape",
+  "agentType": "prov:SoftwareAgent",
+  "provType": "Agent",
+  "name": "Agisoft Metashape",
+  "version": "2.1.1",
+  "seeAlso": "https://www.agisoft.com/",
+  "crmdigType": "crmdig:D14_Software"
+}

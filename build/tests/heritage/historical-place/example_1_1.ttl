@@ -2,15 +2,17 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise.eu/venaria/historical-place/sala-scudieri-1720> a geojson:Feature ;
+<https://heritalise.eu/venaria/historical-place/sala-scudieri-1720> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "Sala degli Scudieri" ;
     crm:P1_is_identified_by "ASTo-VR-inv1720-sala-scudieri" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300004704> ;
     crm:P3_has_note "probable" ;
     crm:P4_has_time-span "1720–1798" ;
     crm:P70i_is_documented_in <https://heritalise.eu/venaria/source-carrier/ASTo-VR-inv1720> ;
-    crm:P87_is_identified_by "Sala degli Scudieri" ;
     crm:P89_falls_within <https://heritalise.eu/venaria/space/sala-10-galleria-est> ;
     owl:sameAs <https://www.wikidata.org/entity/Q999999> ;
     geojson:geometry [ a geojson:Polygon ;

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Heritage Route",
-  "description": "A road, visitor path, internal track or circulation route within or between heritage zones,\ntyped as CIDOC-CRM E26 Physical Feature (a subclass of E53 Place). Profiles\nogc.heritage.place, inheriting JSON-FG geometry and core CIDOC-CRM place attributes,\nand adding route type, surface condition, width, accessibility rating, permitted use\nand a parent-site reference.\n\nGeometry is mandatory (centreline polyline or bounding polygon per JSON-FG).\n",
+  "description": "A road, visitor path, internal track or circulation route within or between heritage zones,\ntyped as CIDOC-CRM E26 Physical Feature (a subclass of E18 Physical Thing). Profiles\nogc.heritage.place, inheriting JSON-FG geometry and core CIDOC-CRM place attributes,\nand adding route type, surface condition, width, accessibility rating, permitted use\nand a parent-site reference.\n\nGeometry is mandatory (centreline polyline or bounding polygon per JSON-FG).\n",
   "allOf": [
     {
       "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.json"
@@ -12,6 +12,13 @@
         "properties": {
           "type": "object",
           "properties": {
+            "crmType": {
+              "type": "string",
+              "const": "crm:E26_Physical_Feature",
+              "description": "Fixed CIDOC-CRM class (E26 Physical Feature). Maps via context directly to rdf:type, because the JSON-FG envelope fixes `type` to the literal \"Feature\" and so emits no CRM class of its own.",
+              "x-jsonld-id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+              "x-jsonld-type": "@id"
+            },
             "routeType": {
               "type": "string",
               "format": "uri",
@@ -21,12 +28,14 @@
             },
             "surface": {
               "type": "string",
-              "description": "Surface material or condition description (e.g. \"gravel\", \"cobblestone\", \"tarmac\", \"unpaved\"). Informational; no controlled vocabulary required."
+              "description": "Surface material or condition description (e.g. \"gravel\", \"cobblestone\", \"tarmac\", \"unpaved\"). Informational; no controlled vocabulary required.",
+              "x-jsonld-id": "http://purl.org/dc/terms/medium"
             },
             "width": {
               "type": "number",
               "minimum": 0,
-              "description": "Approximate path or road width in metres."
+              "description": "Approximate path or road width in metres.",
+              "x-jsonld-id": "http://purl.org/dc/terms/extent"
             },
             "accessibilityRating": {
               "type": "string",
@@ -35,7 +44,8 @@
             },
             "permittedUse": {
               "type": "string",
-              "description": "Permitted use categories for this route (e.g. \"pedestrian only\", \"vehicles permitted\", \"service access only\"). Informational."
+              "description": "Permitted use categories for this route (e.g. \"pedestrian only\", \"vehicles permitted\", \"service access only\"). Informational.",
+              "x-jsonld-id": "http://purl.org/dc/terms/accessRights"
             },
             "parentSite": {
               "type": "string",
@@ -46,19 +56,22 @@
             }
           },
           "required": [
-            "routeType"
+            "routeType",
+            "crmType"
           ]
         }
       }
     }
   ],
   "x-jsonld-prefixes": {
-    "crm": "http://www.cidoc-crm.org/cidoc-crm/"
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "crm": "http://www.cidoc-crm.org/cidoc-crm/",
+    "dct": "http://purl.org/dc/terms/"
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.route",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.1",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.4",
+    "dateOfLastChange": "2026-12-09"
   }
 }

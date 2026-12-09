@@ -1,7 +1,7 @@
 
 # Source Carrier (Schema)
 
-`ogc.heritage.source-carrier` *v0.1*
+`ogc.heritage.source-carrier` *v0.4*
 
 A physical original document, photograph, drawing, negative or bound volume that carries heritage information, modelled as CIDOC-CRM E31 Document. Records the physical carrier from which digital surrogates are derived, with repository, archival code, and rights metadata.
 
@@ -36,11 +36,11 @@ The JSON `type: "SourceCarrier"` token maps to `crm:E31_Document` via the JSON-L
 | Property | JSON key | CRM / DCT mapping | Required |
 |----------|----------|--------------------|----------|
 | Type token | `type` | `@type` → `crm:E31_Document` | yes |
-| Carrier type | `carrierType` | `crm:P2_has_type` (Getty AAT URI) | yes |
+| Carrier type | `carrierType` | `crm:P2_has_type` (Getty AAT URI) | no |
 | Title | `title` | `crm:P102_has_title` | yes |
 | Creator(s) | `creator` | `dct:creator` | no |
 | Date / period | `datePeriod` | `crm:P4_has_time-span` | no |
-| Language | `language` | `crm:P72_has_language` (BCP 47) | no |
+| Language | `language` | `dct:language` (BCP 47) | no |
 | Repository | `repository` | `crm:P50_has_current_keeper` | no |
 | Archival code | `archivalCode` | `crm:P1_is_identified_by` | no |
 | Collection / series | `collection` | `dct:isPartOf` | no |
@@ -51,10 +51,12 @@ The JSON `type: "SourceCarrier"` token maps to `crm:E31_Document` via the JSON-L
 
 ## Design notes
 
-- **E31 Document as dual nature** — In CIDOC-CRM, E31 Document is a subclass of both E22 Man-Made
-  Object (it has physical existence) and E73 Information Object (it carries propositional content).
-  This block exploits both: the physical attributes (format, condition, repository) and the
-  documentary function (`P70_documents` the heritage subject).
+- **E31 Document is immaterial** — In CIDOC-CRM 7.1.3, E31 Document is a subclass of E73
+  Information Object only: it is the propositional content, not the physical item. This block
+  also records physical attributes (format, condition, repository), whose CRM domains
+  (E18 Physical Thing, via `P44` and `P50`) E31 does not have. The carrier is therefore co-typed
+  E22 Human-Made Object (`crmType`) as well as E31, the pragmatic stand-in for CRM's own pattern
+  of a physical object that `P128 carries` a document.
 - **`carrierType` as Getty AAT URI** — Use Getty AAT to distinguish carrier subtypes rather than a
   free text `subtype` field. Example URIs: manuscript (300265483), photograph (300046300),
   architectural drawing (300034787), photographic negative (300127173), bound volume (300028051).
@@ -85,9 +87,12 @@ An 18th-century architectural plan of the Reggia di Venaria's piano nobile, held
 {
   "type": "SourceCarrier",
   "id": "https://heritalise-eccch.eu/resource/carrier/asto-venaria-mazzo12-n3",
+  "crmType": "crm:E22_Human-Made_Object",
   "carrierType": "http://vocab.getty.edu/aat/300034787",
   "title": "Pianta del piano nobile della Reggia di Venaria — Juvarra, c. 1716",
-  "creator": ["https://vocab.getty.edu/ulan/500115568"],
+  "creator": [
+    "http://vocab.getty.edu/ulan/500115568"
+  ],
   "datePeriod": "c. 1716",
   "language": "it",
   "repository": "Archivio di Stato di Torino",
@@ -107,10 +112,11 @@ An 18th-century architectural plan of the Reggia di Venaria's piano nobile, held
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/context.jsonld",
   "type": "SourceCarrier",
   "id": "https://heritalise-eccch.eu/resource/carrier/asto-venaria-mazzo12-n3",
+  "crmType": "crm:E22_Human-Made_Object",
   "carrierType": "http://vocab.getty.edu/aat/300034787",
   "title": "Pianta del piano nobile della Reggia di Venaria \u2014 Juvarra, c. 1716",
   "creator": [
-    "https://vocab.getty.edu/ulan/500115568"
+    "http://vocab.getty.edu/ulan/500115568"
   ],
   "datePeriod": "c. 1716",
   "language": "it",
@@ -129,9 +135,11 @@ An 18th-century architectural plan of the Reggia di Venaria's piano nobile, held
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 
-<https://heritalise-eccch.eu/resource/carrier/asto-venaria-mazzo12-n3> a crm:E31_Document ;
-    dct:creator <https://vocab.getty.edu/ulan/500115568> ;
+<https://heritalise-eccch.eu/resource/carrier/asto-venaria-mazzo12-n3> a crm:E22_Human-Made_Object,
+        crm:E31_Document ;
+    dct:creator <http://vocab.getty.edu/ulan/500115568> ;
     dct:isPartOf "Corte — Venaria Reale" ;
+    dct:language "it" ;
     dct:rights "http://rightsstatements.org/vocab/InC-EDU/1.0/" ;
     crm:P102_has_title "Pianta del piano nobile della Reggia di Venaria — Juvarra, c. 1716" ;
     crm:P1_is_identified_by "ASTo, Corte, Venaria Reale, mazzo 12, n. 3" ;
@@ -140,8 +148,7 @@ An 18th-century architectural plan of the Reggia di Venaria's piano nobile, held
     crm:P44_has_condition "good — minor foxing on margins" ;
     crm:P4_has_time-span "c. 1716" ;
     crm:P50_has_current_keeper "Archivio di Stato di Torino" ;
-    crm:P70_documents <https://heritalise-eccch.eu/resource/building/galleria-grande> ;
-    crm:P72_has_language "it" .
+    crm:P70_documents <https://heritalise-eccch.eu/resource/building/galleria-grande> .
 
 
 ```
@@ -154,6 +161,7 @@ A c. 1920 photograph of the Villa Portelli main facade, held at the Malta Nation
 {
   "type": "SourceCarrier",
   "id": "https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042",
+  "crmType": "crm:E22_Human-Made_Object",
   "carrierType": "http://vocab.getty.edu/aat/300046300",
   "title": "Villa Portelli main facade — exterior view, c. 1920",
   "datePeriod": "c. 1920",
@@ -174,6 +182,7 @@ A c. 1920 photograph of the Villa Portelli main facade, held at the Malta Nation
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/context.jsonld",
   "type": "SourceCarrier",
   "id": "https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042",
+  "crmType": "crm:E22_Human-Made_Object",
   "carrierType": "http://vocab.getty.edu/aat/300046300",
   "title": "Villa Portelli main facade \u2014 exterior view, c. 1920",
   "datePeriod": "c. 1920",
@@ -192,7 +201,8 @@ A c. 1920 photograph of the Villa Portelli main facade, held at the Malta Nation
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 
-<https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042> a crm:E31_Document ;
+<https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042> a crm:E22_Human-Made_Object,
+        crm:E31_Document ;
     dct:isPartOf "Maltese Heritage Photography Collection" ;
     dct:rights "http://rightsstatements.org/vocab/NoC-NC/1.0/" ;
     crm:P102_has_title "Villa Portelli main facade — exterior view, c. 1920" ;
@@ -221,9 +231,17 @@ type: object
 required:
 - id
 - type
-- carrierType
+- crmType
 - title
 properties:
+  crmType:
+    const: crm:E22_Human-Made_Object
+    description: Fixed CIDOC-CRM co-type (E22 Human-Made Object), mapped to rdf:type.
+      The carrier is a physical item as well as a document (E31), and the physical
+      properties here (condition, keeper) need a physical class in CRM 7.1.3, where
+      E31 is immaterial.
+    x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+    x-jsonld-type: '@id'
   id:
     type: string
     format: uri
@@ -267,7 +285,7 @@ properties:
     type: string
     description: BCP 47 language code of the textual content, if applicable (e.g.
       "it", "en", "mt").
-    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P72_has_language
+    x-jsonld-id: http://purl.org/dc/terms/language
   repository:
     type: string
     description: Name or URI of the institution holding the physical carrier (crm:P50_has_current_keeper).
@@ -310,11 +328,12 @@ x-jsonld-extra-terms:
 x-jsonld-prefixes:
   crm: http://www.cidoc-crm.org/cidoc-crm/
   dct: http://purl.org/dc/terms/
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.source-carrier
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -330,6 +349,10 @@ Links to the schema:
 {
   "@context": {
     "SourceCarrier": "crm:E31_Document",
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "id": "@id",
     "type": "@type",
     "carrierType": {
@@ -342,7 +365,7 @@ Links to the schema:
       "@type": "@id"
     },
     "datePeriod": "crm:P4_has_time-span",
-    "language": "crm:P72_has_language",
+    "language": "dct:language",
     "repository": "crm:P50_has_current_keeper",
     "archivalCode": "crm:P1_is_identified_by",
     "collection": "dct:isPartOf",
@@ -355,6 +378,7 @@ Links to the schema:
     },
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "dct": "http://purl.org/dc/terms/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "@version": 1.1
   }
 }
@@ -367,8 +391,6 @@ You can find the full JSON-LD context here:
 
 * [CIDOC-CRM E31 Document](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E31)
 * [ISAD(G) General International Standard Archival Description](https://www.ica.org/sites/default/files/CBPS_2000_Guidelines_ISAD%28G%29_Second-edition_EN.pdf)
-* [HERITALISE D8.2 REQ-012 (Original Historical Source Carrier)](https://heritalise-eccch.eu/)
-* [HERITALISE D8.2 MT-05 (Historic Photographs, Malta)](https://heritalise-eccch.eu/)
 
 # For developers
 

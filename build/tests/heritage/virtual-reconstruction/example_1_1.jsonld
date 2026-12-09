@@ -1,0 +1,15 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/context.jsonld",
+  "id": "https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-helmsdale-1890",
+  "provType": "Entity",
+  "identifier": "HHAS-REC-001",
+  "isAbout": "https://heritalise-eccch.eu/resource/site/helmsdale",
+  "mediaType": "model/gltf-binary",
+  "depictedPeriod": "Helmsdale in 1890",
+  "wasDerivedFrom": [
+    "https://heritalise-eccch.eu/resource/photo/helmsdale-harbour-1890s",
+    "https://heritalise-eccch.eu/resource/document/helmsdale-plan-1891"
+  ],
+  "crmdigType": "crmdig:D9_Data_Object",
+  "hdtoType": "hdto:HC7_Digital_Audiovisual_Object"
+}

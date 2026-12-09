@@ -4,16 +4,19 @@
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/site/reggia-di-venaria> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E27_Site,
         geojson:Feature ;
+    rdfs:label "Reggia di Venaria Reale" ;
     dct:rights "https://creativecommons.org/licenses/by/4.0/" ;
-    crm:P1_is_identified_by "RV-SITE-001",
-        "UNESCO World Heritage List no. 823" ;
+    crm:P1_is_identified_by [ dct:publisher "UNESCO" ;
+            crm:P190_has_symbolic_content "World Heritage List no. 823" ],
+        "RV-SITE-001" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300006915> ;
     crm:P50_has_current_keeper "Consorzio delle Residenze Reali Sabaude" ;
-    crm:P87_is_identified_by "Reggia di Venaria Reale" ;
     owl:sameAs <http://vocab.getty.edu/tgn/7011057> ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 7.617e+00 4.513e+01 ) ( 7.642e+00 4.513e+01 ) ( 7.642e+00 4.5145e+01 ) ( 7.617e+00 4.5145e+01 ) ( 7.617e+00 4.513e+01 ) ) ) ] .

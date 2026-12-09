@@ -1,0 +1,24 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/context.jsonld",
+  "provType": "Entity",
+  "id": "https://example.org/synthetic/hbim-element/SynGuid000000000000002",
+  "identifier": "SynGuid000000000000002",
+  "crmdigType": "crmdig:D9_Data_Object",
+  "hdtoType": "hdto:HC5_Digital_Representation",
+  "ifcGlobalId": "SynGuid000000000000002",
+  "ifcClass": "IFCSLAB",
+  "ifcTag": "902002",
+  "sourceCategory": "Floors",
+  "sourceFamilyName": "Floor",
+  "sourceTypeName": "SYN_Floor_Type_B",
+  "ifcProperties": [
+    {
+      "propertySet": "Pset_SlabCommon",
+      "propertyName": "LoadBearing",
+      "valueType": "IFCBOOLEAN",
+      "value": false,
+      "lexicalValue": ".F.",
+      "unit": null
+    }
+  ]
+}

@@ -3,7 +3,7 @@ title: Heritage Route
 description: 'A road, visitor path, internal track or circulation route within or
   between heritage zones,
 
-  typed as CIDOC-CRM E26 Physical Feature (a subclass of E53 Place). Profiles
+  typed as CIDOC-CRM E26 Physical Feature (a subclass of E18 Physical Thing). Profiles
 
   ogc.heritage.place, inheriting JSON-FG geometry and core CIDOC-CRM place attributes,
 
@@ -23,6 +23,14 @@ allOf:
     properties:
       type: object
       properties:
+        crmType:
+          type: string
+          const: crm:E26_Physical_Feature
+          description: Fixed CIDOC-CRM class (E26 Physical Feature). Maps via context
+            directly to rdf:type, because the JSON-FG envelope fixes `type` to the
+            literal "Feature" and so emits no CRM class of its own.
+          x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+          x-jsonld-type: '@id'
         routeType:
           type: string
           format: uri
@@ -35,10 +43,12 @@ allOf:
           type: string
           description: Surface material or condition description (e.g. "gravel", "cobblestone",
             "tarmac", "unpaved"). Informational; no controlled vocabulary required.
+          x-jsonld-id: http://purl.org/dc/terms/medium
         width:
           type: number
           minimum: 0
           description: Approximate path or road width in metres.
+          x-jsonld-id: http://purl.org/dc/terms/extent
         accessibilityRating:
           type: string
           description: Accessibility classification for visitors with reduced mobility
@@ -49,6 +59,7 @@ allOf:
           type: string
           description: Permitted use categories for this route (e.g. "pedestrian only",
             "vehicles permitted", "service access only"). Informational.
+          x-jsonld-id: http://purl.org/dc/terms/accessRights
         parentSite:
           type: string
           format: uri
@@ -58,10 +69,13 @@ allOf:
           x-jsonld-type: '@id'
       required:
       - routeType
+      - crmType
 x-jsonld-prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   crm: http://www.cidoc-crm.org/cidoc-crm/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.route
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'

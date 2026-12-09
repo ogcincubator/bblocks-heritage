@@ -1,0 +1,9 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/software-agent/context.jsonld",
+  "id": "https://heritalise-eccch.eu/resource/software/unreal-engine-5",
+  "agentType": "prov:SoftwareAgent",
+  "provType": "Agent",
+  "name": "Unreal Engine 5",
+  "seeAlso": "https://www.unrealengine.com/",
+  "crmdigType": "crmdig:D14_Software"
+}

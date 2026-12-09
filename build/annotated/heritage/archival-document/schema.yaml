@@ -7,9 +7,18 @@ allOf:
 - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 - type: object
   required:
+  - isAbout
   - mediaType
   - persistentIdentifier
+  - crmType
   properties:
+    crmType:
+      const: crm:E31_Document
+      description: Fixed CIDOC-CRM co-type (E31 Document), mapped to rdf:type. D7.1
+        directs digital documents to E31 (HC5 documents are documents in the sense
+        of E31).
+      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      x-jsonld-type: '@id'
     hdtoType:
       const: hdto:HC5_Digital_Representation
       description: "Pins the inherited hdtoType (from digital-representation, otherwise
@@ -25,8 +34,11 @@ allOf:
       description: '`application/pdf` for a PDF/A document (ISO 19005), `text/xml`
         for a LIDO/XML record, `application/dwg` for an AutoCAD DWG architectural
         drawing, or `image/vnd.dxf` for a DXF drawing exchange file.'
+x-jsonld-prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  crm: http://www.cidoc-crm.org/cidoc-crm/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.archival-document
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'

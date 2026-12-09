@@ -1,0 +1,8 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+
+<https://heritalise-eccch.eu/resource/object/herring-barrel-hhas-001> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E22_Human-Made_Object ;
+    crm:P102_has_title "Herring barrel" ;
+    crm:P1_is_identified_by "HHAS-001" .
+

@@ -1,4 +1,7 @@
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 
-<https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy> crm:P1_is_identified_by "RV-INT-1987-LEGACY" .
+<https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy> a crm:E5_Event,
+        prov:Activity ;
+    crm:P1_is_identified_by "RV-INT-1987-LEGACY" .
 

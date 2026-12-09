@@ -363,7 +363,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.heritage.monitoring-threshold
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -429,7 +429,6 @@ You can find the full JSON-LD context here:
 * [W3C/OGC SOSA ObservableProperty](https://www.w3.org/TR/vocab-ssn/#SOSAObservableProperty)
 * [QUDT Quantities, Units, Dimensions and Types](https://qudt.org/)
 * [CIDOC-CRM E55 Type](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E55)
-* [HERITALISE D8.2 CRRS-011](https://heritalise-eccch.eu/)
 
 # For developers
 

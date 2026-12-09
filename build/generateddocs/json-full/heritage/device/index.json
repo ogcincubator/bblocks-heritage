@@ -1,0 +1,117 @@
+
+
+{
+  "itemIdentifier": "ogc.heritage.device",
+  "name": "Heritage Device",
+  "abstract": "A capture or recording device used on heritage data (3D scanner, 360 camera, drone, audio recorder), recorded as a PROV-O Agent co-typed as CRMdig D8 Digital Device. Profile of actor.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-09T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.2",
+  "dateOfLastChange": "2026-12-09",
+  "sources": [
+    {
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    },
+    {
+      "title": "CRMdig",
+      "link": "https://cidoc-crm.org/crmdig/"
+    }
+  ],
+  "tags": [
+    "heritage",
+    "paradata",
+    "device",
+    "crmdig",
+    "prov"
+  ],
+  "group": "Core",
+  "isProfileOf": [
+    "ogc.heritage.actor"
+  ],
+  "rdfType": [
+    "http://www.cidoc-crm.org/extensions/crmdig/D8_Digital_Device"
+  ],
+  "shaclShapes": {
+    "ogc.heritage.device": [
+      "https://ogcincubator.github.io/bblocks-heritage/_sources/device/shapes.shacl"
+    ],
+    "ogc.heritage.actor": [
+      "https://ogcincubator.github.io/bblocks-heritage/_sources/actor/shapes.shacl"
+    ],
+    "ogc.model.cross-domain.prov": [
+      "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.heritage.actor"
+  ],
+  "ldContext": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/context.jsonld",
+  "schema": {
+    "application/yaml": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/schema.yaml",
+    "application/json": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/schema.json"
+  },
+  "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/device/schema.yaml",
+  "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/device/context.jsonld",
+  "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/resolvedProperties.json",
+  "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/device/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/device/",
+  "description": "## Heritage Device\n\nRecords the equipment behind a capture: \"scanned with an Artec Leo\", \"filmed with a drone\", so\nthat capture settings can be traced. A profile of [`actor`](../actor): a PROV-O Agent co-typed\n`crmdig:D8_Digital_Device`. The class is the one [`monitoring-point`](../monitoring-point) uses for\ninstalled sensors; use `monitoring-point` for a sensor that produces observations and this block\nfor mobile capture equipment. Link it from an [`event`](../event) with `wasAssociatedWith`.\n\nHDTO v1.1 has no device class (its OGC SensorThings crosswalk cites D8 for sensors only), so the\ntyping comes from CRMdig. Recording the device is **recommended, not required**.\nHandheld instruments with no fixed position (lux or UV meters) can also be described as a\n`device` rather than a `monitoring-point`.\n",
+  "examples": [
+    {
+      "title": "A handheld 3D scanner",
+      "content": "A scanner recorded as a device with model and manufacturer.",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/device/examples/scanner.json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/device/example_1_1.json",
+          "sizeBytes": 226,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/device/artec-leo-timespan\",\n  \"provType\": \"Agent\",\n  \"name\": \"Artec Leo 3D scanner\",\n  \"model\": \"Leo\",\n  \"manufacturer\": \"Artec 3D\",\n  \"crmdigType\": \"crmdig:D8_Digital_Device\"\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/device/example_1_1.jsonld",
+          "sizeBytes": 337,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/device/artec-leo-timespan\",\n  \"provType\": \"Agent\",\n  \"name\": \"Artec Leo 3D scanner\",\n  \"model\": \"Leo\",\n  \"manufacturer\": \"Artec 3D\",\n  \"crmdigType\": \"crmdig:D8_Digital_Device\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/device/example_1_1.ttl",
+          "sizeBytes": 482,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\n<https://heritalise-eccch.eu/resource/device/artec-leo-timespan> a crmdig:D8_Digital_Device,\n        prov:Agent ;\n    rdfs:label \"Artec Leo 3D scanner\" ;\n    dct:creator \"Artec 3D\" ;\n    crm:P1_is_identified_by \"Leo\" .\n\n"
+        }
+      ]
+    },
+    {
+      "title": "A 360 camera",
+      "content": "A camera recorded with only the required properties.",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/device/examples/camera-360.json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/device/example_2_1.json",
+          "sizeBytes": 167,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/device/insta360-whm\",\n  \"provType\": \"Agent\",\n  \"name\": \"Insta360 camera\",\n  \"crmdigType\": \"crmdig:D8_Digital_Device\"\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/device/example_2_1.jsonld",
+          "sizeBytes": 278,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/device/insta360-whm\",\n  \"provType\": \"Agent\",\n  \"name\": \"Insta360 camera\",\n  \"crmdigType\": \"crmdig:D8_Digital_Device\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/device/example_2_1.ttl",
+          "sizeBytes": 310,
+          "code": "@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\n<https://heritalise-eccch.eu/resource/device/insta360-whm> a crmdig:D8_Digital_Device,\n        prov:Agent ;\n    rdfs:label \"Insta360 camera\" .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Device\ndescription: 'A capture or recording device used to produce heritage data: a 3D scanner,\n  a 360 camera, a drone, an audio recorder. Profiles actor (PROV-O Agent) and co-types\n  the instance crmdig:D8_Digital_Device, the same class monitoring-point uses for\n  sensors, so devices can be named as agents of capture events (`wasAssociatedWith`).\n  Installed sensors that produce observations are monitoring-point records, not this\n  block.'\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/schema.yaml\n- type: object\n  required:\n  - name\n  - crmdigType\n  properties:\n    crmdigType:\n      const: crmdig:D8_Digital_Device\n      description: Fixed CRMdig co-type (D8 Digital Device). Maps via context directly\n        to rdf:type.\n      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n      x-jsonld-type: '@id'\n    deviceType:\n      type: string\n      format: uri\n      description: Category of device as a controlled vocabulary URI, typically Getty\n        AAT (crm:P2_has_type), e.g. a scanner or a camera.\n      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P2_has_type\n      x-jsonld-type: '@id'\n    model:\n      type: string\n      description: Manufacturer's model name, e.g. \"Leo\" (crm:P1_is_identified_by);\n        the value is shared by every unit of that model, so it designates the model\n        rather than one device.\n      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n    manufacturer:\n      type: string\n      description: Name of the manufacturer, e.g. \"Artec 3D\" (dct:creator).\n      x-jsonld-id: http://purl.org/dc/terms/creator\nx-jsonld-prefixes:\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  crm: http://www.cidoc-crm.org/cidoc-crm/\n  dct: http://purl.org/dc/terms/\n  crmdig: http://www.cidoc-crm.org/extensions/crmdig/\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.device\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.2'\n  dateOfLastChange: '2026-12-09'\n",
+  "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
+  "gitPath": "_sources/device"
+}

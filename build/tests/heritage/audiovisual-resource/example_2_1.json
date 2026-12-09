@@ -1,0 +1,14 @@
+{
+  "id": "https://heritalise-eccch.eu/resource/digital/hhas-drone-kilphedir-001",
+  "identifier": "HHAS-AV-002",
+  "title": "Drone footage, Kilphedir Broch",
+  "isAbout": "https://heritalise-eccch.eu/resource/site/kilphedir-broch",
+  "provType": "Entity",
+  "mediaType": "video/mp4",
+  "duration": "PT3M12S",
+  "wasAttributedTo": [
+    "https://heritalise-eccch.eu/resource/actor/timespan"
+  ],
+  "crmdigType": "crmdig:D9_Data_Object",
+  "hdtoType": "hdto:HC7_Digital_Audiovisual_Object"
+}

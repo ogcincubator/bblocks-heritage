@@ -1,8 +1,10 @@
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://heritalise-eccch.eu/resource/digital/fishing-creel-photo-01> a hdto:HC5_Digital_Representation,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/object/fishing-creel> .
 

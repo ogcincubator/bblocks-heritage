@@ -10,6 +10,7 @@
   },
   "properties": {
     "identifier": "VP-arch1930-south-pergola",
+    "crmType": "crm:E53_Place",
     "name": "South Pergola Terrace",
     "placeType": "http://vocab.getty.edu/aat/300006981",
     "datePeriod": "c. 1890\u20131943",

@@ -1,0 +1,16 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-roundhouse> a hdto:HC7_Digital_Audiovisual_Object,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    dct:format "model/gltf-binary" ;
+    dct:temporal "Iron Age" ;
+    crm:P129_is_about <https://heritalise-eccch.eu/resource/site/kilphedir-broch> ;
+    crm:P1_is_identified_by "HHAS-REC-002" ;
+    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/software/unreal-engine-5> ;
+    prov:wasDerivedFrom <https://heritalise-eccch.eu/resource/document/kilphedir-excavation-record> .
+

@@ -3,12 +3,14 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix topo: <https://purl.org/geojson/topo#> .
 
 <https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-photo-02> a hdto:HC5_Digital_Representation,
         crm:E73_Information_Object,
         crmdig:D9_Data_Object,
+        prov:Entity,
         geojson:Feature ;
     dct:format "image/jpeg" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;

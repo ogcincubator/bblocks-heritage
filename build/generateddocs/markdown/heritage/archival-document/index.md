@@ -1,7 +1,7 @@
 
 # Heritage Archival Document (Schema)
 
-`ogc.heritage.archival-document` *v0.3*
+`ogc.heritage.archival-document` *v0.4*
 
 A digital-representation profile constrained to archival document formats (PDF/A, LIDO/XML), with a mandatory persistent identifier for long-term archival reference.
 
@@ -34,7 +34,9 @@ A LIDO/XML export of the fishing creel's catalogue record, migrated from a legac
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record",
+  "crmType": "crm:E31_Document",
   "identifier": "WHM-1923.45-LIDO",
   "isAbout": "https://heritalise-eccch.eu/resource/object/fishing-creel",
   "mediaType": "text/xml",
@@ -49,7 +51,9 @@ A LIDO/XML export of the fishing creel's catalogue record, migrated from a legac
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record",
+  "crmType": "crm:E31_Document",
   "identifier": "WHM-1923.45-LIDO",
   "isAbout": "https://heritalise-eccch.eu/resource/object/fishing-creel",
   "mediaType": "text/xml",
@@ -65,9 +69,12 @@ A LIDO/XML export of the fishing creel's catalogue record, migrated from a legac
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record> a hdto:HC5_Digital_Representation,
-        crmdig:D9_Data_Object ;
+        crm:E31_Document,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:format "text/xml" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/object/fishing-creel> ;
     crm:P1_is_identified_by "WHM-1923.45-LIDO",
@@ -82,7 +89,9 @@ A ground floor plan of Villa Portelli, held as an AutoCAD DWG file (`application
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan",
+  "crmType": "crm:E31_Document",
   "identifier": "MT-CAD-GFP-001",
   "isAbout": "https://heritalise-eccch.eu/resource/site/villa-portelli",
   "mediaType": "application/dwg",
@@ -101,7 +110,9 @@ A ground floor plan of Villa Portelli, held as an AutoCAD DWG file (`application
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan",
+  "crmType": "crm:E31_Document",
   "identifier": "MT-CAD-GFP-001",
   "isAbout": "https://heritalise-eccch.eu/resource/site/villa-portelli",
   "mediaType": "application/dwg",
@@ -125,7 +136,9 @@ A ground floor plan of Villa Portelli, held as an AutoCAD DWG file (`application
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan> a hdto:HC5_Digital_Representation,
-        crmdig:D9_Data_Object ;
+        crm:E31_Document,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:format "application/dwg" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/site/villa-portelli> ;
     crm:P1_is_identified_by "MT-CAD-GFP-001",
@@ -148,9 +161,18 @@ allOf:
 - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 - type: object
   required:
+  - isAbout
   - mediaType
   - persistentIdentifier
+  - crmType
   properties:
+    crmType:
+      const: crm:E31_Document
+      description: Fixed CIDOC-CRM co-type (E31 Document), mapped to rdf:type. D7.1
+        directs digital documents to E31 (HC5 documents are documents in the sense
+        of E31).
+      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      x-jsonld-type: '@id'
     hdtoType:
       const: hdto:HC5_Digital_Representation
       description: "Pins the inherited hdtoType (from digital-representation, otherwise
@@ -166,11 +188,14 @@ allOf:
       description: '`application/pdf` for a PDF/A document (ISO 19005), `text/xml`
         for a LIDO/XML record, `application/dwg` for an AutoCAD DWG architectural
         drawing, or `image/vnd.dxf` for a DXF drawing exchange file.'
+x-jsonld-prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  crm: http://www.cidoc-crm.org/cidoc-crm/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.archival-document
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -186,10 +211,98 @@ Links to the schema:
 {
   "@context": {
     "wasInfluencedBy": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
     },
     "qualifiedInfluence": {
+      "@context": {
+        "influencer": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:influencer",
+          "@type": "@id"
+        },
+        "activity": {
+          "@context": {
+            "wasAssociatedWith": {
+              "@context": {
+                "href": {
+                  "@type": "@id",
+                  "@id": "oa:hasTarget"
+                },
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            }
+          },
+          "@id": "prov:activity",
+          "@type": "@id"
+        },
+        "agent": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
+        }
+      },
       "@id": "prov:qualifiedInfluence",
       "@type": "@id"
     },
@@ -199,17 +312,33 @@ Links to the schema:
     },
     "id": "@id",
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "rdfs:label",
     "wasGeneratedBy": {
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
@@ -241,27 +370,6 @@ Links to the schema:
       "@id": "prov:wasRevisionOf",
       "@type": "@id"
     },
-    "generatedAtTime": {
-      "@id": "prov:generatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "invalidatedAtTime": {
-      "@id": "prov:invalidatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "value": "prov:value",
-    "qualifiedPrimarySource": {
-      "@id": "prov:qualifiedPrimarySource",
-      "@type": "@id"
-    },
-    "qualifiedQuotation": {
-      "@id": "prov:qualifiedQuotation",
-      "@type": "@id"
-    },
-    "qualifiedRevision": {
-      "@id": "prov:qualifiedRevision",
-      "@type": "@id"
-    },
     "atLocation": {
       "@id": "prov:atLocation",
       "@type": "@id"
@@ -286,6 +394,27 @@ Links to the schema:
       },
       "@id": "rdfs:seeAlso"
     },
+    "generatedAtTime": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "invalidatedAtTime": {
+      "@id": "prov:invalidatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "value": "prov:value",
+    "qualifiedPrimarySource": {
+      "@id": "prov:qualifiedPrimarySource",
+      "@type": "@id"
+    },
+    "qualifiedQuotation": {
+      "@id": "prov:qualifiedQuotation",
+      "@type": "@id"
+    },
+    "qualifiedRevision": {
+      "@id": "prov:qualifiedRevision",
+      "@type": "@id"
+    },
     "qualifiedGeneration": {
       "@id": "prov:qualifiedGeneration",
       "@type": "@id"
@@ -302,8 +431,18 @@ Links to the schema:
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -527,10 +666,13 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "rdfs:label",
     "identifier": "crm:P1_is_identified_by",
     "isAbout": {
       "@id": "crm:P129_is_about",
+      "@type": "@id"
+    },
+    "archivalContext": {
+      "@id": "dct:relation",
       "@type": "@id"
     },
     "mediaType": "dct:format",
@@ -547,11 +689,20 @@ Links to the schema:
       "@id": "rdf:type",
       "@type": "@id"
     },
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "prov": "http://www.w3.org/ns/prov#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "dct": "http://purl.org/dc/terms/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "oa": "http://www.w3.org/ns/oa#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "dcat": "http://www.w3.org/ns/dcat#",
@@ -569,6 +720,7 @@ You can find the full JSON-LD context here:
 
 * [PDF/A (ISO 19005)](https://www.iso.org/standard/75163.html)
 * [LIDO](https://lido-schema.org/)
+* [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers
 

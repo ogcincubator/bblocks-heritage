@@ -34,6 +34,7 @@ A photogrammetry-derived glTF model documenting the Great Gallery ceiling painti
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-model-01",
   "identifier": "RV-GG-014-3D-01",
   "isAbout": "https://heritalise-eccch.eu/resource/object/great-gallery-painting-014",
@@ -51,6 +52,7 @@ A photogrammetry-derived glTF model documenting the Great Gallery ceiling painti
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/three-d-model/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-model-01",
   "identifier": "RV-GG-014-3D-01",
   "isAbout": "https://heritalise-eccch.eu/resource/object/great-gallery-painting-014",
@@ -72,7 +74,8 @@ A photogrammetry-derived glTF model documenting the Great Gallery ceiling painti
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-model-01> a hdto:HC8_3D_Model,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:format "model/gltf-binary" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;
     crm:P1_is_identified_by "RV-GG-014-3D-01" ;
@@ -87,6 +90,7 @@ A 3D scan of the south balustrade at Villa Portelli (Malta pilot), exported as g
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/villa-portelli-balustrade-gltf",
   "identifier": "MT-3D-BAL-001",
   "isAbout": "https://heritalise-eccch.eu/resource/object/south-balustrade",
@@ -105,6 +109,7 @@ A 3D scan of the south balustrade at Villa Portelli (Malta pilot), exported as g
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/three-d-model/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/villa-portelli-balustrade-gltf",
   "identifier": "MT-3D-BAL-001",
   "isAbout": "https://heritalise-eccch.eu/resource/object/south-balustrade",
@@ -128,7 +133,8 @@ A 3D scan of the south balustrade at Villa Portelli (Malta pilot), exported as g
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://heritalise-eccch.eu/resource/digital/villa-portelli-balustrade-gltf> a hdto:HC8_3D_Model,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:format "model/gltf+json" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/object/south-balustrade> ;
     crm:P1_is_identified_by "MT-3D-BAL-001" ;
@@ -153,6 +159,7 @@ allOf:
 - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 - type: object
   required:
+  - isAbout
   - mediaType
   properties:
     hdtoType:
@@ -173,7 +180,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.heritage.three-d-model
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -189,10 +196,98 @@ Links to the schema:
 {
   "@context": {
     "wasInfluencedBy": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
     },
     "qualifiedInfluence": {
+      "@context": {
+        "influencer": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:influencer",
+          "@type": "@id"
+        },
+        "activity": {
+          "@context": {
+            "wasAssociatedWith": {
+              "@context": {
+                "href": {
+                  "@type": "@id",
+                  "@id": "oa:hasTarget"
+                },
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            }
+          },
+          "@id": "prov:activity",
+          "@type": "@id"
+        },
+        "agent": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
+        }
+      },
       "@id": "prov:qualifiedInfluence",
       "@type": "@id"
     },
@@ -202,17 +297,33 @@ Links to the schema:
     },
     "id": "@id",
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "rdfs:label",
     "wasGeneratedBy": {
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
@@ -244,27 +355,6 @@ Links to the schema:
       "@id": "prov:wasRevisionOf",
       "@type": "@id"
     },
-    "generatedAtTime": {
-      "@id": "prov:generatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "invalidatedAtTime": {
-      "@id": "prov:invalidatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "value": "prov:value",
-    "qualifiedPrimarySource": {
-      "@id": "prov:qualifiedPrimarySource",
-      "@type": "@id"
-    },
-    "qualifiedQuotation": {
-      "@id": "prov:qualifiedQuotation",
-      "@type": "@id"
-    },
-    "qualifiedRevision": {
-      "@id": "prov:qualifiedRevision",
-      "@type": "@id"
-    },
     "atLocation": {
       "@id": "prov:atLocation",
       "@type": "@id"
@@ -289,6 +379,27 @@ Links to the schema:
       },
       "@id": "rdfs:seeAlso"
     },
+    "generatedAtTime": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "invalidatedAtTime": {
+      "@id": "prov:invalidatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "value": "prov:value",
+    "qualifiedPrimarySource": {
+      "@id": "prov:qualifiedPrimarySource",
+      "@type": "@id"
+    },
+    "qualifiedQuotation": {
+      "@id": "prov:qualifiedQuotation",
+      "@type": "@id"
+    },
+    "qualifiedRevision": {
+      "@id": "prov:qualifiedRevision",
+      "@type": "@id"
+    },
     "qualifiedGeneration": {
       "@id": "prov:qualifiedGeneration",
       "@type": "@id"
@@ -305,8 +416,18 @@ Links to the schema:
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -530,10 +651,13 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "rdfs:label",
     "identifier": "crm:P1_is_identified_by",
     "isAbout": {
       "@id": "crm:P129_is_about",
+      "@type": "@id"
+    },
+    "archivalContext": {
+      "@id": "dct:relation",
       "@type": "@id"
     },
     "mediaType": "dct:format",
@@ -555,6 +679,11 @@ Links to the schema:
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "dct": "http://purl.org/dc/terms/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "oa": "http://www.w3.org/ns/oa#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "dcat": "http://www.w3.org/ns/dcat#",
@@ -572,6 +701,7 @@ You can find the full JSON-LD context here:
 
 * [glTF 2.0](https://www.khronos.org/gltf/)
 * [OGC 3D Tiles](https://www.ogc.org/standard/3dtiles/)
+* [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers
 

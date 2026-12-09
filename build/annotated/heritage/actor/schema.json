@@ -31,7 +31,7 @@
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.actor",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.1",
-    "dateOfLastChange": "2026-06-25"
+    "version": "0.2",
+    "dateOfLastChange": "2026-12-09"
   }
 }

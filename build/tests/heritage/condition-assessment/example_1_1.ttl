@@ -2,10 +2,9 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix sci: <http://www.ics.forth.gr/isl/CRMsci/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/condition/RV-CA-GG-2026-003> a sci:E14_Condition_Assessment,
+<https://heritalise-eccch.eu/resource/condition/RV-CA-GG-2026-003> a crm:E14_Condition_Assessment,
         geojson:Feature ;
     crm:P140_assigned_attribute_to <https://heritalise-eccch.eu/resource/space/galleria-grande-bay-7> ;
     crm:P16_used_specific_object <https://heritalise-eccch.eu/resource/digital/RV-CA-GG-2026-003-photo-01>,

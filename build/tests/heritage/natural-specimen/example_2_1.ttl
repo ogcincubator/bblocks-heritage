@@ -1,0 +1,10 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+
+<https://heritalise-eccch.eu/resource/object/red-deer-mount-whm-nat-001> a hdto:HC3_Tangible_Heritage_Entity,
+        crm:E20_Biological_Object ;
+    dwc:scientificName "Cervus elaphus" ;
+    crm:P102_has_title "Red deer stag, taxidermy mount" ;
+    crm:P1_is_identified_by "WHM-NAT-001" .
+

@@ -1,7 +1,7 @@
 
 # Historical Place (Schema)
 
-`ogc.heritage.historical-place` *v0.1*
+`ogc.heritage.historical-place` *v0.3*
 
 A named historical spatial feature — room, area, route or landscape designation — that has since been renamed, restructured or disappeared, mapped to its current spatial equivalent with a confidence rating (CIDOC-CRM E53 Place + P89, CRRS-015).
 
@@ -29,14 +29,14 @@ source, its crosswalk to a current space or place, and the confidence of that ma
 | Property | Required | CRM mapping | Description |
 |---|---|---|---|
 | *(inherited)* `identifier` | yes | `crm:P1_is_identified_by` | Inventory or gazetteer identifier |
-| *(inherited)* `name` | yes | `crm:P87_is_identified_by` | Historical place name or room code |
+| *(inherited)* `name` | yes | `rdfs:label` | Historical place name or room code |
 | *(inherited)* `placeType` | no | `crm:P2_has_type` (@id) | Getty AAT URI for the type of feature |
 | *(inherited)* `partOf` | no | `crm:P89_falls_within` (@id) | Broader spatial container (spatial hierarchy) |
 | *(inherited)* `sameAs` | no | `owl:sameAs` (@id) | Authority record URI (Getty TGN, Wikidata) |
 | `datePeriod` | no* | `crm:P4_has_time-span` | Period or date range when this name was in use |
 | `historicalSource` | no* | `crm:P70i_is_documented_in` (@id) | Source carrier or surrogate URI |
 | `currentEquivalent` | no | `crm:P89_falls_within` (@id) | Contemporary space or place URI |
-| `mappingConfidence` | yes | `crm:P3_has_note` | `confirmed`, `probable`, `approximate`, `uncertain` |
+| `mappingConfidence` | yes | `crm:P3_has_note` | `confirmed`, `probable`, `approximate`, `uncertain`, `unconfirmed` |
 
 \* `datePeriod` or `historicalSource` (or both) should be provided to support archival crosswalk traceability.
 
@@ -48,6 +48,12 @@ source, its crosswalk to a current space or place, and the confidence of that ma
   in the authoring intent.
 - `mappingConfidence` maps to `crm:P3_has_note` with a literal value. Enum values follow a
   scale from archivally confirmed identity to speculative association.
+- `unconfirmed` is not a point on that scale: it marks a candidate crosswalk nobody has assessed yet
+  (for example a link proposed by an automated or structural review and awaiting specialist
+  identity review), whereas `uncertain` means someone assessed it and judged it weak. It records a
+  review state inside a confidence field, which was chosen as the cheap option; add a separate review
+  status if the distinction ever needs more than this. The link is still emitted as
+  `crm:P89_falls_within`, so consumers must read the confidence next to it.
 - SHACL targets `sh:targetSubjectsOf crm:P4_has_time-span` to avoid a class-based target
   (JSON-FG Feature produces `geojson:Feature`, not `crm:E53_Place`, after uplift). The shape
   only checks IRI validity on optional links; required fields are validated by JSON Schema.
@@ -82,16 +88,32 @@ An 18th-century room designation ("Sala degli Scudieri") from the 1720 Venaria i
     "type": "Polygon",
     "coordinates": [
       [
-        [7.6045, 45.1285],
-        [7.6050, 45.1285],
-        [7.6050, 45.1289],
-        [7.6045, 45.1289],
-        [7.6045, 45.1285]
+        [
+          7.6045,
+          45.1285
+        ],
+        [
+          7.605,
+          45.1285
+        ],
+        [
+          7.605,
+          45.1289
+        ],
+        [
+          7.6045,
+          45.1289
+        ],
+        [
+          7.6045,
+          45.1285
+        ]
       ]
     ]
   },
   "properties": {
     "identifier": "ASTo-VR-inv1720-sala-scudieri",
+    "crmType": "crm:E53_Place",
     "name": "Sala degli Scudieri",
     "placeType": "http://vocab.getty.edu/aat/300004704",
     "datePeriod": "1720–1798",
@@ -139,6 +161,7 @@ An 18th-century room designation ("Sala degli Scudieri") from the 1720 Venaria i
   },
   "properties": {
     "identifier": "ASTo-VR-inv1720-sala-scudieri",
+    "crmType": "crm:E53_Place",
     "name": "Sala degli Scudieri",
     "placeType": "http://vocab.getty.edu/aat/300004704",
     "datePeriod": "1720\u20131798",
@@ -156,15 +179,17 @@ An 18th-century room designation ("Sala degli Scudieri") from the 1720 Venaria i
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise.eu/venaria/historical-place/sala-scudieri-1720> a geojson:Feature ;
+<https://heritalise.eu/venaria/historical-place/sala-scudieri-1720> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "Sala degli Scudieri" ;
     crm:P1_is_identified_by "ASTo-VR-inv1720-sala-scudieri" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300004704> ;
     crm:P3_has_note "probable" ;
     crm:P4_has_time-span "1720–1798" ;
     crm:P70i_is_documented_in <https://heritalise.eu/venaria/source-carrier/ASTo-VR-inv1720> ;
-    crm:P87_is_identified_by "Sala degli Scudieri" ;
     crm:P89_falls_within <https://heritalise.eu/venaria/space/sala-10-galleria-est> ;
     owl:sameAs <https://www.wikidata.org/entity/Q999999> ;
     geojson:geometry [ a geojson:Polygon ;
@@ -183,10 +208,14 @@ A historical garden terrace at Villa Portelli named in pre-1943 architectural pl
   "id": "https://heritalise.eu/malta/historical-place/south-pergola-1930",
   "geometry": {
     "type": "Point",
-    "coordinates": [14.4521, 35.8897]
+    "coordinates": [
+      14.4521,
+      35.8897
+    ]
   },
   "properties": {
     "identifier": "VP-arch1930-south-pergola",
+    "crmType": "crm:E53_Place",
     "name": "South Pergola Terrace",
     "placeType": "http://vocab.getty.edu/aat/300006981",
     "datePeriod": "c. 1890–1943",
@@ -212,6 +241,7 @@ A historical garden terrace at Villa Portelli named in pre-1943 architectural pl
   },
   "properties": {
     "identifier": "VP-arch1930-south-pergola",
+    "crmType": "crm:E53_Place",
     "name": "South Pergola Terrace",
     "placeType": "http://vocab.getty.edu/aat/300006981",
     "datePeriod": "c. 1890\u20131943",
@@ -226,14 +256,16 @@ A historical garden terrace at Villa Portelli named in pre-1943 architectural pl
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise.eu/malta/historical-place/south-pergola-1930> a geojson:Feature ;
+<https://heritalise.eu/malta/historical-place/south-pergola-1930> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "South Pergola Terrace" ;
     crm:P1_is_identified_by "VP-arch1930-south-pergola" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300006981> ;
     crm:P3_has_note "approximate" ;
     crm:P4_has_time-span "c. 1890–1943" ;
-    crm:P87_is_identified_by "South Pergola Terrace" ;
     crm:P89_falls_within <https://heritalise.eu/malta/place/garden-zone-south> ;
     geojson:geometry [ a geojson:Point ;
             geojson:coordinates ( 1.44521e+01 3.58897e+01 ) ] .
@@ -293,10 +325,13 @@ allOf:
           - probable
           - approximate
           - uncertain
+          - unconfirmed
           description: 'Confidence level of the crosswalk between this historical
             place and its current equivalent: confirmed (identical boundary documented),
             probable (strong archival evidence), approximate (partial overlap), uncertain
-            (speculative). Maps to crm:P3_has_note.'
+            (speculative), unconfirmed (a candidate link proposed but not yet assessed
+            by a specialist; unlike uncertain, no judgement has been made). Maps to
+            crm:P3_has_note.'
           x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P3_has_note
       required:
       - mappingConfidence
@@ -305,8 +340,8 @@ x-jsonld-prefixes:
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.historical-place
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  version: '0.3'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -424,8 +459,13 @@ Links to the schema:
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "identifier": "crm:P1_is_identified_by",
-    "name": "crm:P87_is_identified_by",
+    "name": "rdfs:label",
     "placeType": {
       "@id": "crm:P2_has_type",
       "@type": "@id"
@@ -450,7 +490,6 @@ You can find the full JSON-LD context here:
 
 * [CIDOC-CRM E53 Place](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E53)
 * [CIDOC-CRM P89 falls within](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#P89)
-* [HERITALISE D8.2 CRRS-015](https://heritalise-eccch.eu/)
 
 # For developers
 

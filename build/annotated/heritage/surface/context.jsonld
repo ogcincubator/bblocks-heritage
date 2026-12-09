@@ -150,7 +150,7 @@
       "@id": "crm:P70i_is_documented_in",
       "@type": "@id"
     },
-    "Surface": "crm:E25_Man-Made_Feature",
+    "Surface": "crm:E25_Human-Made_Feature",
     "Arc": "geojson:Arc",
     "ArcWithCenter": "geojson:ArcWithCenter",
     "ArcByChord": "geojson:ArcByChord",

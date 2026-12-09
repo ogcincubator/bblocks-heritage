@@ -1,0 +1,12 @@
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://heritalise-eccch.eu/resource/software/agisoft-metashape> a crmdig:D14_Software,
+        prov:Agent ;
+    rdfs:label "Agisoft Metashape" ;
+    rdfs:seeAlso <https://www.agisoft.com/> ;
+    owl:versionInfo "2.1.1" ;
+    prov:type prov:SoftwareAgent .
+

@@ -1,9 +1,9 @@
 
 # Condition Assessment (Schema)
 
-`ogc.heritage.condition-assessment` *v0.1*
+`ogc.heritage.condition-assessment` *v0.2*
 
-A qualitative conservation inspection event (CRMsci E14 Condition Assessment) recording the condition state of a heritage object or place at a point in time, with assessor, method, severity and optional spatial localisation.
+A qualitative conservation inspection event (CIDOC-CRM E14 Condition Assessment) recording the condition state of a heritage object or place at a point in time, with assessor, method, severity and optional spatial localisation.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -12,7 +12,7 @@ A qualitative conservation inspection event (CRMsci E14 Condition Assessment) re
 ## Condition Assessment
 
 A `ConditionAssessment` records a qualitative conservation inspection of a heritage resource
-at a specific point in time. It is anchored to **CRMsci E14 Condition Assessment**, which
+at a specific point in time. It is anchored to **CIDOC-CRM E14 Condition Assessment**, which
 specialises CRM E13 Attribute Assignment for the specific task of evaluating the physical
 state of a heritage object or place.
 
@@ -21,8 +21,8 @@ continuous sensor-based measurements (CRMsci E16 Measurement / SOSA Observation)
 assessment is a human-led inspection event that produces a qualitative finding (E3 Condition
 State), not a numeric sensor reading.
 
-Encoded as a GeoJSON/JSON-FG Feature: CIDOC-CRM/CRMsci attributes nest under `properties`, and
-`properties.choType` carries the CRMsci class as a second alias to `@type`, alongside the fixed
+Encoded as a GeoJSON/JSON-FG Feature: CIDOC-CRM attributes nest under `properties`, and
+`properties.choType` carries the CRM class as a second alias to `@type`, alongside the fixed
 `type: "Feature"`. Localisation is optional — `geometry` may be `null` (no spatial
 localisation), an embedded GeoJSON geometry, or replaced by a `topology` reference
 (`ogc.geo.topo.features.topo-feature`) into geometry already recorded on the affected object.
@@ -31,7 +31,7 @@ localisation), an embedded GeoJSON geometry, or replaced by a `topology` referen
 
 | Property | CRM / PROV mapping | Required | Notes |
 |---|---|---|---|
-| `choType` | `sci:E14_Condition_Assessment` (via second `@type` alias) | yes | Fixed const; enables `sh:targetClass` |
+| `choType` | `crm:E14_Condition_Assessment` (via second `@type` alias) | yes | Fixed const; enables `sh:targetClass` |
 | `affectedObject` | `crm:P140_assigned_attribute_to` (@id) | yes | URI of the `heritage-object`, `architectural-space` or `place` being assessed |
 | `conditionState` | `crm:P35_has_identified` (@json) | yes | E3 Condition State sub-object: `conditionType` (Getty AAT URI), `severity` (minor/moderate/severe/critical), `extent` (text) |
 | `assessmentDate` | `crm:P4_has_time-span` (xsd:date) | yes | ISO 8601 date |
@@ -160,10 +160,9 @@ A condition assessment of a moderate crack in the fresco plaster of bay 7 of the
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix sci: <http://www.ics.forth.gr/isl/CRMsci/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/condition/RV-CA-GG-2026-003> a sci:E14_Condition_Assessment,
+<https://heritalise-eccch.eu/resource/condition/RV-CA-GG-2026-003> a crm:E14_Condition_Assessment,
         geojson:Feature ;
     crm:P140_assigned_attribute_to <https://heritalise-eccch.eu/resource/space/galleria-grande-bay-7> ;
     crm:P16_used_specific_object <https://heritalise-eccch.eu/resource/digital/RV-CA-GG-2026-003-photo-01>,
@@ -238,10 +237,9 @@ A condition assessment of minor paint flaking on the west wall of the Grand Salo
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix sci: <http://www.ics.forth.gr/isl/CRMsci/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/condition/MT-CA-VP-2026-011> a sci:E14_Condition_Assessment,
+<https://heritalise-eccch.eu/resource/condition/MT-CA-VP-2026-011> a crm:E14_Condition_Assessment,
         geojson:Feature ;
     crm:P140_assigned_attribute_to <https://heritalise-eccch.eu/resource/space/villa-portelli-salon> ;
     crm:P33_used_specific_technique "Visual inspection" ;
@@ -258,13 +256,13 @@ A condition assessment of minor paint flaking on the west wall of the Grand Salo
 ```yaml
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Condition Assessment
-description: 'A qualitative conservation inspection (CRMsci E14 Condition Assessment)
+description: 'A qualitative conservation inspection (CIDOC-CRM E14 Condition Assessment)
   recording the condition state of a heritage object or place, encoded as a GeoJSON/JSON-FG
-  Feature: CIDOC-CRM/CRMsci attributes nest under `properties` (GeoJSON convention),
-  and a `choType` property carries the CRMsci class as a second alias to `@type`,
-  alongside the fixed `type: "Feature"`. Localisation is optional: `geometry` may
-  be `null` (no spatial localisation), an embedded GeoJSON geometry, or given by reference
-  via topology (`topology`, see ogc.geo.topo.features.topo-feature) to avoid duplicating
+  Feature: CIDOC-CRM attributes nest under `properties` (GeoJSON convention), and
+  a `choType` property carries the CRM class as a second alias to `@type`, alongside
+  the fixed `type: "Feature"`. Localisation is optional: `geometry` may be `null`
+  (no spatial localisation), an embedded GeoJSON geometry, or given by reference via
+  topology (`topology`, see ogc.geo.topo.features.topo-feature) to avoid duplicating
   coordinates already recorded on the affected object.'
 $defs:
   properties:
@@ -277,7 +275,7 @@ $defs:
     properties:
       choType:
         const: ConditionAssessment
-        description: 'CRMsci class discriminator for this record (maps to sci:E14_Condition_Assessment
+        description: 'CIDOC-CRM class discriminator for this record (maps to crm:E14_Condition_Assessment
           via a second alias to @type, alongside the fixed GeoJSON `type: "Feature"`).'
         x-jsonld-id: '@type'
       affectedObject:
@@ -396,17 +394,16 @@ allOf:
     properties:
       $ref: '#/$defs/properties'
 x-jsonld-extra-terms:
-  ConditionAssessment: http://www.ics.forth.gr/isl/CRMsci/E14_Condition_Assessment
+  ConditionAssessment: http://www.cidoc-crm.org/cidoc-crm/E14_Condition_Assessment
 x-jsonld-prefixes:
-  sci: http://www.ics.forth.gr/isl/CRMsci/
   crm: http://www.cidoc-crm.org/cidoc-crm/
   xsd: http://www.w3.org/2001/XMLSchema#
   prov: http://www.w3.org/ns/prov#
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.condition-assessment
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  version: '0.2'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -575,7 +572,7 @@ Links to the schema:
       "@container": "@set"
     },
     "recommendation": "crm:P3_has_note",
-    "ConditionAssessment": "sci:E14_Condition_Assessment",
+    "ConditionAssessment": "crm:E14_Condition_Assessment",
     "Arc": "geojson:Arc",
     "ArcWithCenter": "geojson:ArcWithCenter",
     "ArcByChord": "geojson:ArcByChord",
@@ -615,7 +612,6 @@ Links to the schema:
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "sci": "http://www.ics.forth.gr/isl/CRMsci/",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "prov": "http://www.w3.org/ns/prov#",
     "topo": "https://purl.org/geojson/topo#",
@@ -630,9 +626,8 @@ You can find the full JSON-LD context here:
 
 ## Sources
 
-* [CRMsci E14 Condition Assessment](https://www.ics.forth.gr/isl/CRMsci/CRMsci_v2.0.pdf)
+* [CIDOC-CRM E14 Condition Assessment](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E14)
 * [CIDOC-CRM E3 Condition State](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E3)
-* [HERITALISE D8.2 REQ-006](https://heritalise-eccch.eu/)
 
 # For developers
 

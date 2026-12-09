@@ -460,6 +460,10 @@
       "@type": "@id"
     },
     "type": "@type",
+    "sosaType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "identifier": "crm:P1_is_identified_by",
     "sensorType": {
       "@id": "crm:P2_has_type",
@@ -476,13 +480,17 @@
       "@type": "@json"
     },
     "MonitoringPoint": "crmdig:D8_Digital_Device",
+    "name": "rdfs:label",
+    "description": "crm:P3_has_note",
     "sosa": "http://www.w3.org/ns/sosa/",
     "time": "http://www.w3.org/2006/time#",
     "ssn-system": "ssn:systems/",
     "ssn": "http://www.w3.org/ns/ssn/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "geojson": "https://purl.org/geojson/vocab#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "@version": 1.1
   }
 }

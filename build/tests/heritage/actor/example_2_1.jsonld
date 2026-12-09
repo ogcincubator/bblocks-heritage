@@ -1,5 +1,6 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/context.jsonld",
+  "provType": "Agent",
   "id": "https://heritalise-eccch.eu/resource/actor/unidentified-venaria-court-painter-workshop",
   "name": "Workshop of an unidentified Venaria court painter"
 }

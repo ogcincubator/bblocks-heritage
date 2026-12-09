@@ -1,5 +1,6 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation-feature/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-photo-02",
   "type": "Feature",
   "geometry": null,

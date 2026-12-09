@@ -7,7 +7,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 <https://heritalise-eccch.eu/resource/product/gc-ceiling-mesh-2024> a hdto:HC5_Digital_Representation,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:description "Fresco surface micro-detail below 2 mm not captured; scaffolding shadow in NW corner present in source cloud." ;
     dct:format "model/obj" ;
     dct:title "Triangulated Mesh — Galleria Grande Ceiling (derived from TLS 2024)" ;

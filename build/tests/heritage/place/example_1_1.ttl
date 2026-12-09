@@ -2,12 +2,14 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/place/great-gallery> a geojson:Feature ;
+<https://heritalise-eccch.eu/resource/place/great-gallery> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "Great Gallery, Reggia di Venaria" ;
     crm:P1_is_identified_by "RV-ROOM-GG" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300004826> ;
-    crm:P87_is_identified_by "Great Gallery, Reggia di Venaria" ;
     crm:P89_falls_within <https://heritalise-eccch.eu/resource/place/reggia-di-venaria> ;
     owl:sameAs <http://vocab.getty.edu/tgn/7274089> ;
     geojson:geometry [ a geojson:Point ;

@@ -9,9 +9,16 @@
     {
       "type": "object",
       "required": [
-        "id"
+        "id",
+        "crmType"
       ],
       "properties": {
+        "crmType": {
+          "const": "crm:E5_Event",
+          "description": "Fixed CIDOC-CRM class (E5 Event), mapped via context to rdf:type alongside the PROV-O class the inherited `provType` emits.",
+          "x-jsonld-id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "x-jsonld-type": "@id"
+        },
         "identifier": {
           "type": "string",
           "description": "A local identifier for this event (CIDOC-CRM P1_is_identified_by).",
@@ -93,7 +100,7 @@
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.event",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.3",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.4",
+    "dateOfLastChange": "2026-12-09"
   }
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Heritage Building",
-  "description": "A principal building or architectural unit (palace wing, chapel, outbuilding, villa)\nmodelled as a CIDOC-CRM E22 Man-Made Object. Profiles ogc.heritage.heritage-object-feature\nand adds site containment, construction history, operational status and an optional IFC\ncross-reference. Geometry (footprint) is inherited from heritage-object-feature: embedded\ndirectly, given by reference/topology, or omitted entirely.\n\nInstances carry `properties.choType: \"HeritageObject\"` (inherited); the building category\nis conveyed through `objectType` pointing to a Getty AAT architectural concept.\n",
+  "description": "A principal building or architectural unit (palace wing, chapel, outbuilding, villa)\nmodelled as a CIDOC-CRM E22 Human-Made Object. Profiles ogc.heritage.heritage-object-feature\nand adds site containment, construction history, operational status and an optional IFC\ncross-reference. Geometry (footprint) is inherited from heritage-object-feature: embedded\ndirectly, given by reference/topology, or omitted entirely.\n\nInstances carry `properties.choType: \"HumanMadeObject\"`; the building category\nis conveyed through `objectType` pointing to a Getty AAT architectural concept.\n",
   "allOf": [
     {
       "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/schema.json"
@@ -12,6 +12,10 @@
         "properties": {
           "type": "object",
           "properties": {
+            "choType": {
+              "const": "HumanMadeObject",
+              "description": "Narrows the inherited choType enum to crm:E22_Human-Made_Object: buildings are human-made."
+            },
             "parentSite": {
               "type": "string",
               "format": "uri",
@@ -59,7 +63,7 @@
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.building",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.3",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.5",
+    "dateOfLastChange": "2026-12-09"
   }
 }

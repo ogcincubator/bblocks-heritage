@@ -3,15 +3,12 @@
 {
   "itemIdentifier": "ogc.heritage.heritage-object-feature",
   "name": "Heritage Object Feature",
-  "abstract": "Feature-envelope wrapper for Heritage Object: a spatially located CIDOC-CRM E22 Man-Made Object encoded as a GeoJSON/JSON-FG Feature, or as a topo-feature when geometry is defined by reference/topology.",
+  "abstract": "Feature-envelope wrapper for Heritage Object: a spatially located CIDOC-CRM physical object (E19, E22 or E20, selected by choType) encoded as a GeoJSON/JSON-FG Feature, or as a topo-feature when geometry is defined by reference/topology.",
   "status": "under-development",
   "dateTimeAddition": "2026-07-17T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.3",
-  "dateOfLastChange": "2026-11-04",
-  "isProfileOf": [
-    "ogc.heritage.heritage-object"
-  ],
+  "version": "0.4",
+  "dateOfLastChange": "2026-12-09",
   "sources": [
     {
       "title": "CIDOC-CRM",
@@ -30,20 +27,25 @@
     "topology"
   ],
   "group": "Core",
+  "dependsOn": [
+    "ogc.geo.json-fg.feature-lenient",
+    "ogc.geo.topo.features.topo-feature",
+    "ogc.heritage.heritage-object"
+  ],
   "shaclShapes": {
     "ogc.geo.features.feature": [
       "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
     ],
     "ogc.geo.topo.features.topo-feature": [
-      "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-      "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+      "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+      "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
     ],
     "ogc.geo.topo.ontology": [
       "https://ogcincubator.github.io/topo-feature/_sources/ontology/shapes.shacl"
     ],
     "ogc.geo.topo.features.topo-feature-collection": [
-      "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-      "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+      "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+      "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
     ],
     "ogc.geo.features.featureCollection": [
       "https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl"
@@ -52,11 +54,6 @@
       "https://ogcincubator.github.io/bblocks-heritage/_sources/heritage-object/shapes.shacl"
     ]
   },
-  "dependsOn": [
-    "ogc.geo.json-fg.feature-lenient",
-    "ogc.geo.topo.features.topo-feature",
-    "ogc.heritage.heritage-object"
-  ],
   "ldContext": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/context.jsonld",
   "schema": {
     "application/yaml": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/schema.yaml",
@@ -68,30 +65,30 @@
   "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/heritage-object-feature/",
   "validationPassed": true,
   "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/heritage-object-feature/",
-  "description": "## Heritage Object Feature\n\nFeature-envelope wrapper for [`heritage-object`](../heritage-object) \u2014 see `schema.yaml` for the\nGeoJSON/JSON-FG and topology-reference encoding options this block adds.\n\n## HDTO alignment\n\nRequired `properties.hdtoType` (fixed `const` `hdto:HC3_Tangible_Heritage_Entity`), inherited from\n[`heritage-object`](../heritage-object)'s `$defs/properties` \u2014 see that block's description for\nthe full rationale. Maps via this block's own `context.jsonld` directly to `rdf:type`, so it's\nasserted on a plain JSON-LD parse with no post-processing step. The companion validation shape is\ninherited from `heritage-object`'s `shapes.shacl` (both blocks emit the same\n`crm:E22_Man-Made_Object` class via `choType`), so this block does not duplicate it.\n",
+  "description": "## Heritage Object Feature\n\nFeature-envelope wrapper for [`heritage-object`](../heritage-object) \u2014 see `schema.yaml` for the\nGeoJSON/JSON-FG and topology-reference encoding options this block adds.\n\n## HDTO alignment\n\nRequired `properties.hdtoType` (fixed `const` `hdto:HC3_Tangible_Heritage_Entity`), inherited from\n[`heritage-object`](../heritage-object)'s `$defs/properties` \u2014 see that block's description for\nthe full rationale. Maps via this block's own `context.jsonld` directly to `rdf:type`, so it's\nasserted on a plain JSON-LD parse with no post-processing step. The companion validation shape is\ninherited from `heritage-object`'s `shapes.shacl` (both blocks emit the same\nCIDOC-CRM classes, selected by `choType` / `type`), so this block does not duplicate it.\n",
   "examples": [
     {
       "title": "North gallery vault, bay 3 \u2014 located by embedded point geometry",
-      "content": "A heritage object with an embedded GeoJSON point marking its location. `properties` nests the CIDOC-CRM attributes from heritage-object; `choType` carries the crm:E22_Man-Made_Object class as a second alias to `@type`, alongside the fixed `type: \"Feature\"`.",
+      "content": "A heritage object with an embedded GeoJSON point marking its location. `properties` nests the CIDOC-CRM attributes from heritage-object; `choType` carries the crm:E22_Human-Made_Object class as a second alias to `@type`, alongside the fixed `type: \"Feature\"`.",
       "snippets": [
         {
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/heritage-object-feature/examples/wall-component-located.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/heritage-object-feature/example_1_1.json",
-          "sizeBytes": 746,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/object/north-vault-bay-3\",\n  \"type\": \"Feature\",\n  \"geometry\": {\n    \"type\": \"Point\",\n    \"coordinates\": [\n      7.6187,\n      45.1337\n    ]\n  },\n  \"properties\": {\n    \"choType\": \"HeritageObject\",\n    \"identifier\": \"RV-ARCH-NV-003\",\n    \"title\": \"North gallery vault, bay 3\",\n    \"objectType\": \"http://vocab.getty.edu/aat/300002862\",\n    \"material\": [\n      \"http://vocab.getty.edu/aat/300010439\",\n      \"http://vocab.getty.edu/aat/300014130\"\n    ],\n    \"description\": \"Decorated barrel vault section in the north gallery, third bay from the entrance. Load-bearing masonry with fresco decoration, exhibiting moisture ingress at the crown.\",\n    \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n  }\n}\n"
+          "sizeBytes": 747,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/object/north-vault-bay-3\",\n  \"type\": \"Feature\",\n  \"geometry\": {\n    \"type\": \"Point\",\n    \"coordinates\": [\n      7.6187,\n      45.1337\n    ]\n  },\n  \"properties\": {\n    \"choType\": \"HumanMadeObject\",\n    \"identifier\": \"RV-ARCH-NV-003\",\n    \"title\": \"North gallery vault, bay 3\",\n    \"objectType\": \"http://vocab.getty.edu/aat/300002862\",\n    \"material\": [\n      \"http://vocab.getty.edu/aat/300010439\",\n      \"http://vocab.getty.edu/aat/300014130\"\n    ],\n    \"description\": \"Decorated barrel vault section in the north gallery, third bay from the entrance. Load-bearing masonry with fresco decoration, exhibiting moisture ingress at the crown.\",\n    \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n  }\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/heritage-object-feature/example_1_1.jsonld",
-          "sizeBytes": 874,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/object/north-vault-bay-3\",\n  \"type\": \"Feature\",\n  \"geometry\": {\n    \"type\": \"Point\",\n    \"coordinates\": [\n      7.6187,\n      45.1337\n    ]\n  },\n  \"properties\": {\n    \"choType\": \"HeritageObject\",\n    \"identifier\": \"RV-ARCH-NV-003\",\n    \"title\": \"North gallery vault, bay 3\",\n    \"objectType\": \"http://vocab.getty.edu/aat/300002862\",\n    \"material\": [\n      \"http://vocab.getty.edu/aat/300010439\",\n      \"http://vocab.getty.edu/aat/300014130\"\n    ],\n    \"description\": \"Decorated barrel vault section in the north gallery, third bay from the entrance. Load-bearing masonry with fresco decoration, exhibiting moisture ingress at the crown.\",\n    \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n  }\n}"
+          "sizeBytes": 875,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/object/north-vault-bay-3\",\n  \"type\": \"Feature\",\n  \"geometry\": {\n    \"type\": \"Point\",\n    \"coordinates\": [\n      7.6187,\n      45.1337\n    ]\n  },\n  \"properties\": {\n    \"choType\": \"HumanMadeObject\",\n    \"identifier\": \"RV-ARCH-NV-003\",\n    \"title\": \"North gallery vault, bay 3\",\n    \"objectType\": \"http://vocab.getty.edu/aat/300002862\",\n    \"material\": [\n      \"http://vocab.getty.edu/aat/300010439\",\n      \"http://vocab.getty.edu/aat/300014130\"\n    ],\n    \"description\": \"Decorated barrel vault section in the north gallery, third bay from the entrance. Load-bearing masonry with fresco decoration, exhibiting moisture ingress at the crown.\",\n    \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n  }\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/heritage-object-feature/example_1_1.ttl",
-          "sizeBytes": 1011,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://heritalise-eccch.eu/resource/object/north-vault-bay-3> a hdto:HC3_Tangible_Heritage_Entity,\n        crm:E22_Man-Made_Object,\n        geojson:Feature ;\n    crm:P102_has_title \"North gallery vault, bay 3\" ;\n    crm:P1_is_identified_by \"RV-ARCH-NV-003\" ;\n    crm:P2_has_type <http://vocab.getty.edu/aat/300002862> ;\n    crm:P3_has_note \"Decorated barrel vault section in the north gallery, third bay from the entrance. Load-bearing masonry with fresco decoration, exhibiting moisture ingress at the crown.\" ;\n    crm:P45_consists_of <http://vocab.getty.edu/aat/300010439>,\n        <http://vocab.getty.edu/aat/300014130> ;\n    geojson:geometry [ a geojson:Point ;\n            geojson:coordinates ( 7.6187e+00 4.51337e+01 ) ] .\n\n"
+          "sizeBytes": 1013,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://heritalise-eccch.eu/resource/object/north-vault-bay-3> a hdto:HC3_Tangible_Heritage_Entity,\n        crm:E22_Human-Made_Object,\n        geojson:Feature ;\n    crm:P102_has_title \"North gallery vault, bay 3\" ;\n    crm:P1_is_identified_by \"RV-ARCH-NV-003\" ;\n    crm:P2_has_type <http://vocab.getty.edu/aat/300002862> ;\n    crm:P3_has_note \"Decorated barrel vault section in the north gallery, third bay from the entrance. Load-bearing masonry with fresco decoration, exhibiting moisture ingress at the crown.\" ;\n    crm:P45_consists_of <http://vocab.getty.edu/aat/300010439>,\n        <http://vocab.getty.edu/aat/300014130> ;\n    geojson:geometry [ a geojson:Point ;\n            geojson:coordinates ( 7.6187e+00 4.51337e+01 ) ] .\n\n"
         }
       ]
     },
@@ -103,25 +100,25 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/heritage-object-feature/examples/wall-component-topology.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/heritage-object-feature/example_2_1.json",
-          "sizeBytes": 502,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/object/north-vault-bay-3-topo\",\n  \"type\": \"Feature\",\n  \"geometry\": null,\n  \"topology\": {\n    \"type\": \"Polygon\",\n    \"references\": [\n      \"https://heritalise-eccch.eu/resource/space/north-gallery\"\n    ]\n  },\n  \"properties\": {\n    \"choType\": \"HeritageObject\",\n    \"identifier\": \"RV-ARCH-NV-003\",\n    \"title\": \"North gallery vault, bay 3\",\n    \"objectType\": \"http://vocab.getty.edu/aat/300002862\",\n    \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n  }\n}\n"
+          "sizeBytes": 503,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/object/north-vault-bay-3-topo\",\n  \"type\": \"Feature\",\n  \"geometry\": null,\n  \"topology\": {\n    \"type\": \"Polygon\",\n    \"references\": [\n      \"https://heritalise-eccch.eu/resource/space/north-gallery\"\n    ]\n  },\n  \"properties\": {\n    \"choType\": \"HumanMadeObject\",\n    \"identifier\": \"RV-ARCH-NV-003\",\n    \"title\": \"North gallery vault, bay 3\",\n    \"objectType\": \"http://vocab.getty.edu/aat/300002862\",\n    \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n  }\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/heritage-object-feature/example_2_1.jsonld",
-          "sizeBytes": 630,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/object/north-vault-bay-3-topo\",\n  \"type\": \"Feature\",\n  \"geometry\": null,\n  \"topology\": {\n    \"type\": \"Polygon\",\n    \"references\": [\n      \"https://heritalise-eccch.eu/resource/space/north-gallery\"\n    ]\n  },\n  \"properties\": {\n    \"choType\": \"HeritageObject\",\n    \"identifier\": \"RV-ARCH-NV-003\",\n    \"title\": \"North gallery vault, bay 3\",\n    \"objectType\": \"http://vocab.getty.edu/aat/300002862\",\n    \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n  }\n}"
+          "sizeBytes": 631,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/object/north-vault-bay-3-topo\",\n  \"type\": \"Feature\",\n  \"geometry\": null,\n  \"topology\": {\n    \"type\": \"Polygon\",\n    \"references\": [\n      \"https://heritalise-eccch.eu/resource/space/north-gallery\"\n    ]\n  },\n  \"properties\": {\n    \"choType\": \"HumanMadeObject\",\n    \"identifier\": \"RV-ARCH-NV-003\",\n    \"title\": \"North gallery vault, bay 3\",\n    \"objectType\": \"http://vocab.getty.edu/aat/300002862\",\n    \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n  }\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/heritage-object-feature/example_2_1.ttl",
-          "sizeBytes": 747,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix topo: <https://purl.org/geojson/topo#> .\n\n<https://heritalise-eccch.eu/resource/object/north-vault-bay-3-topo> a hdto:HC3_Tangible_Heritage_Entity,\n        crm:E22_Man-Made_Object,\n        geojson:Feature ;\n    crm:P102_has_title \"North gallery vault, bay 3\" ;\n    crm:P1_is_identified_by \"RV-ARCH-NV-003\" ;\n    crm:P2_has_type <http://vocab.getty.edu/aat/300002862> ;\n    geojson:topology [ a geojson:Polygon ;\n            topo:relatedFeatures ( <https://heritalise-eccch.eu/resource/space/north-gallery> ) ] .\n\n"
+          "sizeBytes": 749,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix topo: <https://purl.org/geojson/topo#> .\n\n<https://heritalise-eccch.eu/resource/object/north-vault-bay-3-topo> a hdto:HC3_Tangible_Heritage_Entity,\n        crm:E22_Human-Made_Object,\n        geojson:Feature ;\n    crm:P102_has_title \"North gallery vault, bay 3\" ;\n    crm:P1_is_identified_by \"RV-ARCH-NV-003\" ;\n    crm:P2_has_type <http://vocab.getty.edu/aat/300002862> ;\n    geojson:topology [ a geojson:Polygon ;\n            topo:relatedFeatures ( <https://heritalise-eccch.eu/resource/space/north-gallery> ) ] .\n\n"
         }
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Object Feature\ndescription: \"Feature-envelope wrapper for ogc.heritage.heritage-object: a spatially\n  located heritage object encoded as a GeoJSON/JSON-FG Feature, or as an ogc.geo.topo.features.topo-feature\n  when its geometry is defined by reference/topology rather than embedded coordinates.\n  heritage-object's CIDOC-CRM attributes nest under `properties` (GeoJSON convention);\n  `properties.choType` carries the CIDOC-CRM class (Cultural Heritage Object type)\n  as a second alias to `@type`, alongside the fixed `type: \\\"Feature\\\"` \\u2014 the\n  same secondary-typing pattern PROV-O's own prov-entity block uses for its `provType`\n  property, kept as a distinct name here since this block has no PROV-O involvement.\"\nallOf:\n- oneOf:\n  - allOf:\n    - $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature-lenient/schema.yaml\n    - type: object\n      description: Object with its own embedded footprint geometry (or none at all).\n      not:\n        required:\n        - topology\n  - $ref: https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/features/topo-feature/schema.yaml\n- type: object\n  required:\n  - id\n  properties:\n    id:\n      type: string\n      format: uri\n      description: Persistent URI identifying this record (overrides the inherited\n        `id`, which also allows a bare number).\n    properties:\n      allOf:\n      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml#/$defs/properties\n      - type: object\n        required:\n        - choType\n        properties:\n          choType:\n            const: HeritageObject\n            description: 'CIDOC-CRM class discriminator for this record (maps to crm:E22_Man-Made_Object\n              via a second alias to @type, alongside the fixed GeoJSON `type: \"Feature\"`).'\n            x-jsonld-id: '@type'\nx-jsonld-extra-terms:\n  HeritageObject: http://www.cidoc-crm.org/cidoc-crm/E22_Man-Made_Object\n  hdtoType:\n    x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n    x-jsonld-type: '@id'\n  identifier: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n  title: http://www.cidoc-crm.org/cidoc-crm/P102_has_title\n  description: http://www.cidoc-crm.org/cidoc-crm/P3_has_note\n  objectType:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P2_has_type\n    x-jsonld-type: '@id'\n  material:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P45_consists_of\n    x-jsonld-type: '@id'\n    x-jsonld-container: '@set'\n  currentLocation:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P53_has_former_or_current_location\n    x-jsonld-type: '@id'\n  persistentIdentifier:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n    x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  crm: http://www.cidoc-crm.org/cidoc-crm/\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  hdto: http://isl.ics.forth.gr/ontology/echoes/\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.heritage-object-feature\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.3'\n  dateOfLastChange: '2026-11-04'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Object Feature\ndescription: \"Feature-envelope wrapper for ogc.heritage.heritage-object: a spatially\n  located heritage object encoded as a GeoJSON/JSON-FG Feature, or as an ogc.geo.topo.features.topo-feature\n  when its geometry is defined by reference/topology rather than embedded coordinates.\n  heritage-object's CIDOC-CRM attributes nest under `properties` (GeoJSON convention);\n  `properties.choType` carries the CIDOC-CRM class (Cultural Heritage Object type)\n  as a second alias to `@type`, alongside the fixed `type: \\\"Feature\\\"` \\u2014 the\n  same secondary-typing pattern PROV-O's own prov-entity block uses for its `provType`\n  property, kept as a distinct name here since this block has no PROV-O involvement.\"\nallOf:\n- oneOf:\n  - allOf:\n    - $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature-lenient/schema.yaml\n    - type: object\n      description: Object with its own embedded footprint geometry (or none at all).\n      not:\n        required:\n        - topology\n  - $ref: https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/features/topo-feature/schema.yaml\n- type: object\n  required:\n  - id\n  properties:\n    id:\n      type: string\n      format: uri\n      description: Persistent URI identifying this record (overrides the inherited\n        `id`, which also allows a bare number).\n    properties:\n      allOf:\n      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml#/$defs/properties\n      - type: object\n        required:\n        - choType\n        properties:\n          choType:\n            enum:\n            - HeritageObject\n            - HumanMadeObject\n            - NaturalSpecimen\n            description: 'CIDOC-CRM class discriminator for this record (HeritageObject\n              maps to crm:E19_Physical_Object, HumanMadeObject to crm:E22_Human-Made_Object,\n              NaturalSpecimen to crm:E20_Biological_Object, via a second alias to\n              @type, alongside the fixed GeoJSON `type: \"Feature\"`). Profiles narrow\n              it to one value.'\n            x-jsonld-id: '@type'\nx-jsonld-extra-terms:\n  HeritageObject: http://www.cidoc-crm.org/cidoc-crm/E19_Physical_Object\n  HumanMadeObject: http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object\n  NaturalSpecimen: http://www.cidoc-crm.org/cidoc-crm/E20_Biological_Object\n  hdtoType:\n    x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n    x-jsonld-type: '@id'\n  identifier: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n  dimensions: http://purl.org/dc/terms/extent\n  culturalSignificance: http://purl.org/dc/terms/description\n  theme:\n    x-jsonld-id: http://purl.org/dc/terms/subject\n    x-jsonld-type: '@id'\n    x-jsonld-container: '@set'\n  title: http://www.cidoc-crm.org/cidoc-crm/P102_has_title\n  alternativeIdentifiers:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n    x-jsonld-container: '@set'\n  alternativeTitles:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P102_has_title\n    x-jsonld-container: '@set'\n    x-jsonld-context:\n      value:\n        '@id': '@value'\n      language:\n        '@id': '@language'\n  description: http://www.cidoc-crm.org/cidoc-crm/P3_has_note\n  objectType:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P2_has_type\n    x-jsonld-type: '@id'\n  material:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P45_consists_of\n    x-jsonld-type: '@id'\n    x-jsonld-container: '@set'\n  currentLocation:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P53_has_former_or_current_location\n    x-jsonld-type: '@id'\n  persistentIdentifier:\n    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n    x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  crm: http://www.cidoc-crm.org/cidoc-crm/\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  dct: http://purl.org/dc/terms/\n  hdto: http://isl.ics.forth.gr/ontology/echoes/\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.heritage-object-feature\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.4'\n  dateOfLastChange: '2026-12-09'\n",
   "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
   "gitPath": "_sources/heritage-object-feature"
 }

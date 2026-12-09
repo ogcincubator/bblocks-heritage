@@ -1,0 +1,14 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/context.jsonld",
+  "id": "https://heritalise-eccch.eu/resource/digital/hhas-story-recording-001",
+  "identifier": "HHAS-AV-001",
+  "title": "Story recording (Gaelic)",
+  "isAbout": "https://heritalise-eccch.eu/resource/site/helmsdale",
+  "provType": "Entity",
+  "mediaType": "audio/mpeg",
+  "language": "gd",
+  "duration": "PT7M30S",
+  "rights": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "crmdigType": "crmdig:D9_Data_Object",
+  "hdtoType": "hdto:HC7_Digital_Audiovisual_Object"
+}

@@ -1,0 +1,8 @@
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://heritalise-eccch.eu/resource/device/insta360-whm> a crmdig:D8_Digital_Device,
+        prov:Agent ;
+    rdfs:label "Insta360 camera" .
+

@@ -2,7 +2,6 @@
   "title": "Validation report for ogc.heritage.source-carrier - Source Carrier",
   "bblockName": "Source Carrier",
   "bblockId": "ogc.heritage.source-carrier",
-  "generated": "2026-11-04T11:33:25.135006+00:00",
   "result": true,
   "items": [
     {
@@ -16,6 +15,7 @@
         "language": "application/json"
       },
       "result": true,
+      "hasWarnings": false,
       "sections": [
         {
           "name": "FILES",
@@ -40,7 +40,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_1_1.ttl",
-              "size": 13,
+              "size": 14,
               "isError": false,
               "message": "Output Turtle example_1_1.ttl created"
             }
@@ -67,11 +67,17 @@
               "shaclFile": "_sources/source-carrier/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/source-carrier/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for _sources/source-carrier/shapes.shacl: no results"
             },
             {
               "shaclFile": "_sources/source-carrier/shapes.shacl",
               "focusNodes": {
+                "<file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "<file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
                 "<file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>": {
                   "nodes": [
                     "<https://heritalise-eccch.eu/resource/carrier/asto-venaria-mazzo12-n3>"
@@ -79,7 +85,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/source-carrier/shapes.shacl:\n - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>: <https://heritalise-eccch.eu/resource/carrier/asto-venaria-mazzo12-n3>\n"
+              "message": "Focus nodes for _sources/source-carrier/shapes.shacl:\n - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:first: *none*\n - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:rest/rdf:first: *none*\n - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>: <https://heritalise-eccch.eu/resource/carrier/asto-venaria-mazzo12-n3>\n"
             }
           ]
         }
@@ -96,6 +102,7 @@
         "language": "application/json"
       },
       "result": true,
+      "hasWarnings": false,
       "sections": [
         {
           "name": "FILES",
@@ -120,7 +127,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_2_1.ttl",
-              "size": 11,
+              "size": 12,
               "isError": false,
               "message": "Output Turtle example_2_1.ttl created"
             }
@@ -147,11 +154,17 @@
               "shaclFile": "_sources/source-carrier/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/source-carrier/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for _sources/source-carrier/shapes.shacl: no results"
             },
             {
               "shaclFile": "_sources/source-carrier/shapes.shacl",
               "focusNodes": {
+                "<file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "<file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
                 "<file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>": {
                   "nodes": [
                     "<https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042>"
@@ -159,7 +172,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/source-carrier/shapes.shacl:\n - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>: <https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042>\n"
+              "message": "Focus nodes for _sources/source-carrier/shapes.shacl:\n - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:first: *none*\n - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:rest/rdf:first: *none*\n - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>: <https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042>\n"
             }
           ]
         }
@@ -167,6 +180,7 @@
     }
   ],
   "globalErrors": {},
+  "hasWarnings": false,
   "counts": {
     "total": 2,
     "passed": 2,

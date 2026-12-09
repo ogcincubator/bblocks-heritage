@@ -1,7 +1,7 @@
 
 # Heritage Proposition Set (Schema)
 
-`ogc.heritage.heritage-proposition-set` *v0.1*
+`ogc.heritage.heritage-proposition-set` *v0.2*
 
 The ECCCH Heritage Digital Twin Ontology's HC16 Heritage Proposition Set: a named-graph content unit — what an HC2 Heritage Digital Twin actually contains, referencing the rest of this register's HDTO-typed content.
 
@@ -20,7 +20,7 @@ content) / HP34 (superseded content, for versioning).
 
 D7.1's own worked example (the Deryneia icon, §3 Figures 16-17) shows a real HC16 instance is
 **not a flat metadata bag** — it decomposes into a provenance-linked process chain per
-digitization/study method: a `D2 Digitization Process` → `D14 Software`/`D6 Digital Device` →
+digitization/study method: a `D2 Digitization Process` → `D14 Software`/`D8 Digital Device` →
 `D9 Data Object` (or `HC7 Digital Audiovisual Object`) output, sometimes continuing into an
 `HC17 Observation with Inference` node for interpretive conclusions.
 
@@ -198,7 +198,7 @@ properties:
       instances it aggregates as evidence for the documented `heritage-object`). Modelled
       as a flat reference list (crm:P148_has_component) \u2014 the deeper process/software/device
       provenance chain D7.1's worked example shows (D2 Digitization Process, D14 Software,
-      D6 Digital Device, D9 Data Object) is not modelled here; see `description.md`."
+      D8 Digital Device, D9 Data Object) is not modelled here; see `description.md`."
     x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P148_has_component
     x-jsonld-type: '@id'
     x-jsonld-container: '@set'
@@ -227,8 +227,8 @@ x-jsonld-prefixes:
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.heritage-proposition-set
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  version: '0.2'
+  dateOfLastChange: '2026-12-09'
 
 ```
 

@@ -33,10 +33,16 @@
     "identifier": "RV-SITE-001",
     "name": "Reggia di Venaria Reale",
     "siteType": "http://vocab.getty.edu/aat/300006915",
-    "designation": "UNESCO World Heritage List no. 823",
+    "designation": [
+      {
+        "reference": "World Heritage List no. 823",
+        "authority": "UNESCO"
+      }
+    ],
     "responsibleOrganisation": "Consorzio delle Residenze Reali Sabaude",
     "rights": "https://creativecommons.org/licenses/by/4.0/",
     "sameAs": "http://vocab.getty.edu/tgn/7011057",
+    "crmType": "crm:E27_Site",
     "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
   }
 }

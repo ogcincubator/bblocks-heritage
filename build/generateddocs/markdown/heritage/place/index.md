@@ -1,7 +1,7 @@
 
 # Heritage Place (Schema)
 
-`ogc.heritage.place` *v0.1*
+`ogc.heritage.place` *v0.3*
 
 A spatial location relevant to cultural heritage — a site, building, room or landscape feature — modelled as a CIDOC-CRM E53 Place and encoded as an OGC JSON-FG Feature.
 
@@ -45,10 +45,14 @@ The Great Gallery room within the Reggia di Venaria, typed with a Getty AAT conc
   "type": "Feature",
   "geometry": {
     "type": "Point",
-    "coordinates": [7.628, 45.135]
+    "coordinates": [
+      7.628,
+      45.135
+    ]
   },
   "properties": {
     "identifier": "RV-ROOM-GG",
+    "crmType": "crm:E53_Place",
     "name": "Great Gallery, Reggia di Venaria",
     "placeType": "http://vocab.getty.edu/aat/300004826",
     "partOf": "https://heritalise-eccch.eu/resource/place/reggia-di-venaria",
@@ -73,6 +77,7 @@ The Great Gallery room within the Reggia di Venaria, typed with a Getty AAT conc
   },
   "properties": {
     "identifier": "RV-ROOM-GG",
+    "crmType": "crm:E53_Place",
     "name": "Great Gallery, Reggia di Venaria",
     "placeType": "http://vocab.getty.edu/aat/300004826",
     "partOf": "https://heritalise-eccch.eu/resource/place/reggia-di-venaria",
@@ -87,12 +92,14 @@ The Great Gallery room within the Reggia di Venaria, typed with a Getty AAT conc
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/place/great-gallery> a geojson:Feature ;
+<https://heritalise-eccch.eu/resource/place/great-gallery> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "Great Gallery, Reggia di Venaria" ;
     crm:P1_is_identified_by "RV-ROOM-GG" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300004826> ;
-    crm:P87_is_identified_by "Great Gallery, Reggia di Venaria" ;
     crm:P89_falls_within <https://heritalise-eccch.eu/resource/place/reggia-di-venaria> ;
     owl:sameAs <http://vocab.getty.edu/tgn/7274089> ;
     geojson:geometry [ a geojson:Point ;
@@ -111,10 +118,14 @@ Only `geometry`, `identifier` and `name` are required — type, broader-place li
   "type": "Feature",
   "geometry": {
     "type": "Point",
-    "coordinates": [7.6285, 45.1338]
+    "coordinates": [
+      7.6285,
+      45.1338
+    ]
   },
   "properties": {
     "identifier": "RV-SITE",
+    "crmType": "crm:E53_Place",
     "name": "Reggia di Venaria"
   }
 }
@@ -136,6 +147,7 @@ Only `geometry`, `identifier` and `name` are required — type, broader-place li
   },
   "properties": {
     "identifier": "RV-SITE",
+    "crmType": "crm:E53_Place",
     "name": "Reggia di Venaria"
   }
 }
@@ -146,11 +158,13 @@ Only `geometry`, `identifier` and `name` are required — type, broader-place li
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/place/rv-site> a geojson:Feature ;
+<https://heritalise-eccch.eu/resource/place/rv-site> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "Reggia di Venaria" ;
     crm:P1_is_identified_by "RV-SITE" ;
-    crm:P87_is_identified_by "Reggia di Venaria" ;
     geojson:geometry [ a geojson:Point ;
             geojson:coordinates ( 7.6285e+00 4.51338e+01 ) ] .
 
@@ -169,16 +183,32 @@ The central garden axis of the Reggia di Venaria, typed as a garden (Getty AAT) 
     "type": "Polygon",
     "coordinates": [
       [
-        [7.619, 45.132],
-        [7.631, 45.132],
-        [7.631, 45.140],
-        [7.619, 45.140],
-        [7.619, 45.132]
+        [
+          7.619,
+          45.132
+        ],
+        [
+          7.631,
+          45.132
+        ],
+        [
+          7.631,
+          45.14
+        ],
+        [
+          7.619,
+          45.14
+        ],
+        [
+          7.619,
+          45.132
+        ]
       ]
     ]
   },
   "properties": {
     "identifier": "RV-ZONE-CGA",
+    "crmType": "crm:E53_Place",
     "name": "Central Garden Axis",
     "placeType": "http://vocab.getty.edu/aat/300008087",
     "partOf": "https://heritalise-eccch.eu/resource/site/reggia-di-venaria"
@@ -222,6 +252,7 @@ The central garden axis of the Reggia di Venaria, typed as a garden (Getty AAT) 
   },
   "properties": {
     "identifier": "RV-ZONE-CGA",
+    "crmType": "crm:E53_Place",
     "name": "Central Garden Axis",
     "placeType": "http://vocab.getty.edu/aat/300008087",
     "partOf": "https://heritalise-eccch.eu/resource/site/reggia-di-venaria"
@@ -234,12 +265,14 @@ The central garden axis of the Reggia di Venaria, typed as a garden (Getty AAT) 
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/place/central-garden-axis> a geojson:Feature ;
+<https://heritalise-eccch.eu/resource/place/central-garden-axis> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "Central Garden Axis" ;
     crm:P1_is_identified_by "RV-ZONE-CGA" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300008087> ;
-    crm:P87_is_identified_by "Central Garden Axis" ;
     crm:P89_falls_within <https://heritalise-eccch.eu/resource/site/reggia-di-venaria> ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 7.619e+00 4.5132e+01 ) ( 7.631e+00 4.5132e+01 ) ( 7.631e+00 4.514e+01 ) ( 7.619e+00 4.514e+01 ) ( 7.619e+00 4.5132e+01 ) ) ) ] .
@@ -259,16 +292,32 @@ The North Parterre at the Reggia di Venaria, typed as a parterre (Getty AAT) and
     "type": "Polygon",
     "coordinates": [
       [
-        [7.620, 45.136],
-        [7.625, 45.136],
-        [7.625, 45.140],
-        [7.620, 45.140],
-        [7.620, 45.136]
+        [
+          7.62,
+          45.136
+        ],
+        [
+          7.625,
+          45.136
+        ],
+        [
+          7.625,
+          45.14
+        ],
+        [
+          7.62,
+          45.14
+        ],
+        [
+          7.62,
+          45.136
+        ]
       ]
     ]
   },
   "properties": {
     "identifier": "RV-ZONE-NP",
+    "crmType": "crm:E53_Place",
     "name": "North Parterre",
     "placeType": "http://vocab.getty.edu/aat/300008106",
     "partOf": "https://heritalise-eccch.eu/resource/place/central-garden-axis"
@@ -312,6 +361,7 @@ The North Parterre at the Reggia di Venaria, typed as a parterre (Getty AAT) and
   },
   "properties": {
     "identifier": "RV-ZONE-NP",
+    "crmType": "crm:E53_Place",
     "name": "North Parterre",
     "placeType": "http://vocab.getty.edu/aat/300008106",
     "partOf": "https://heritalise-eccch.eu/resource/place/central-garden-axis"
@@ -324,12 +374,14 @@ The North Parterre at the Reggia di Venaria, typed as a parterre (Getty AAT) and
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/place/north-parterre> a geojson:Feature ;
+<https://heritalise-eccch.eu/resource/place/north-parterre> a crm:E53_Place,
+        geojson:Feature ;
+    rdfs:label "North Parterre" ;
     crm:P1_is_identified_by "RV-ZONE-NP" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300008106> ;
-    crm:P87_is_identified_by "North Parterre" ;
     crm:P89_falls_within <https://heritalise-eccch.eu/resource/place/central-garden-axis> ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 7.62e+00 4.5136e+01 ) ( 7.625e+00 4.5136e+01 ) ( 7.625e+00 4.514e+01 ) ( 7.62e+00 4.514e+01 ) ( 7.62e+00 4.5136e+01 ) ) ) ] .
@@ -368,15 +420,28 @@ allOf:
       type: object
       description: CIDOC-CRM E53 Place attributes, nested per JSON-FG/GeoJSON convention.
       properties:
+        crmType:
+          type: string
+          enum:
+          - crm:E53_Place
+          - crm:E27_Site
+          - crm:E26_Physical_Feature
+          description: CIDOC-CRM class of the place, mapped via context to rdf:type
+            (the JSON-FG `type` is the literal "Feature", so it emits no CRM class
+            of its own). `crm:E53_Place` is the plain case; profiles narrow it to
+            E27 Site (heritage-site) or E26 Physical Feature (route).
+          x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+          x-jsonld-type: '@id'
         identifier:
           type: string
           description: A local gazetteer or inventory identifier (CIDOC-CRM P1_is_identified_by).
           x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
         name:
           type: string
-          description: The place's name (CIDOC-CRM P87_is_identified_by, via an implied
-            E44 Place Appellation).
-          x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P87_is_identified_by
+          description: The place's name (rdfs:label). CRM 7.1.3 no longer has P87;
+            a CRM-native name would be a typed appellation node, which this block
+            does not model.
+          x-jsonld-id: http://www.w3.org/2000/01/rdf-schema#label
         placeType:
           type: string
           format: uri
@@ -399,6 +464,7 @@ allOf:
           x-jsonld-id: http://www.w3.org/2002/07/owl#sameAs
           x-jsonld-type: '@id'
       required:
+      - crmType
       - identifier
       - name
   required:
@@ -406,12 +472,14 @@ allOf:
   - properties
 x-jsonld-prefixes:
   crm: http://www.cidoc-crm.org/cidoc-crm/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
   owl: http://www.w3.org/2002/07/owl#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.place
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-06-25'
+  version: '0.3'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -511,8 +579,12 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "identifier": "crm:P1_is_identified_by",
-    "name": "crm:P87_is_identified_by",
+    "name": "rdfs:label",
     "placeType": {
       "@id": "crm:P2_has_type",
       "@type": "@id"
@@ -533,6 +605,7 @@ Links to the schema:
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "@version": 1.1
   }
 }

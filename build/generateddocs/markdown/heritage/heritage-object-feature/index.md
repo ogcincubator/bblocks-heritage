@@ -1,9 +1,9 @@
 
 # Heritage Object Feature (Schema)
 
-`ogc.heritage.heritage-object-feature` *v0.3*
+`ogc.heritage.heritage-object-feature` *v0.4*
 
-Feature-envelope wrapper for Heritage Object: a spatially located CIDOC-CRM E22 Man-Made Object encoded as a GeoJSON/JSON-FG Feature, or as a topo-feature when geometry is defined by reference/topology.
+Feature-envelope wrapper for Heritage Object: a spatially located CIDOC-CRM physical object (E19, E22 or E20, selected by choType) encoded as a GeoJSON/JSON-FG Feature, or as a topo-feature when geometry is defined by reference/topology.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -21,12 +21,12 @@ Required `properties.hdtoType` (fixed `const` `hdto:HC3_Tangible_Heritage_Entity
 the full rationale. Maps via this block's own `context.jsonld` directly to `rdf:type`, so it's
 asserted on a plain JSON-LD parse with no post-processing step. The companion validation shape is
 inherited from `heritage-object`'s `shapes.shacl` (both blocks emit the same
-`crm:E22_Man-Made_Object` class via `choType`), so this block does not duplicate it.
+CIDOC-CRM classes, selected by `choType` / `type`), so this block does not duplicate it.
 
 ## Examples
 
 ### North gallery vault, bay 3 — located by embedded point geometry
-A heritage object with an embedded GeoJSON point marking its location. `properties` nests the CIDOC-CRM attributes from heritage-object; `choType` carries the crm:E22_Man-Made_Object class as a second alias to `@type`, alongside the fixed `type: "Feature"`.
+A heritage object with an embedded GeoJSON point marking its location. `properties` nests the CIDOC-CRM attributes from heritage-object; `choType` carries the crm:E22_Human-Made_Object class as a second alias to `@type`, alongside the fixed `type: "Feature"`.
 #### json
 ```json
 {
@@ -40,7 +40,7 @@ A heritage object with an embedded GeoJSON point marking its location. `properti
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-ARCH-NV-003",
     "title": "North gallery vault, bay 3",
     "objectType": "http://vocab.getty.edu/aat/300002862",
@@ -69,7 +69,7 @@ A heritage object with an embedded GeoJSON point marking its location. `properti
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-ARCH-NV-003",
     "title": "North gallery vault, bay 3",
     "objectType": "http://vocab.getty.edu/aat/300002862",
@@ -92,7 +92,7 @@ A heritage object with an embedded GeoJSON point marking its location. `properti
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/object/north-vault-bay-3> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object,
+        crm:E22_Human-Made_Object,
         geojson:Feature ;
     crm:P102_has_title "North gallery vault, bay 3" ;
     crm:P1_is_identified_by "RV-ARCH-NV-003" ;
@@ -122,7 +122,7 @@ The same object located by reference instead of embedded coordinates: `geometry`
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-ARCH-NV-003",
     "title": "North gallery vault, bay 3",
     "objectType": "http://vocab.getty.edu/aat/300002862",
@@ -146,7 +146,7 @@ The same object located by reference instead of embedded coordinates: `geometry`
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-ARCH-NV-003",
     "title": "North gallery vault, bay 3",
     "objectType": "http://vocab.getty.edu/aat/300002862",
@@ -164,7 +164,7 @@ The same object located by reference instead of embedded coordinates: `geometry`
 @prefix topo: <https://purl.org/geojson/topo#> .
 
 <https://heritalise-eccch.eu/resource/object/north-vault-bay-3-topo> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object,
+        crm:E22_Human-Made_Object,
         geojson:Feature ;
     crm:P102_has_title "North gallery vault, bay 3" ;
     crm:P1_is_identified_by "RV-ARCH-NV-003" ;
@@ -215,17 +215,42 @@ allOf:
         - choType
         properties:
           choType:
-            const: HeritageObject
-            description: 'CIDOC-CRM class discriminator for this record (maps to crm:E22_Man-Made_Object
-              via a second alias to @type, alongside the fixed GeoJSON `type: "Feature"`).'
+            enum:
+            - HeritageObject
+            - HumanMadeObject
+            - NaturalSpecimen
+            description: 'CIDOC-CRM class discriminator for this record (HeritageObject
+              maps to crm:E19_Physical_Object, HumanMadeObject to crm:E22_Human-Made_Object,
+              NaturalSpecimen to crm:E20_Biological_Object, via a second alias to
+              @type, alongside the fixed GeoJSON `type: "Feature"`). Profiles narrow
+              it to one value.'
             x-jsonld-id: '@type'
 x-jsonld-extra-terms:
-  HeritageObject: http://www.cidoc-crm.org/cidoc-crm/E22_Man-Made_Object
+  HeritageObject: http://www.cidoc-crm.org/cidoc-crm/E19_Physical_Object
+  HumanMadeObject: http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object
+  NaturalSpecimen: http://www.cidoc-crm.org/cidoc-crm/E20_Biological_Object
   hdtoType:
     x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
     x-jsonld-type: '@id'
   identifier: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
+  dimensions: http://purl.org/dc/terms/extent
+  culturalSignificance: http://purl.org/dc/terms/description
+  theme:
+    x-jsonld-id: http://purl.org/dc/terms/subject
+    x-jsonld-type: '@id'
+    x-jsonld-container: '@set'
   title: http://www.cidoc-crm.org/cidoc-crm/P102_has_title
+  alternativeIdentifiers:
+    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
+    x-jsonld-container: '@set'
+  alternativeTitles:
+    x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P102_has_title
+    x-jsonld-container: '@set'
+    x-jsonld-context:
+      value:
+        '@id': '@value'
+      language:
+        '@id': '@language'
   description: http://www.cidoc-crm.org/cidoc-crm/P3_has_note
   objectType:
     x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P2_has_type
@@ -243,12 +268,13 @@ x-jsonld-extra-terms:
 x-jsonld-prefixes:
   crm: http://www.cidoc-crm.org/cidoc-crm/
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  dct: http://purl.org/dc/terms/
   hdto: http://isl.ics.forth.gr/ontology/echoes/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.heritage-object-feature
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -395,6 +421,18 @@ Links to the schema:
     },
     "identifier": "crm:P1_is_identified_by",
     "title": "crm:P102_has_title",
+    "alternativeIdentifiers": {
+      "@id": "crm:P1_is_identified_by",
+      "@container": "@set"
+    },
+    "alternativeTitles": {
+      "@context": {
+        "value": "@value",
+        "language": "@language"
+      },
+      "@id": "crm:P102_has_title",
+      "@container": "@set"
+    },
     "description": "crm:P3_has_note",
     "objectType": {
       "@id": "crm:P2_has_type",
@@ -413,12 +451,21 @@ Links to the schema:
       "@id": "crm:P1_is_identified_by",
       "@type": "@id"
     },
+    "dimensions": "dct:extent",
+    "culturalSignificance": "dct:description",
+    "theme": {
+      "@id": "dct:subject",
+      "@type": "@id",
+      "@container": "@set"
+    },
     "hdtoType": {
       "@id": "rdf:type",
       "@type": "@id"
     },
     "choType": "@type",
-    "HeritageObject": "crm:E22_Man-Made_Object",
+    "HeritageObject": "crm:E19_Physical_Object",
+    "HumanMadeObject": "crm:E22_Human-Made_Object",
+    "NaturalSpecimen": "crm:E20_Biological_Object",
     "Arc": "geojson:Arc",
     "ArcWithCenter": "geojson:ArcWithCenter",
     "ArcByChord": "geojson:ArcByChord",

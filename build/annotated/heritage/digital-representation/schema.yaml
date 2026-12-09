@@ -23,8 +23,20 @@ $defs:
         type: string
         format: uri
         description: URI of the heritage object (or other CRM entity) this digital
-          asset represents or documents (CIDOC-CRM P129_is_about).
+          asset represents or documents (CIDOC-CRM P129_is_about). Optional on the
+          base block (HDTO does not require HP22), so that assets whose subject is
+          not yet established can be exchanged without asserting one; profiles that
+          need it (surrogates, 3D models, ...) require it themselves.
         x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P129_is_about
+        x-jsonld-type: '@id'
+      archivalContext:
+        type: string
+        format: uri
+        description: 'URI of the place, collection or other record under which this
+          asset is filed or catalogued in an archive (dct:relation). Deliberately
+          weak: it records archival association only, and asserts neither that the
+          asset depicts the context nor that it is about it (use `isAbout` for that).'
+        x-jsonld-id: http://purl.org/dc/terms/relation
         x-jsonld-type: '@id'
       mediaType:
         type: string
@@ -65,12 +77,11 @@ $defs:
         description: "HDTO co-type (D7.1). Maps via context directly to rdf:type.
           Required on every instance; value must be HC5 (the family default \u2014
           used when this block is not further profiled) or one of HC5's own HDTO subclasses
-          HC7/HC8, which `oral-history`/`three-d-model` narrow to via their own fixed
-          `const`."
+          HC7/HC8, which `audiovisual-resource`/`three-d-model` narrow to via their
+          own fixed `const`."
         x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
         x-jsonld-type: '@id'
     required:
-    - isAbout
     - crmdigType
     - hdtoType
 allOf:
@@ -86,5 +97,5 @@ x-jsonld-prefixes:
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.digital-representation
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.5'
+  dateOfLastChange: '2026-12-09'

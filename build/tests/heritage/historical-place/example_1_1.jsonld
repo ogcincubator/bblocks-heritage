@@ -31,6 +31,7 @@
   },
   "properties": {
     "identifier": "ASTo-VR-inv1720-sala-scudieri",
+    "crmType": "crm:E53_Place",
     "name": "Sala degli Scudieri",
     "placeType": "http://vocab.getty.edu/aat/300004704",
     "datePeriod": "1720\u20131798",

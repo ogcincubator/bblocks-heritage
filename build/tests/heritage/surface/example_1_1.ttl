@@ -3,7 +3,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise.eu/venaria/surface/GG-vault-bay7-fresco> a crm:E25_Man-Made_Feature,
+<https://heritalise.eu/venaria/surface/GG-vault-bay7-fresco> a crm:E25_Human-Made_Feature,
         geojson:Feature ;
     crm:P33_used_specific_technique <http://vocab.getty.edu/aat/300053343> ;
     crm:P3_has_note "vault intrados" ;

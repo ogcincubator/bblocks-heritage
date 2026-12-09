@@ -1,9 +1,9 @@
 
 # Architectural Space (Schema)
 
-`ogc.heritage.architectural-space` *v0.2*
+`ogc.heritage.architectural-space` *v0.4*
 
-An interior room, bay, hall, zone or level within a building, modelled as CIDOC-CRM E22 Man-Made Object. Profile of heritage-object adding containment hierarchy, historical name crosswalk, floor/bay identifiers and optional IFC space reference.
+An interior room, bay, hall, zone or level within a building, modelled as CIDOC-CRM E22 Human-Made Object. Profile of heritage-object-feature adding containment hierarchy, historical name crosswalk, floor/bay identifiers and optional IFC space reference.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -12,14 +12,14 @@ An interior room, bay, hall, zone or level within a building, modelled as CIDOC-
 ## Architectural Space
 
 An `ArchitecturalSpace` is an interior room, bay, hall, corridor, vault, opening or zone
-within a building, modelled as CIDOC-CRM **E22 Man-Made Object**. It profiles
+within a building, modelled as CIDOC-CRM **E22 Human-Made Object**. It profiles
 [`ogc.heritage.heritage-object-feature`](../heritage-object-feature) and adds a containment
 hierarchy, historical name crosswalk, floor/bay identifiers, and an optional IFC IfcSpace
 reference (all nested under `properties`).
 
 The space category is conveyed through `properties.objectType` pointing to a Getty AAT spatial
-concept (e.g. `aat:300004829` *room*). `properties.choType` is fixed to `"HeritageObject"` from
-the parent (a second alias to `@type`, alongside the fixed `type: "Feature"`).
+concept (e.g. `aat:300004829` *room*). `properties.choType` is fixed to `"HumanMadeObject"`,
+narrowing the parent's enum (a second alias to `@type`, alongside the fixed `type: "Feature"`).
 
 Properties added by this block (all nested under `properties`):
 
@@ -110,7 +110,7 @@ A bay within the Galleria Grande, linked to its parent building, with Guarini in
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-SPC-GG-B07",
     "title": "Galleria Grande \u2014 Bay 7",
     "description": "The seventh bay of the Galleria Grande, featuring a painted vault and lateral niches. Key monitoring hotspot for humidity and microclimate.",
@@ -173,7 +173,7 @@ A bay within the Galleria Grande, linked to its parent building, with Guarini in
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-SPC-GG-B07",
     "title": "Galleria Grande \u2014 Bay 7",
     "description": "The seventh bay of the Galleria Grande, featuring a painted vault and lateral niches. Key monitoring hotspot for humidity and microclimate.",
@@ -210,7 +210,7 @@ A bay within the Galleria Grande, linked to its parent building, with Guarini in
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/space/galleria-grande-bay-7> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object,
+        crm:E22_Human-Made_Object,
         geojson:Feature ;
     crm:P102_has_title "Galleria Grande — Bay 7" ;
     crm:P1_is_identified_by "[{\"datePeriod\":\"1714/1798\",\"name\":\"Sala VII\",\"source\":\"Guarini inventory 1714\"},{\"datePeriod\":\"1800/1870\",\"name\":\"Baia Settima\",\"source\":\"Archivio di Stato di Torino, sec. XIX\"}]"^^rdf:JSON,
@@ -264,7 +264,7 @@ The Grand Salon of Villa Portelli as an architectural space linked to its parent
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "MT-SPC-VP-SALON",
     "title": "Villa Portelli \u2014 Grand Salon",
     "description": "The principal reception room of Villa Portelli, used for cultural events and visitor interpretation. Linked oral histories are associated with this space.",
@@ -314,7 +314,7 @@ The Grand Salon of Villa Portelli as an architectural space linked to its parent
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "MT-SPC-VP-SALON",
     "title": "Villa Portelli \u2014 Grand Salon",
     "description": "The principal reception room of Villa Portelli, used for cultural events and visitor interpretation. Linked oral histories are associated with this space.",
@@ -338,7 +338,7 @@ The Grand Salon of Villa Portelli as an architectural space linked to its parent
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/space/villa-portelli-salon> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object,
+        crm:E22_Human-Made_Object,
         geojson:Feature ;
     crm:P102_has_title "Villa Portelli — Grand Salon" ;
     crm:P1_is_identified_by "3DkP9qRsTwUv2xYzAcBdEf",
@@ -370,7 +370,7 @@ Bay 8 of the Galleria Grande is structurally symmetric with bay 7 (see galleria-
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-SPC-GG-B08",
     "title": "Galleria Grande \u2014 Bay 8",
     "description": "The eighth bay of the Galleria Grande, structurally symmetric with bay 7. Its floor-plan footprint coincides exactly with bay 7's, so it is expressed by reference instead of re-embedding the same coordinates.",
@@ -400,7 +400,7 @@ Bay 8 of the Galleria Grande is structurally symmetric with bay 7 (see galleria-
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-SPC-GG-B08",
     "title": "Galleria Grande \u2014 Bay 8",
     "description": "The eighth bay of the Galleria Grande, structurally symmetric with bay 7. Its floor-plan footprint coincides exactly with bay 7's, so it is expressed by reference instead of re-embedding the same coordinates.",
@@ -424,7 +424,7 @@ Bay 8 of the Galleria Grande is structurally symmetric with bay 7 (see galleria-
 @prefix topo: <https://purl.org/geojson/topo#> .
 
 <https://heritalise-eccch.eu/resource/space/galleria-grande-bay-8> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object,
+        crm:E22_Human-Made_Object,
         geojson:Feature ;
     crm:P102_has_title "Galleria Grande — Bay 8" ;
     crm:P1_is_identified_by "B08",
@@ -449,7 +449,7 @@ title: Architectural Space
 description: 'An interior room, bay, hall, corridor, vault, opening or zone within
   a building, modelled
 
-  as a CIDOC-CRM E22 Man-Made Object. Profiles ogc.heritage.heritage-object-feature
+  as a CIDOC-CRM E22 Human-Made Object. Profiles ogc.heritage.heritage-object-feature
   and adds
 
   the containment link to a parent building, historical name crosswalk (for legacy
@@ -462,8 +462,7 @@ description: 'An interior room, bay, hall, corridor, vault, opening or zone with
   directly, given by reference/topology, or omitted entirely.
 
 
-  Instances carry `properties.choType: "HeritageObject"` (inherited). Space category
-  is
+  Instances carry `properties.choType: "HumanMadeObject"`. Space category is
 
   conveyed via `properties.objectType` (Getty AAT room/space concept).
 
@@ -475,6 +474,10 @@ allOf:
     properties:
       type: object
       properties:
+        choType:
+          const: HumanMadeObject
+          description: 'Narrows the inherited choType enum to crm:E22_Human-Made_Object:
+            rooms and spaces are human-made.'
         parentBuilding:
           type: string
           format: uri
@@ -528,6 +531,17 @@ allOf:
           type: boolean
           description: True when environmental or condition monitoring equipment is
             deployed in this space (links to monitoring-point records).
+        area:
+          type: string
+          description: Floor area with units, free text (e.g. "35 m2"). Maps to dct:extent.
+          x-jsonld-id: http://purl.org/dc/terms/extent
+        originalFunction:
+          type: string
+          format: uri
+          description: The function the space was originally built for, as a controlled
+            vocabulary URI (e.g. Getty AAT). Maps to crm:P103_was_intended_for.
+          x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P103_was_intended_for
+          x-jsonld-type: '@id'
         ifcSpaceRef:
           type: string
           description: IFC Global ID (GUID) of the corresponding IfcSpace element
@@ -535,11 +549,12 @@ allOf:
           x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
 x-jsonld-prefixes:
   crm: http://www.cidoc-crm.org/cidoc-crm/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.architectural-space
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.2'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -684,13 +699,34 @@ Links to the schema:
       "@type": "@id",
       "@id": "geojson:topology"
     },
-    "HeritageObject": "crm:E22_Man-Made_Object",
+    "HeritageObject": "crm:E19_Physical_Object",
+    "HumanMadeObject": "crm:E22_Human-Made_Object",
+    "NaturalSpecimen": "crm:E20_Biological_Object",
     "hdtoType": {
       "@id": "rdf:type",
       "@type": "@id"
     },
     "identifier": "crm:P1_is_identified_by",
+    "dimensions": "dct:extent",
+    "culturalSignificance": "dct:description",
+    "theme": {
+      "@id": "dct:subject",
+      "@type": "@id",
+      "@container": "@set"
+    },
     "title": "crm:P102_has_title",
+    "alternativeIdentifiers": {
+      "@id": "crm:P1_is_identified_by",
+      "@container": "@set"
+    },
+    "alternativeTitles": {
+      "@id": "crm:P102_has_title",
+      "@container": "@set",
+      "@context": {
+        "value": "@value",
+        "language": "@language"
+      }
+    },
     "description": "crm:P3_has_note",
     "objectType": {
       "@id": "crm:P2_has_type",
@@ -724,6 +760,11 @@ Links to the schema:
     "floorLevel": "crm:P1_is_identified_by",
     "bayCode": "crm:P1_is_identified_by",
     "accessibilityStatus": "crm:P44_has_condition",
+    "area": "dct:extent",
+    "originalFunction": {
+      "@id": "crm:P103_was_intended_for",
+      "@type": "@id"
+    },
     "ifcSpaceRef": "crm:P1_is_identified_by",
     "Arc": "geojson:Arc",
     "ArcWithCenter": "geojson:ArcWithCenter",
@@ -790,8 +831,7 @@ You can find the full JSON-LD context here:
 
 ## Sources
 
-* [CIDOC-CRM E22 Man-Made Object](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22)
-* [HERITALISE D8.2 REQ-003](https://heritalise-eccch.eu/)
+* [CIDOC-CRM E22 Human-Made Object](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22)
 
 # For developers
 

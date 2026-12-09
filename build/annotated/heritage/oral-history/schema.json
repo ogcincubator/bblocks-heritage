@@ -1,36 +1,31 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Oral History",
-  "description": "An audio or video oral history recording or community narrative. Profiles digital-representation (CIDOC-CRM E73 Information Object) and adds mandatory fields for interviewee, language, consent status and IIIF manifest, with optional schema.org AudioObject/VideoObject alignment for web-visible metadata.",
+  "description": "An audio or video oral history recording or community narrative. Profiles audiovisual-resource (itself a profile of digital-representation, CIDOC-CRM E73 Information Object, HDTO HC7) and adds the interview-specific rules: mandatory interviewee, language, consent status, IIIF manifest and rights, with optional schema.org AudioObject/VideoObject alignment for web-visible metadata.",
   "allOf": [
     {
-      "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.json"
+      "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.json"
     },
     {
       "type": "object",
       "required": [
+        "isAbout",
         "type",
         "interviewee",
         "language",
         "consentStatus",
         "iiifManifest",
-        "mediaType",
         "rights"
       ],
       "properties": {
+        "mediaType": {
+          "pattern": "^(audio|video)/",
+          "description": "An oral history is a recording, so an audio/* or video/* media type."
+        },
         "type": {
           "const": "OralHistory",
           "description": "Fixed type token (maps to crm:E73_Information_Object).",
           "x-jsonld-id": "@type"
-        },
-        "hdtoType": {
-          "const": "hdto:HC7_Digital_Audiovisual_Object",
-          "description": "Narrows the inherited hdtoType (from digital-representation) to HC7 \u2014 this block's own specific HDTO class (HC7 \u2291 HC5 per D7.1)."
-        },
-        "title": {
-          "type": "string",
-          "description": "Human-readable title of the recording (dct:title).",
-          "x-jsonld-id": "http://purl.org/dc/terms/title"
         },
         "interviewee": {
           "type": "string",
@@ -38,11 +33,6 @@
           "description": "URI of the person interviewed or narrating (schema:interviewee). Must reference an ogc.heritage.actor record. Required.",
           "x-jsonld-id": "https://schema.org/interviewee",
           "x-jsonld-type": "@id"
-        },
-        "language": {
-          "type": "string",
-          "description": "BCP 47 language code of the recording, e.g. \"mt\", \"en\", \"it\" (crm:P72_has_language). Required.",
-          "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P72_has_language"
         },
         "consentStatus": {
           "type": "string",
@@ -52,49 +42,8 @@
         "iiifManifest": {
           "type": "string",
           "format": "uri",
-          "description": "URI of an IIIF Presentation API 3 manifest for this recording, enabling playback and timed annotation in IIIF viewers (crm:P70i_is_documented_in). Required.",
-          "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P70i_is_documented_in",
-          "x-jsonld-type": "@id"
-        },
-        "mediaType": {
-          "type": "string",
-          "description": "IANA media type of the recording file (dct:format), e.g. \"audio/mp4\", \"audio/mpeg\", \"video/mp4\". Required; must be an audio/* or video/* type.",
-          "pattern": "^(audio|video)/",
-          "x-jsonld-id": "http://purl.org/dc/terms/format"
-        },
-        "rights": {
-          "type": "string",
-          "description": "Licence or copyright statement (dct:rights), e.g. a Creative Commons URI or \"All rights reserved \u2014 Heritage Malta\". Required.",
-          "x-jsonld-id": "http://purl.org/dc/terms/rights"
-        },
-        "transcriptUri": {
-          "type": "string",
-          "format": "uri",
-          "description": "URI of a text transcript of the recording (crm:P70i_is_documented_in).",
-          "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P70i_is_documented_in",
-          "x-jsonld-type": "@id"
-        },
-        "duration": {
-          "type": "string",
-          "description": "Duration of the recording in ISO 8601 duration format (schema:duration), e.g. \"PT1H23M45S\".",
-          "x-jsonld-id": "https://schema.org/duration"
-        },
-        "contributor": {
-          "oneOf": [
-            {
-              "type": "string",
-              "format": "uri"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "format": "uri"
-              }
-            }
-          ],
-          "description": "URI(s) of other persons or organisations who contributed to the recording (dct:contributor), e.g. interviewer, sound technician, transcriber.",
-          "x-jsonld-id": "http://purl.org/dc/terms/contributor",
+          "description": "URI of an IIIF Presentation API 3 manifest for this recording, enabling playback and timed annotation in IIIF viewers (dct:hasFormat). Required.",
+          "x-jsonld-id": "http://purl.org/dc/terms/hasFormat",
           "x-jsonld-type": "@id"
         },
         "theme": {
@@ -125,13 +74,13 @@
   },
   "x-jsonld-prefixes": {
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
-    "dct": "http://purl.org/dc/terms/",
-    "schema": "https://schema.org/"
+    "schema": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/"
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.oral-history",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.3",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.5",
+    "dateOfLastChange": "2026-12-09"
   }
 }

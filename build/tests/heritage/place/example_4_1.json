@@ -30,6 +30,7 @@
   },
   "properties": {
     "identifier": "RV-ZONE-NP",
+    "crmType": "crm:E53_Place",
     "name": "North Parterre",
     "placeType": "http://vocab.getty.edu/aat/300008106",
     "partOf": "https://heritalise-eccch.eu/resource/place/central-garden-axis"

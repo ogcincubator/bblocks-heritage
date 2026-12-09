@@ -103,6 +103,7 @@ A terrestrial laser scan point cloud of the Galleria Grande ceiling, with acquis
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/survey/gc-ceiling-tls-2024",
   "type": "Feature",
   "geometry": {
@@ -161,6 +162,7 @@ A terrestrial laser scan point cloud of the Galleria Grande ceiling, with acquis
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/survey-dataset/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/survey/gc-ceiling-tls-2024",
   "type": "Feature",
   "geometry": {
@@ -222,12 +224,14 @@ A terrestrial laser scan point cloud of the Galleria Grande ceiling, with acquis
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/survey/gc-ceiling-tls-2024> a hdto:HC5_Digital_Representation,
         crmdig:D1_Digital_Object,
         crmdig:D9_Data_Object,
+        prov:Entity,
         geojson:Feature ;
     dct:description "Interior scan only; exterior facade not included. NW corner partially occluded by scaffolding during acquisition." ;
     dct:format "application/vnd.las" ;
@@ -247,6 +251,7 @@ A UAV photogrammetric model of the Villa Portelli exterior, with acquisition met
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/survey/villa-portelli-uav-2025",
   "type": "Feature",
   "geometry": {
@@ -304,6 +309,7 @@ A UAV photogrammetric model of the Villa Portelli exterior, with acquisition met
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/survey-dataset/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/survey/villa-portelli-uav-2025",
   "type": "Feature",
   "geometry": {
@@ -364,12 +370,14 @@ A UAV photogrammetric model of the Villa Portelli exterior, with acquisition met
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/survey/villa-portelli-uav-2025> a hdto:HC5_Digital_Representation,
         crmdig:D1_Digital_Object,
         crmdig:D9_Data_Object,
+        prov:Entity,
         geojson:Feature ;
     dct:format "model/obj" ;
     dct:title "UAV Photogrammetric Model — Villa Portelli Exterior (2025)" ;
@@ -389,6 +397,7 @@ A TLS scan whose coverage coincides exactly with the surveyed bay's own footprin
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/survey/gg-bay7-vault-tls-2024",
   "type": "Feature",
   "geometry": null,
@@ -422,6 +431,7 @@ A TLS scan whose coverage coincides exactly with the surveyed bay's own footprin
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/survey-dataset/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/survey/gg-bay7-vault-tls-2024",
   "type": "Feature",
   "geometry": null,
@@ -457,12 +467,14 @@ A TLS scan whose coverage coincides exactly with the surveyed bay's own footprin
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix topo: <https://purl.org/geojson/topo#> .
 
 <https://heritalise-eccch.eu/resource/survey/gg-bay7-vault-tls-2024> a hdto:HC5_Digital_Representation,
         crmdig:D1_Digital_Object,
         crmdig:D9_Data_Object,
+        prov:Entity,
         geojson:Feature ;
     dct:description "Scan coverage coincides exactly with the surveyed bay's own footprint; expressed here by reference (ogc.geo.topo.features.topo-feature) instead of re-encoding the same polygon as `geometry`." ;
     dct:format "application/vnd.las" ;
@@ -597,7 +609,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.heritage.survey-dataset
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -613,31 +625,134 @@ Links to the schema:
 {
   "@context": {
     "wasInfluencedBy": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
     },
     "qualifiedInfluence": {
+      "@context": {
+        "influencer": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:influencer",
+          "@type": "@id"
+        },
+        "activity": {
+          "@context": {
+            "wasAssociatedWith": {
+              "@context": {
+                "href": {
+                  "@type": "@id",
+                  "@id": "oa:hasTarget"
+                },
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            }
+          },
+          "@id": "prov:activity",
+          "@type": "@id"
+        },
+        "agent": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
+        }
+      },
       "@id": "prov:qualifiedInfluence",
       "@type": "@id"
     },
-    "type": "@type",
     "hadMember": {
       "@id": "prov:hadMember",
       "@type": "@id"
     },
     "id": "@id",
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "rdfs:label",
     "wasGeneratedBy": {
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
@@ -669,27 +784,6 @@ Links to the schema:
       "@id": "prov:wasRevisionOf",
       "@type": "@id"
     },
-    "generatedAtTime": {
-      "@id": "prov:generatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "invalidatedAtTime": {
-      "@id": "prov:invalidatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "value": "prov:value",
-    "qualifiedPrimarySource": {
-      "@id": "prov:qualifiedPrimarySource",
-      "@type": "@id"
-    },
-    "qualifiedQuotation": {
-      "@id": "prov:qualifiedQuotation",
-      "@type": "@id"
-    },
-    "qualifiedRevision": {
-      "@id": "prov:qualifiedRevision",
-      "@type": "@id"
-    },
     "atLocation": {
       "@id": "prov:atLocation",
       "@type": "@id"
@@ -714,6 +808,27 @@ Links to the schema:
       },
       "@id": "rdfs:seeAlso"
     },
+    "generatedAtTime": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "invalidatedAtTime": {
+      "@id": "prov:invalidatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "value": "prov:value",
+    "qualifiedPrimarySource": {
+      "@id": "prov:qualifiedPrimarySource",
+      "@type": "@id"
+    },
+    "qualifiedQuotation": {
+      "@id": "prov:qualifiedQuotation",
+      "@type": "@id"
+    },
+    "qualifiedRevision": {
+      "@id": "prov:qualifiedRevision",
+      "@type": "@id"
+    },
     "qualifiedGeneration": {
       "@id": "prov:qualifiedGeneration",
       "@type": "@id"
@@ -730,8 +845,18 @@ Links to the schema:
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -955,7 +1080,6 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "rdfs:label",
     "Feature": "geojson:Feature",
     "FeatureCollection": "geojson:FeatureCollection",
     "GeometryCollection": "geojson:GeometryCollection",
@@ -969,12 +1093,14 @@ Links to the schema:
       "@container": "@set",
       "@id": "geojson:features"
     },
+    "type": "@type",
     "properties": "@nest",
     "geometry": "geojson:geometry",
     "bbox": {
       "@container": "@list",
       "@id": "geojson:bbox"
     },
+    "featureType": "@type",
     "time": {
       "@context": {
         "date": {
@@ -1069,6 +1195,10 @@ Links to the schema:
       "@id": "crm:P129_is_about",
       "@type": "@id"
     },
+    "archivalContext": {
+      "@id": "dct:relation",
+      "@type": "@id"
+    },
     "mediaType": "dct:format",
     "persistentIdentifier": "crm:P1_is_identified_by",
     "url": {
@@ -1121,6 +1251,11 @@ Links to the schema:
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "dct": "http://purl.org/dc/terms/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "oa": "http://www.w3.org/ns/oa#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "dcat": "http://www.w3.org/ns/dcat#",
@@ -1150,7 +1285,7 @@ You can find the full JSON-LD context here:
 
 * [CRMdig D1 Digital Object / D7 Digital Machine Event (v5.0)](https://www.cidoc-crm.org/extensions/crmdig/)
 * [DCAT Data Catalog Vocabulary v3](https://www.w3.org/TR/vocab-dcat-3/)
-* [HERITALISE D8.2 REQ-007 (Survey Dataset)](https://heritalise-eccch.eu/)
+* [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers
 

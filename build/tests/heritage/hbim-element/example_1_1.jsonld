@@ -1,0 +1,42 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/context.jsonld",
+  "provType": "Entity",
+  "id": "https://example.org/synthetic/hbim-element/SynGuid000000000000001",
+  "identifier": "SynGuid000000000000001",
+  "crmdigType": "crmdig:D9_Data_Object",
+  "hdtoType": "hdto:HC5_Digital_Representation",
+  "ifcGlobalId": "SynGuid000000000000001",
+  "ifcClass": "IFCSTAIR",
+  "ifcStepId": "2011",
+  "ifcTag": "902001",
+  "modelIdentifier": "SYN-MODEL-EXAMPLE_Complete",
+  "sourceCategory": "Stairs",
+  "sourceFamilyName": "Stair",
+  "sourceTypeName": "SYN_Stair_Type_A",
+  "ifcProperties": [
+    {
+      "propertySet": "Pset_StairCommon",
+      "propertyName": "IsExternal",
+      "valueType": "IFCBOOLEAN",
+      "value": false,
+      "lexicalValue": ".F.",
+      "unit": null
+    },
+    {
+      "propertySet": "Pset_StairCommon",
+      "propertyName": "NumberOfRiser",
+      "valueType": "IFCCOUNTMEASURE",
+      "value": 4,
+      "lexicalValue": "4.",
+      "unit": "1"
+    },
+    {
+      "propertySet": "Pset_StairCommon",
+      "propertyName": "RiserHeight",
+      "valueType": "IFCPOSITIVELENGTHMEASURE",
+      "value": 150.0,
+      "lexicalValue": "150.",
+      "unit": "mm"
+    }
+  ]
+}

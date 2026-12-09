@@ -1,5 +1,4 @@
 Validation report for ogc.heritage.historical-place - Historical Place
-Generated 2026-11-04T11:33:41.557897+00:00
 === Files ===
 Using examples/malta-south-pergola.json from examples
 JSON-LD context is present - uplifting
@@ -12,30 +11,21 @@ Validation passed
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/historical-place/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/historical-place/shapes.shacl: no results
 Focus nodes for _sources/historical-place/shapes.shacl:
  - Shape <file:///github/workspace/_sources/historical-place/shapes.shacl#HistoricalPlaceShape>: <https://heritalise.eu/malta/historical-place/south-pergola-1930>
 
-Validation result for _sources/place/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/place/shapes.shacl: no results
 Focus nodes for _sources/place/shapes.shacl:
  - Shape <file:///github/workspace/_sources/place/shapes.shacl#PlaceLinksAreIRIs>: <https://heritalise.eu/malta/historical-place/south-pergola-1930>
 
-Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:LinkShape: *none*
- - Shape geojson:GeometryShape: *none*
- - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:FeatureShape: <https://heritalise.eu/malta/historical-place/south-pergola-1930>
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
 
 === End SHACL ===
 

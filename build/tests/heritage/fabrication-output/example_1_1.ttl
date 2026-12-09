@@ -5,7 +5,8 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-replica-01> a hdto:HC5_Digital_Representation,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:format "model/stl" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;
     crm:P1_is_identified_by "RV-GG-014-STL-01" ;

@@ -1,6 +1,7 @@
 {
+  "provType": "Agent",
   "id": "https://heritalise-eccch.eu/resource/actor/giulia-bianchi",
-  "agentType": "Person",
+  "agentType": "prov:Person",
   "name": "Giulia Bianchi",
   "identifier": "RV-STAFF-042",
   "sameAs": "http://vocab.getty.edu/ulan/500123456"

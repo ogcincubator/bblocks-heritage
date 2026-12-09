@@ -1,5 +1,4 @@
 Validation report for ogc.heritage.heritage-proposition-set - Heritage Proposition Set
-Generated 2026-11-04T11:33:25.093793+00:00
 === Files ===
 Using examples/villa-portelli-main-2-current.json from examples
 JSON-LD context is present - uplifting
@@ -12,10 +11,7 @@ Validation passed
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/heritage-proposition-set/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/heritage-proposition-set/shapes.shacl: no results
 Focus nodes for _sources/heritage-proposition-set/shapes.shacl:
  - Shape <file:///github/workspace/_sources/heritage-proposition-set/shapes.shacl#HeritagePropositionSetShape>: <https://heritalise-eccch.eu/resource/hps/villa-portelli-main-2>
 

@@ -26,6 +26,7 @@
   "properties": {
     "identifier": "RV-ROUTE-001",
     "name": "Viale centrale dei Giardini",
+    "crmType": "crm:E26_Physical_Feature",
     "routeType": "http://vocab.getty.edu/aat/300178825",
     "surface": "gravel",
     "width": 4.5,

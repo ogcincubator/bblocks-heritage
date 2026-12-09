@@ -180,11 +180,18 @@ path	@id	schema
 /properties		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/schema.yaml
 /properties/identifier	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /properties/title	http://www.cidoc-crm.org/cidoc-crm/P102_has_title	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
+/properties/alternativeIdentifiers	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
+/properties/alternativeTitles	http://www.cidoc-crm.org/cidoc-crm/P102_has_title	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
+/properties/alternativeTitles/value	@value	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
+/properties/alternativeTitles/language	@language	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /properties/description	http://www.cidoc-crm.org/cidoc-crm/P3_has_note	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /properties/objectType	http://www.cidoc-crm.org/cidoc-crm/P2_has_type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /properties/material	http://www.cidoc-crm.org/cidoc-crm/P45_consists_of	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /properties/currentLocation	http://www.cidoc-crm.org/cidoc-crm/P53_has_former_or_current_location	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /properties/persistentIdentifier	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
+/properties/dimensions	http://purl.org/dc/terms/extent	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
+/properties/culturalSignificance	http://purl.org/dc/terms/description	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
+/properties/theme	http://purl.org/dc/terms/subject	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /properties/hdtoType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /properties/choType	@type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/schema.yaml
 /properties/parentSite	http://www.cidoc-crm.org/cidoc-crm/P46i_forms_part_of	/github/workspace/build/annotated/heritage/building/schema.yaml

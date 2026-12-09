@@ -1,0 +1,167 @@
+Validation report for ogc.heritage.pilots.venaria.heritage-bundle - Venaria Pilot Heritage Bundle
+=== Files ===
+Using examples/synthetic-bundle.json from examples
+JSON-LD context is present - uplifting
+Output JSON-LD example_1_1.jsonld created
+Output Turtle example_1_1.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+
+=== SHACL ===
+Error processing closure source ../../examples/referenced-objects-closure.ttl: <urlopen error [Errno 2] No such file or directory: 'examples/referenced-objects-closure.ttl'> - SHACL validation will run against an incomplete closure graph
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - https://www.w3.org/ns/prov-o
+ - https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/ontology/ontology.ttl
+Validation result for _sources/architectural-space/shapes.shacl: no results
+Focus nodes for _sources/architectural-space/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/architectural-space/shapes.shacl#ArchitecturalSpaceShape>: <https://example.org/pilots/venaria/documents/syn-doc-0002>,<https://example.org/pilots/venaria/documents/syn-doc-0003>,<https://example.org/pilots/venaria/managed_objects/SYN-OBJECT-0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0002>,<https://example.org/pilots/venaria/spaces/L1-SYN0003>
+
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:FeatureShape: <https://example.org/pilots/venaria/historical_spaces/9001>,<https://example.org/pilots/venaria/historical_spaces/9002>,<https://example.org/pilots/venaria/spaces/L1-SYN0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0002>,<https://example.org/pilots/venaria/spaces/L1-SYN0003>
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
+
+Validation result for https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl: no results
+Focus nodes for https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl:
+ - Shape toporules:testTopoDirectedReferencesExist: *none*
+ - Shape toporules:testTopoEdgesReferencePoints: *none*
+ - Shape toporules:testTopoLinesReferencePoints: *none*
+ - Shape toporules:testTopoReferencesExist: *none*
+
+Validation result for https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl: no results
+Focus nodes for https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl:
+ - Shape _:cb621e57dc8e1f228c10c1c84c710fb27c3bcdf6466680a8bcf12f93e1abba01da: *none*
+ - Shape _:cb7cb65a54e9ebaca31171465b053db0813e8b8e55a7280f532d17e506da111d93: *none*
+
+Validation result for https://ogcincubator.github.io/topo-feature/_sources/ontology/shapes.shacl: no results
+Focus nodes for https://ogcincubator.github.io/topo-feature/_sources/ontology/shapes.shacl:
+ - Shape :DirectedReferencesShape: *none*
+ - Shape :OrientedArcShape: *none*
+ - Shape :OrientedReferenceShape: *none*
+ - Shape :RadiusRequiredShape: *none*
+
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl:
+ - Shape geojson:FeatureCollectionShape: *none*
+ - Shape geojson:FeatureShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
+
+Validation result for _sources/heritage-object/shapes.shacl: no results
+Focus nodes for _sources/heritage-object/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HC3TangibleHeritageEntityShape>: <https://example.org/pilots/venaria/managed_objects/SYN-OBJECT-0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0002>,<https://example.org/pilots/venaria/spaces/L1-SYN0003>
+ - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HeritageObjectLinksAreIRIs>: <https://example.org/pilots/venaria/documents/syn-doc-0002>,<https://example.org/pilots/venaria/documents/syn-doc-0003>,<https://example.org/pilots/venaria/managed_objects/SYN-OBJECT-0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0002>,<https://example.org/pilots/venaria/spaces/L1-SYN0003>
+
+Validation result for _sources/audiovisual-resource/shapes.shacl: no results
+Focus nodes for _sources/audiovisual-resource/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/audiovisual-resource/shapes.shacl#HC7DigitalAudiovisualObjectShape>: <https://example.org/pilots/venaria/photographs/SYN-INV-000001>,<https://example.org/pilots/venaria/photographs/SYN-INV-000002>,<https://example.org/pilots/venaria/photographs/SYN-INV-000003>
+
+Validation result for _sources/digital-representation/shapes.shacl: no results
+Focus nodes for _sources/digital-representation/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/digital-representation/shapes.shacl#D9DataObjectShape>: <https://example.org/pilots/venaria/documents/syn-doc-0001>,<https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000001>,<https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000002>,<https://example.org/pilots/venaria/photographs/SYN-INV-000001>,<https://example.org/pilots/venaria/photographs/SYN-INV-000002>,<https://example.org/pilots/venaria/photographs/SYN-INV-000003>
+ - Shape <file:///github/workspace/_sources/digital-representation/shapes.shacl#DigitalRepresentationIsAboutIsIRI>: *none*
+ - Shape <file:///github/workspace/_sources/digital-representation/shapes.shacl#HC5DigitalRepresentationShape>: <https://example.org/pilots/venaria/documents/syn-doc-0001>,<https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000001>,<https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000002>
+
+Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl: no results
+Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:
+ - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: <https://example.org/pilots/venaria/documents/syn-doc-0001>,<https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000001>,<https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000002>,<https://example.org/pilots/venaria/photographs/SYN-INV-000001>,<https://example.org/pilots/venaria/photographs/SYN-INV-000002>,<https://example.org/pilots/venaria/photographs/SYN-INV-000003>
+ - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
+
+Validation result for _sources/hbim-element/shapes.shacl: no results
+Focus nodes for _sources/hbim-element/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/hbim-element/shapes.shacl#HbimElementShape>: <https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000001>,<https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000002>
+ - Shape <file:///github/workspace/_sources/hbim-element/shapes.shacl#IfcPropertyShape>: *none*
+
+Validation result for _sources/historical-place/shapes.shacl: no results
+Focus nodes for _sources/historical-place/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/historical-place/shapes.shacl#HistoricalPlaceShape>: <https://example.org/pilots/venaria/documentary_claims/SYN-REL-0001>,<https://example.org/pilots/venaria/documentary_claims/SYN-REL-0002>
+
+Validation result for _sources/place/shapes.shacl: no results
+Focus nodes for _sources/place/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/place/shapes.shacl#PlaceLinksAreIRIs>: <https://example.org/pilots/venaria/historical_spaces/9001>,<https://example.org/pilots/venaria/historical_spaces/9002>
+
+Validation result for _sources/historical-statement/shapes.shacl: no results
+Focus nodes for _sources/historical-statement/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/historical-statement/shapes.shacl#HistoricalStatementShape>: <https://example.org/pilots/venaria/documentary_claims/SYN-REL-0001>,<https://example.org/pilots/venaria/documentary_claims/SYN-REL-0002>
+
+Validation result for _sources/human-made-object/shapes.shacl: no results
+Focus nodes for _sources/human-made-object/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/human-made-object/shapes.shacl#HumanMadeObjectShape>: <https://example.org/pilots/venaria/documents/syn-doc-0002>,<https://example.org/pilots/venaria/documents/syn-doc-0003>,<https://example.org/pilots/venaria/managed_objects/SYN-OBJECT-0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0002>,<https://example.org/pilots/venaria/spaces/L1-SYN0003>
+
+Validation result for _sources/source-carrier/shapes.shacl: no results
+Focus nodes for _sources/source-carrier/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:first: *none*
+ - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:rest/rdf:first: *none*
+ - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>: <https://example.org/pilots/venaria/documents/syn-doc-0002>,<https://example.org/pilots/venaria/documents/syn-doc-0003>
+
+Validation result for https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl: no results
+Focus nodes for https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl:
+ - Shape :relatedDisjointWithBroaderTransitive: *none*
+
+Validation result for https://ogcincubator.github.io/bblocks-skos/_sources/common/rules.shacl: no results
+Focus nodes for https://ogcincubator.github.io/bblocks-skos/_sources/common/rules.shacl:
+ - Shape :singlePrefLabel: <https://example.org/pilots/venaria/classifications/HMD-901>,<https://example.org/pilots/venaria/classifications/HMD-902>,<https://example.org/pilots/venaria/classifications/HMD-903>,<https://example.org/pilots/venaria/families/SYN-FAMILY-0001>,<https://example.org/pilots/venaria/types/SYN-TYPE-0001>
+
+=== End SHACL ===
+

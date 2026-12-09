@@ -1,7 +1,7 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/context.jsonld",
   "id": "https://heritalise-eccch.eu/resource/object/venaria-tapestry-hunt-04",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-MOV-TAP-004",
   "title": "Royal Hunt tapestry no. 4",
   "objectType": "http://vocab.getty.edu/aat/300205002",

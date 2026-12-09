@@ -1,0 +1,52 @@
+{
+  "title": "Validation report for ogc.heritage.pilots.venaria.exchange-dataset - Venaria Pilot Exchange Dataset",
+  "bblockName": "Venaria Pilot Exchange Dataset",
+  "bblockId": "ogc.heritage.pilots.venaria.exchange-dataset",
+  "result": true,
+  "items": [
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/heritage/pilots/venaria/exchange-dataset/example_1_1.json",
+        "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/pilots/venaria/exchange-dataset/example_1_1.json",
+        "exampleIndex": 1,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using examples/synthetic-minimal.json from examples"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  }
+}

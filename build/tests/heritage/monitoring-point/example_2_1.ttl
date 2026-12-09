@@ -2,10 +2,15 @@
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
 
-<https://heritalise-eccch.eu/resource/monitoring-point/villa-portelli-salon-t01> a crmdig:D8_Digital_Device ;
+<https://heritalise-eccch.eu/resource/monitoring-point/villa-portelli-salon-t01> a crmdig:D8_Digital_Device,
+        sosa:Sensor ;
+    rdfs:label "Villa Portelli Grand Salon — Temperature Sensor T01" ;
     crm:P1_is_identified_by "MT-MP-VP-SALON-T01" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300379652> ;
+    crm:P3_has_note "Resistance temperature detector installed near the main entrance of the Grand Salon to monitor visitor-induced thermal loads." ;
     crm:P44_has_condition "active" ;
     crm:P50_has_current_keeper "Heritage Malta" ;
     crm:P53_has_former_or_current_location <https://heritalise-eccch.eu/resource/space/villa-portelli-salon> ;

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Heritage Natural Specimen",
+  "description": "A natural-history specimen (fossil, taxidermy mount, herbarium sheet, zoological specimen),\nmodelled as a CIDOC-CRM E20 Biological Object. Profiles ogc.heritage.heritage-object: it fixes\n`type` to `NaturalSpecimen` and adds an optional scientific name and geological age.\nCRM defines E20 as items that live, have lived, or are natural products of or from living\norganisms, which covers fossils and preserved animal remains. Mineral and other non-biological\ngeological specimens are not E20: use the generic `HeritageObject` base for those.\n",
+  "allOf": [
+    {
+      "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.json"
+    },
+    {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "NaturalSpecimen",
+          "description": "Fixed type token (maps to crm:E20_Biological_Object)."
+        },
+        "scientificName": {
+          "type": "string",
+          "description": "Scientific (Latin) name of the taxon, at whatever rank is known (e.g. \"Ammonoidea\", \"Cervus elaphus\"). Maps to dwc:scientificName.",
+          "x-jsonld-id": "http://rs.tdwg.org/dwc/terms/scientificName"
+        },
+        "geologicalAge": {
+          "type": "string",
+          "description": "Geological age or period of a fossil specimen, free text or a chronostratigraphic term (e.g. \"Upper Jurassic\", \"150-160 Ma\"). Maps to dct:temporal.",
+          "x-jsonld-id": "http://purl.org/dc/terms/temporal"
+        }
+      }
+    }
+  ],
+  "x-jsonld-prefixes": {
+    "dwc": "http://rs.tdwg.org/dwc/terms/",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.heritage.natural-specimen",
+    "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2026-12-09"
+  }
+}

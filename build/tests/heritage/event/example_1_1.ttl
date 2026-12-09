@@ -2,7 +2,9 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/event/restoration-2024> crm:P1_is_identified_by "RV-INT-2024-03" ;
+<https://heritalise-eccch.eu/resource/event/restoration-2024> a crm:E5_Event,
+        prov:Activity ;
+    crm:P1_is_identified_by "RV-INT-2024-03" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300053683> ;
     prov:atLocation <https://heritalise-eccch.eu/resource/place/great-gallery> ;
     prov:endedAtTime "2024-06-21T00:00:00+00:00"^^xsd:dateTime ;

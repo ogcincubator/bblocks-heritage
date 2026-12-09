@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Condition Assessment",
-  "description": "A qualitative conservation inspection (CRMsci E14 Condition Assessment) recording the condition state of a heritage object or place, encoded as a GeoJSON/JSON-FG Feature: CIDOC-CRM/CRMsci attributes nest under `properties` (GeoJSON convention), and a `choType` property carries the CRMsci class as a second alias to `@type`, alongside the fixed `type: \"Feature\"`. Localisation is optional: `geometry` may be `null` (no spatial localisation), an embedded GeoJSON geometry, or given by reference via topology (`topology`, see ogc.geo.topo.features.topo-feature) to avoid duplicating coordinates already recorded on the affected object.",
+  "description": "A qualitative conservation inspection (CIDOC-CRM E14 Condition Assessment) recording the condition state of a heritage object or place, encoded as a GeoJSON/JSON-FG Feature: CIDOC-CRM attributes nest under `properties` (GeoJSON convention), and a `choType` property carries the CRM class as a second alias to `@type`, alongside the fixed `type: \"Feature\"`. Localisation is optional: `geometry` may be `null` (no spatial localisation), an embedded GeoJSON geometry, or given by reference via topology (`topology`, see ogc.geo.topo.features.topo-feature) to avoid duplicating coordinates already recorded on the affected object.",
   "$defs": {
     "properties": {
       "type": "object",
@@ -14,7 +14,7 @@
       "properties": {
         "choType": {
           "const": "ConditionAssessment",
-          "description": "CRMsci class discriminator for this record (maps to sci:E14_Condition_Assessment via a second alias to @type, alongside the fixed GeoJSON `type: \"Feature\"`).",
+          "description": "CIDOC-CRM class discriminator for this record (maps to crm:E14_Condition_Assessment via a second alias to @type, alongside the fixed GeoJSON `type: \"Feature\"`).",
           "x-jsonld-id": "@type"
         },
         "affectedObject": {
@@ -177,10 +177,9 @@
     }
   ],
   "x-jsonld-extra-terms": {
-    "ConditionAssessment": "http://www.ics.forth.gr/isl/CRMsci/E14_Condition_Assessment"
+    "ConditionAssessment": "http://www.cidoc-crm.org/cidoc-crm/E14_Condition_Assessment"
   },
   "x-jsonld-prefixes": {
-    "sci": "http://www.ics.forth.gr/isl/CRMsci/",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "prov": "http://www.w3.org/ns/prov#"
@@ -188,7 +187,7 @@
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.condition-assessment",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.1",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.2",
+    "dateOfLastChange": "2026-12-09"
   }
 }

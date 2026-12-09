@@ -1,0 +1,17 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/context.jsonld",
+  "id": "https://heritalise-eccch.eu/resource/digital/hhas-reconstruction-roundhouse",
+  "provType": "Entity",
+  "identifier": "HHAS-REC-002",
+  "isAbout": "https://heritalise-eccch.eu/resource/site/kilphedir-broch",
+  "mediaType": "model/gltf-binary",
+  "depictedPeriod": "Iron Age",
+  "wasDerivedFrom": [
+    "https://heritalise-eccch.eu/resource/document/kilphedir-excavation-record"
+  ],
+  "wasAttributedTo": [
+    "https://heritalise-eccch.eu/resource/software/unreal-engine-5"
+  ],
+  "crmdigType": "crmdig:D9_Data_Object",
+  "hdtoType": "hdto:HC7_Digital_Audiovisual_Object"
+}

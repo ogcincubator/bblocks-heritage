@@ -3,8 +3,9 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://heritalise-eccch.eu/resource/actor/giulia-bianchi> a prov:Person ;
+<https://heritalise-eccch.eu/resource/actor/giulia-bianchi> a prov:Agent ;
     rdfs:label "Giulia Bianchi" ;
     crm:P1_is_identified_by "RV-STAFF-042" ;
-    owl:sameAs <http://vocab.getty.edu/ulan/500123456> .
+    owl:sameAs <http://vocab.getty.edu/ulan/500123456> ;
+    prov:type prov:Person .
 

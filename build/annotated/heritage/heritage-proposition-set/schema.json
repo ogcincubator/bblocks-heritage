@@ -33,7 +33,7 @@
         "type": "string",
         "format": "uri"
       },
-      "description": "URIs of the register entities this proposition set's assertions are about or derived from (e.g. `digital-representation`/`three-d-model`/`survey-dataset`/`observation` instances it aggregates as evidence for the documented `heritage-object`). Modelled as a flat reference list (crm:P148_has_component) \u2014 the deeper process/software/device provenance chain D7.1's worked example shows (D2 Digitization Process, D14 Software, D6 Digital Device, D9 Data Object) is not modelled here; see `description.md`.",
+      "description": "URIs of the register entities this proposition set's assertions are about or derived from (e.g. `digital-representation`/`three-d-model`/`survey-dataset`/`observation` instances it aggregates as evidence for the documented `heritage-object`). Modelled as a flat reference list (crm:P148_has_component) \u2014 the deeper process/software/device provenance chain D7.1's worked example shows (D2 Digitization Process, D14 Software, D8 Digital Device, D9 Data Object) is not modelled here; see `description.md`.",
       "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P148_has_component",
       "x-jsonld-type": "@id",
       "x-jsonld-container": "@set"
@@ -64,7 +64,7 @@
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.heritage-proposition-set",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.1",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.2",
+    "dateOfLastChange": "2026-12-09"
   }
 }

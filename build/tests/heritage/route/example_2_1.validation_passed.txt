@@ -1,5 +1,4 @@
 Validation report for ogc.heritage.route - Heritage Route
-Generated 2026-11-04T11:33:43.004251+00:00
 === Files ===
 Using examples/malta-heritage-trail.json from examples
 JSON-LD context is present - uplifting
@@ -12,30 +11,21 @@ Validation passed
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/route/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/route/shapes.shacl: no results
 Focus nodes for _sources/route/shapes.shacl:
  - Shape <file:///github/workspace/_sources/route/shapes.shacl#RouteShape>: <https://heritalise-eccch.eu/resource/route/malta-garden-trail>
 
-Validation result for _sources/place/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/place/shapes.shacl: no results
 Focus nodes for _sources/place/shapes.shacl:
  - Shape <file:///github/workspace/_sources/place/shapes.shacl#PlaceLinksAreIRIs>: <https://heritalise-eccch.eu/resource/route/malta-garden-trail>
 
-Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:LinkShape: *none*
- - Shape geojson:GeometryShape: *none*
- - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:FeatureShape: <https://heritalise-eccch.eu/resource/route/malta-garden-trail>
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
 
 === End SHACL ===
 

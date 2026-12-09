@@ -1,0 +1,293 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/pilots/venaria/heritage-bundle/context.jsonld",
+  "graph": [
+    {
+      "type": "Feature",
+      "id": "https://example.org/pilots/venaria/spaces/L1-SYN0001",
+      "geometry": null,
+      "properties": {
+        "choType": "HumanMadeObject",
+        "hdtoType": "hdto:HC3_Tangible_Heritage_Entity",
+        "identifier": "SYN-ALP-L1-0001",
+        "title": "Sala di Prova",
+        "alternativeIdentifiers": [
+          "R1",
+          "L1-SYN0001"
+        ],
+        "parentBuilding": "https://example.org/pilots/venaria/building/ALP",
+        "alternativeTitles": [
+          {
+            "value": "Test Hall",
+            "language": "en"
+          }
+        ],
+        "floorLevel": "Example main level",
+        "historicalNames": [
+          {
+            "name": "Sala di Prova",
+            "source": "SYN-MAP-A"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "https://example.org/pilots/venaria/spaces/L1-SYN0002",
+      "geometry": null,
+      "properties": {
+        "choType": "HumanMadeObject",
+        "hdtoType": "hdto:HC3_Tangible_Heritage_Entity",
+        "identifier": "SYN-BET-L1-0002",
+        "title": "SYN-BET-L1-0002",
+        "alternativeIdentifiers": [
+          "R2",
+          "L1-SYN0002"
+        ],
+        "parentBuilding": "https://example.org/pilots/venaria/building/BET"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "https://example.org/pilots/venaria/spaces/L1-SYN0003",
+      "geometry": null,
+      "properties": {
+        "choType": "HumanMadeObject",
+        "hdtoType": "hdto:HC3_Tangible_Heritage_Entity",
+        "identifier": "SYN-GAM-L1-0003",
+        "title": "SYN-GAM-L1-0003",
+        "alternativeIdentifiers": [
+          "007",
+          "L1-SYN0003"
+        ],
+        "parentBuilding": "https://example.org/pilots/venaria/building/GAM",
+        "floorLevel": "Example ground level"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "https://example.org/pilots/venaria/historical_spaces/9001",
+      "geometry": null,
+      "properties": {
+        "crmType": "crm:E53_Place",
+        "identifier": "9001",
+        "name": "Sala di prova storica",
+        "mappingConfidence": "unconfirmed",
+        "currentEquivalent": "https://example.org/pilots/venaria/spaces/L1-SYN0001"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "https://example.org/pilots/venaria/historical_spaces/9002",
+      "geometry": null,
+      "properties": {
+        "crmType": "crm:E53_Place",
+        "identifier": "9002",
+        "name": "Loggia di esempio",
+        "mappingConfidence": "unconfirmed",
+        "currentEquivalent": "https://example.org/pilots/venaria/spaces/L1-SYN0002"
+      }
+    },
+    {
+      "provType": "Entity",
+      "id": "https://example.org/pilots/venaria/photographs/SYN-INV-000001",
+      "identifier": "SYN-INV-000001",
+      "mediaType": "image/jpeg",
+      "crmdigType": "crmdig:D9_Data_Object",
+      "hdtoType": "hdto:HC7_Digital_Audiovisual_Object",
+      "archivalContext": "https://example.org/pilots/venaria/historical_spaces/9001"
+    },
+    {
+      "provType": "Entity",
+      "id": "https://example.org/pilots/venaria/photographs/SYN-INV-000002",
+      "identifier": "SYN-INV-000002",
+      "mediaType": "image/jpeg",
+      "crmdigType": "crmdig:D9_Data_Object",
+      "hdtoType": "hdto:HC7_Digital_Audiovisual_Object",
+      "archivalContext": "https://example.org/pilots/venaria/historical_spaces/9001"
+    },
+    {
+      "provType": "Entity",
+      "id": "https://example.org/pilots/venaria/photographs/SYN-INV-000003",
+      "identifier": "SYN-INV-000003",
+      "mediaType": "image/jpeg",
+      "crmdigType": "crmdig:D9_Data_Object",
+      "hdtoType": "hdto:HC7_Digital_Audiovisual_Object",
+      "archivalContext": "https://example.org/pilots/venaria/historical_spaces/9002"
+    },
+    {
+      "provType": "Entity",
+      "id": "https://example.org/pilots/venaria/documents/syn-doc-0001",
+      "identifier": "SYN-REC-0001",
+      "crmdigType": "crmdig:D9_Data_Object",
+      "hdtoType": "hdto:HC5_Digital_Representation",
+      "archivalContext": "https://example.org/pilots/venaria/historical_spaces/9001"
+    },
+    {
+      "type": "SourceCarrier",
+      "id": "https://example.org/pilots/venaria/documents/syn-doc-0002",
+      "crmType": "crm:E22_Human-Made_Object",
+      "title": "syn-doc-0002"
+    },
+    {
+      "type": "SourceCarrier",
+      "id": "https://example.org/pilots/venaria/documents/syn-doc-0003",
+      "crmType": "crm:E22_Human-Made_Object",
+      "title": "syn-doc-0003"
+    },
+    {
+      "type": "HistoricalStatement",
+      "id": "https://example.org/pilots/venaria/documentary_claims/SYN-REL-0001",
+      "statementType": "synthetic index relation",
+      "sourceRecord": "https://example.org/pilots/venaria/documents/syn-doc-0002",
+      "confidence": "unconfirmed",
+      "describedObject": "https://example.org/pilots/venaria/historical_spaces/9002",
+      "datePeriod": "1990-01-02"
+    },
+    {
+      "type": "HistoricalStatement",
+      "id": "https://example.org/pilots/venaria/documentary_claims/SYN-REL-0002",
+      "statementType": "synthetic index relation",
+      "sourceRecord": "https://example.org/pilots/venaria/documents/syn-doc-0003",
+      "confidence": "unconfirmed",
+      "describedObject": "https://example.org/pilots/venaria/historical_spaces/9002",
+      "datePeriod": "1991-03-04"
+    },
+    {
+      "provType": "Entity",
+      "id": "https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000001",
+      "identifier": "SynGuid000000000000001",
+      "crmdigType": "crmdig:D9_Data_Object",
+      "hdtoType": "hdto:HC5_Digital_Representation",
+      "ifcGlobalId": "SynGuid000000000000001",
+      "ifcClass": "IFCSTAIR",
+      "ifcStepId": "2011",
+      "ifcTag": "902001",
+      "modelIdentifier": "SYN-MODEL-EXAMPLE_Complete",
+      "modelSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "sourceCategory": "Stairs",
+      "sourceFamilyName": "Stair",
+      "sourceTypeName": "SYN_Stair_Type_A",
+      "ifcProperties": [
+        {
+          "propertySet": "Pset_StairCommon",
+          "propertyName": "IsExternal",
+          "valueType": "IFCBOOLEAN",
+          "value": false,
+          "lexicalValue": ".F.",
+          "unit": null
+        },
+        {
+          "propertySet": "Pset_StairCommon",
+          "propertyName": "NumberOfRiser",
+          "valueType": "IFCCOUNTMEASURE",
+          "value": 4,
+          "lexicalValue": "4.",
+          "unit": "1"
+        },
+        {
+          "propertySet": "Pset_StairCommon",
+          "propertyName": "RiserHeight",
+          "valueType": "IFCPOSITIVELENGTHMEASURE",
+          "value": 150.0,
+          "lexicalValue": "150.",
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "provType": "Entity",
+      "id": "https://example.org/pilots/venaria/hbim_elements/SynGuid000000000000002",
+      "identifier": "SynGuid000000000000002",
+      "crmdigType": "crmdig:D9_Data_Object",
+      "hdtoType": "hdto:HC5_Digital_Representation",
+      "ifcGlobalId": "SynGuid000000000000002",
+      "ifcClass": "IFCSLAB",
+      "ifcStepId": "2012",
+      "ifcTag": "902002",
+      "modelIdentifier": "SYN-MODEL-EXAMPLE_Complete",
+      "modelSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "sourceCategory": "Floors",
+      "sourceFamilyName": "Floor",
+      "sourceTypeName": "SYN_Floor_Type_B",
+      "ifcProperties": [
+        {
+          "propertySet": "Pset_SlabCommon",
+          "propertyName": "IsExternal",
+          "valueType": "IFCBOOLEAN",
+          "value": false,
+          "lexicalValue": ".F.",
+          "unit": null
+        }
+      ]
+    },
+    {
+      "type": "HumanMadeObject",
+      "id": "https://example.org/pilots/venaria/managed_objects/SYN-OBJECT-0001",
+      "identifier": "SYN_GAM_EXT_Wall_X1",
+      "alternativeIdentifiers": [
+        "SYN-OBJECT-0001"
+      ],
+      "title": "SYN_GAM_EXT_Wall_X1",
+      "hdtoType": "hdto:HC3_Tangible_Heritage_Entity",
+      "currentLocation": "https://example.org/pilots/venaria/spaces/L1-SYN0003",
+      "objectType": "https://example.org/pilots/venaria/classifications/HMD-901"
+    },
+    {
+      "id": "https://example.org/pilots/venaria/classifications/HMD-901",
+      "skosType": "Concept",
+      "prefLabel": {
+        "en": "Synthetic partition"
+      },
+      "notation": "SynPartition",
+      "note": [
+        "Source status: role SYN_TERM_ROLE; individual approval NO; production active NO."
+      ]
+    },
+    {
+      "id": "https://example.org/pilots/venaria/classifications/HMD-902",
+      "skosType": "Concept",
+      "prefLabel": {
+        "en": "Synthetic stair"
+      },
+      "notation": "SynStair",
+      "note": [
+        "Source status: role SYN_TERM_ROLE; individual approval NO; production active NO."
+      ]
+    },
+    {
+      "id": "https://example.org/pilots/venaria/classifications/HMD-903",
+      "skosType": "Concept",
+      "prefLabel": {
+        "en": "Synthetic floor"
+      },
+      "notation": "SynFloor",
+      "note": [
+        "Source status: role SYN_TERM_ROLE; individual approval NO; production active NO."
+      ]
+    },
+    {
+      "id": "https://example.org/pilots/venaria/families/SYN-FAMILY-0001",
+      "skosType": "Concept",
+      "prefLabel": "SYN_GAM_EXT_Wall_01",
+      "notation": "SYN-FAMILY-0001",
+      "note": [
+        "Source status: REFERENCE; SYN_DRAFT_STATUS_A."
+      ],
+      "relatedMatch": [
+        "https://example.org/pilots/venaria/classifications/HMD-901"
+      ]
+    },
+    {
+      "id": "https://example.org/pilots/venaria/types/SYN-TYPE-0001",
+      "skosType": "Concept",
+      "prefLabel": "SYN_REF_TYPE",
+      "notation": "SYN-TYPE-0001",
+      "broadMatch": [
+        "https://example.org/pilots/venaria/families/SYN-FAMILY-0001"
+      ],
+      "note": [
+        "Source status: SYN_TYPE_ROLE; SYN_DRAFT_STATUS_B."
+      ]
+    }
+  ]
+}

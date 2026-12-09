@@ -1,7 +1,8 @@
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 
-<https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042> a crm:E31_Document ;
+<https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042> a crm:E22_Human-Made_Object,
+        crm:E31_Document ;
     dct:isPartOf "Maltese Heritage Photography Collection" ;
     dct:rights "http://rightsstatements.org/vocab/NoC-NC/1.0/" ;
     crm:P102_has_title "Villa Portelli main facade — exterior view, c. 1920" ;

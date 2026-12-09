@@ -5,7 +5,7 @@
 @prefix topo: <https://purl.org/geojson/topo#> .
 
 <https://heritalise-eccch.eu/resource/space/galleria-grande-bay-8> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object,
+        crm:E22_Human-Made_Object,
         geojson:Feature ;
     crm:P102_has_title "Galleria Grande — Bay 8" ;
     crm:P1_is_identified_by "B08",

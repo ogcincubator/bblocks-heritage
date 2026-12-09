@@ -10,6 +10,7 @@
 <https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-photo-01> a hdto:HC5_Digital_Representation,
         crm:E73_Information_Object,
         crmdig:D9_Data_Object,
+        prov:Entity,
         geojson:Feature ;
     dct:format "image/jpeg" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;

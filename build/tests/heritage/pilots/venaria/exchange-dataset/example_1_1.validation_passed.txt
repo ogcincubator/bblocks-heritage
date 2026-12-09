@@ -1,0 +1,9 @@
+Validation report for ogc.heritage.pilots.venaria.exchange-dataset - Venaria Pilot Exchange Dataset
+=== Files ===
+Using examples/synthetic-minimal.json from examples
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+

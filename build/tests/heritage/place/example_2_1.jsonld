@@ -11,6 +11,7 @@
   },
   "properties": {
     "identifier": "RV-SITE",
+    "crmType": "crm:E53_Place",
     "name": "Reggia di Venaria"
   }
 }

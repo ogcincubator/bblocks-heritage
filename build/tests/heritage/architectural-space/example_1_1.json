@@ -29,7 +29,7 @@
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-SPC-GG-B07",
     "title": "Galleria Grande \u2014 Bay 7",
     "description": "The seventh bay of the Galleria Grande, featuring a painted vault and lateral niches. Key monitoring hotspot for humidity and microclimate.",

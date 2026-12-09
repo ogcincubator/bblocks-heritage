@@ -1,9 +1,9 @@
 
 # Heritage Object (Schema)
 
-`ogc.heritage.heritage-object` *v0.3*
+`ogc.heritage.heritage-object` *v0.4*
 
-A physical cultural heritage item — an artwork, building element, garden feature or museum object — modelled as a CIDOC-CRM E22 Man-Made Object.
+A physical cultural heritage item — an artwork, building element, garden feature, museum object or natural-history specimen — modelled as a CIDOC-CRM E19 Physical Object, with E22 Human-Made Object and E20 Biological Object selectable through profiles.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -12,15 +12,36 @@ A physical cultural heritage item — an artwork, building element, garden featu
 ## Heritage Object
 
 A `HeritageObject` is the physical cultural heritage item itself — a painting, a building
-element, a garden feature, a museum artefact — modelled as a CIDOC-CRM `E22_Man-Made_Object`.
+element, a garden feature, a museum artefact, a fossil — modelled as a CIDOC-CRM
+`E19_Physical_Object`.
 
-It is deliberately minimal: identity (`identifier`, `title`), typing and material via Getty AAT
+## Choosing the CRM class
+
+`E19 Physical Object` is the common parent of the two classes heritage objects actually fall
+into, so this block is the generic base and `type` selects the class:
+
+| `type` | CIDOC-CRM class | Use for | Profile |
+|---|---|---|---|
+| `HeritageObject` | `E19_Physical_Object` | physical items that are neither clearly human-made nor natural specimens | this block |
+| `HumanMadeObject` | `E22_Human-Made_Object` | artworks, tools, furniture, architectural elements, buildings, rooms | [`human-made-object`](../human-made-object) |
+| `NaturalSpecimen` | `E20_Biological_Object` | fossils, taxidermy, herbarium and zoological specimens | [`natural-specimen`](../natural-specimen) |
+
+Prefer a profile over the bare `HeritageObject` whenever the class is known: E22 carries the
+production-related CRM properties (E24 Physical Human-Made Thing), which E19 does not. CRM 7.1.3
+renamed E22 from "Man-Made Object" to "Human-Made Object", and the IRI is now
+`E22_Human-Made_Object`. CRM also allows an artificial object that
+incorporates biological material (its own example is a Victorian butterfly frame) to be typed as
+both E20 and E22; `type` selects a single class here, so such items are typed by their dominant
+nature (a taxidermy mount is a `NaturalSpecimen`, a mounted-specimen display case a `HumanMadeObject`).
+It is deliberately minimal: identity (`identifier`, `title`, optional `alternativeIdentifiers` and `alternativeTitles`), typing and material via Getty AAT
 URIs, current location, and an optional persistent identifier. Everything else attaches to it by
 reference:
 
 - digital assets (images, 3D models, documents) point back to it via `isAbout` in
   [`digital-representation`](../digital-representation)
 - sensor observations point to it (or a `place` derived from it) as their feature of interest
+- conservation state is a [`condition-assessment`](../condition-assessment) record pointing at the
+  object (`affectedObject`), not a property of the object
 - provenance, events (production, restoration) and actors are modelled as separate, linked
   entities rather than embedded here, so the same object can accumulate history over time without
   growing an unbounded record.
@@ -29,17 +50,17 @@ reference:
 
 Every instance of this block is required to carry `hdtoType`, a fixed `const` of
 `hdto:HC3_Tangible_Heritage_Entity` (ECCCH's Heritage Digital Twin Ontology, D7.1 v1.0/v1.1). It
-maps via `context.jsonld` directly to `rdf:type`, alongside `crm:E22_Man-Made_Object` — additive,
+maps via `context.jsonld` directly to `rdf:type`, alongside the CIDOC-CRM class selected by `type` — additive,
 per D7.1 Figure 20's own worked example, which shows the same node typed as both classes at once.
 This is asserted on a plain JSON-LD parse with no extra tooling: HC3 is a logical consequence of
-the CIDOC-CRM type this block already declares (HC3 ⊑ crm:E18 Physical Thing, and E22 ⊑ E18), and
+the CIDOC-CRM type this block already declares (HC3 ⊑ crm:E18 Physical Thing, and E19, E20 and E22 are all ⊑ E18), and
 the value never varies, but it's still declared as a required schema property — not inferred via a
 post-processing step — so that any consumer doing a basic uplift (not just one that runs this
 register's `semantic-uplift.yaml` steps) reliably gets the HDTO co-type. `building` and
 `heritage-object-feature` inherit `hdtoType` from this block's own `$defs/properties`, so they
-don't redeclare it. `architectural-space` is deliberately **not** co-typed — whether a room/space
-is independently "the" heritage entity or just a component of its containing building is a
-partner (CRRS/Venaria) judgment call, not decidable from OGC's side alone.
+don't redeclare it. `architectural-space` inherits `hdtoType` the same way, so rooms and spaces are also
+HC3 co-typed. Whether a room is independently "the" heritage entity or only a component of its
+building is a partner (CRRS/Venaria) judgment call; the co-type is harmless either way.
 
 ## Examples
 
@@ -49,7 +70,7 @@ A ceiling painting from the Reggia di Venaria's Great Gallery, typed and materia
 ```json
 {
   "id": "https://heritalise-eccch.eu/resource/object/great-gallery-painting-014",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-GG-014",
   "title": "Allegorical ceiling painting, Great Gallery",
   "objectType": "http://vocab.getty.edu/aat/300033618",
@@ -67,7 +88,7 @@ A ceiling painting from the Reggia di Venaria's Great Gallery, typed and materia
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/context.jsonld",
   "id": "https://heritalise-eccch.eu/resource/object/great-gallery-painting-014",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-GG-014",
   "title": "Allegorical ceiling painting, Great Gallery",
   "objectType": "http://vocab.getty.edu/aat/300033618",
@@ -85,7 +106,7 @@ A ceiling painting from the Reggia di Venaria's Great Gallery, typed and materia
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 
 <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object ;
+        crm:E22_Human-Made_Object ;
     crm:P102_has_title "Allegorical ceiling painting, Great Gallery" ;
     crm:P1_is_identified_by "RV-GG-014" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300033618> ;
@@ -102,7 +123,7 @@ Only `identifier` and `title` are required — everything else can be added incr
 ```json
 {
   "id": "https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "WHM-1923.45",
   "title": "Fishing creel",
   "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
@@ -115,7 +136,7 @@ Only `identifier` and `title` are required — everything else can be added incr
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/context.jsonld",
   "id": "https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "WHM-1923.45",
   "title": "Fishing creel",
   "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
@@ -128,7 +149,7 @@ Only `identifier` and `title` are required — everything else can be added incr
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 
 <https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object ;
+        crm:E22_Human-Made_Object ;
     crm:P102_has_title "Fishing creel" ;
     crm:P1_is_identified_by "WHM-1923.45" .
 
@@ -142,7 +163,7 @@ A load-bearing vault section within the Reggia di Venaria north gallery, typed a
 ```json
 {
   "id": "https://heritalise-eccch.eu/resource/object/north-vault-bay-3",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-ARCH-NV-003",
   "title": "North gallery vault, bay 3",
   "objectType": "http://vocab.getty.edu/aat/300002862",
@@ -162,7 +183,7 @@ A load-bearing vault section within the Reggia di Venaria north gallery, typed a
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/context.jsonld",
   "id": "https://heritalise-eccch.eu/resource/object/north-vault-bay-3",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-ARCH-NV-003",
   "title": "North gallery vault, bay 3",
   "objectType": "http://vocab.getty.edu/aat/300002862",
@@ -182,7 +203,7 @@ A load-bearing vault section within the Reggia di Venaria north gallery, typed a
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 
 <https://heritalise-eccch.eu/resource/object/north-vault-bay-3> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object ;
+        crm:E22_Human-Made_Object ;
     crm:P102_has_title "North gallery vault, bay 3" ;
     crm:P1_is_identified_by "RV-ARCH-NV-003" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300002862> ;
@@ -201,7 +222,7 @@ A historical tapestry from the Reggia di Venaria — a movable item catalogued w
 ```json
 {
   "id": "https://heritalise-eccch.eu/resource/object/venaria-tapestry-hunt-04",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-MOV-TAP-004",
   "title": "Royal Hunt tapestry no. 4",
   "objectType": "http://vocab.getty.edu/aat/300205002",
@@ -225,7 +246,7 @@ A historical tapestry from the Reggia di Venaria — a movable item catalogued w
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/context.jsonld",
   "id": "https://heritalise-eccch.eu/resource/object/venaria-tapestry-hunt-04",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-MOV-TAP-004",
   "title": "Royal Hunt tapestry no. 4",
   "objectType": "http://vocab.getty.edu/aat/300205002",
@@ -250,7 +271,7 @@ A historical tapestry from the Reggia di Venaria — a movable item catalogued w
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://heritalise-eccch.eu/resource/object/venaria-tapestry-hunt-04> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object ;
+        crm:E22_Human-Made_Object ;
     crm:P102_has_title "Royal Hunt tapestry no. 4" ;
     crm:P1_is_identified_by "RV-MOV-TAP-004" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300205002> ;
@@ -270,7 +291,7 @@ The Fountain of Diana in the Reggia di Venaria gardens, typed as a fountain (Get
 ```json
 {
   "id": "https://heritalise-eccch.eu/resource/object/diana-fountain",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-GARD-FNT-001",
   "title": "Fountain of Diana, central garden axis",
   "objectType": "http://vocab.getty.edu/aat/300006858",
@@ -289,7 +310,7 @@ The Fountain of Diana in the Reggia di Venaria gardens, typed as a fountain (Get
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/context.jsonld",
   "id": "https://heritalise-eccch.eu/resource/object/diana-fountain",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-GARD-FNT-001",
   "title": "Fountain of Diana, central garden axis",
   "objectType": "http://vocab.getty.edu/aat/300006858",
@@ -308,7 +329,7 @@ The Fountain of Diana in the Reggia di Venaria gardens, typed as a fountain (Get
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 
 <https://heritalise-eccch.eu/resource/object/diana-fountain> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object ;
+        crm:E22_Human-Made_Object ;
     crm:P102_has_title "Fountain of Diana, central garden axis" ;
     crm:P1_is_identified_by <https://w3id.org/heritalise/obj/RV-GARD-FNT-001>,
         "RV-GARD-FNT-001" ;
@@ -325,9 +346,16 @@ The Fountain of Diana in the Reggia di Venaria gardens, typed as a fountain (Get
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Heritage Object
 description: 'A physical cultural heritage item (artwork, building element, garden
-  feature, museum object...),
+  feature, museum object,
 
-  modelled as a CIDOC-CRM E22 Man-Made Object.
+  natural-history specimen...), modelled as a CIDOC-CRM E19 Physical Object. The more
+  specific
+
+  CRM class is chosen with `type`: `HeritageObject` (E19, the generic default), `HumanMadeObject`
+
+  (E22 Human-Made Object) or `NaturalSpecimen` (E20 Biological Object); see the `human-made-object`
+
+  and `natural-specimen` profiles.
 
   '
 $defs:
@@ -340,8 +368,39 @@ $defs:
         x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
       title:
         type: string
-        description: A human-readable title or name for the object (CIDOC-CRM P102_has_title).
+        description: 'A human-readable title or name for the object (CIDOC-CRM P102_has_title).
+          Required: when no name is recorded, use the identifier or code as the label
+          rather than an invented placeholder.'
         x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P102_has_title
+      alternativeIdentifiers:
+        type: array
+        description: 'Further identifiers of the same object (formal code, legacy
+          or source codes), as strings (CIDOC-CRM P1_is_identified_by). Keep codes
+          as text: leading zeros are significant.'
+        items:
+          type: string
+          minLength: 1
+        x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
+        x-jsonld-container: '@set'
+      alternativeTitles:
+        type: array
+        description: Further titles or names, each with an optional BCP 47 language
+          tag, for objects known under several names (CIDOC-CRM P102_has_title).
+        items:
+          type: object
+          required:
+          - value
+          properties:
+            value:
+              type: string
+              minLength: 1
+              x-jsonld-id: '@value'
+            language:
+              type: string
+              description: BCP 47 language tag, e.g. "it" or "en".
+              x-jsonld-id: '@language'
+        x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P102_has_title
+        x-jsonld-container: '@set'
       description:
         type: string
         description: Free-text description or curatorial note (CIDOC-CRM P3_has_note).
@@ -377,15 +436,35 @@ $defs:
           object.
         x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
         x-jsonld-type: '@id'
+      dimensions:
+        type: string
+        description: Overall dimensions with units, free text (e.g. "120 x 80 x 15
+          cm"). Maps to dct:extent.
+        x-jsonld-id: http://purl.org/dc/terms/extent
+      culturalSignificance:
+        type: string
+        description: Statement of the object's cultural or heritage significance.
+          Maps to dct:description, kept distinct from `description` (crm:P3_has_note).
+        x-jsonld-id: http://purl.org/dc/terms/description
+      theme:
+        type: array
+        description: Themes the object is associated with (e.g. climate change, decolonization,
+          a Sustainable Development Goal), as SKOS concept URIs. Maps to dct:subject.
+        items:
+          type: string
+          format: uri
+        x-jsonld-id: http://purl.org/dc/terms/subject
+        x-jsonld-type: '@id'
+        x-jsonld-container: '@set'
       hdtoType:
         type: string
         const: hdto:HC3_Tangible_Heritage_Entity
         description: "Fixed HDTO co-type (ECCCH Heritage Digital Twin Ontology, D7.1).
-          Maps via context directly to rdf:type, alongside crm:E22_Man-Made_Object
-          \u2014 additive, not a replacement (D7.1 Figure 20's own worked example
-          shows the same node typed as both classes at once). Required so every valid
-          instance is HDTO-typed on a plain JSON-LD parse, with no extra post-processing
-          step needed."
+          Maps via context directly to rdf:type, alongside the CIDOC-CRM class selected
+          by `type` \u2014 additive, not a replacement (D7.1 Figure 20's own worked
+          example shows the same node typed as both classes at once). Required so
+          every valid instance is HDTO-typed on a plain JSON-LD parse, with no extra
+          post-processing step needed."
         x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
         x-jsonld-type: '@id'
     required:
@@ -402,14 +481,23 @@ allOf:
       description: The persistent or local URI identifying this object.
       x-jsonld-id: '@id'
     type:
-      const: HeritageObject
+      enum:
+      - HeritageObject
+      - HumanMadeObject
+      - NaturalSpecimen
+      description: 'CIDOC-CRM class of the object: HeritageObject maps to crm:E19_Physical_Object
+        (generic, use when the object is neither clearly human-made nor a natural
+        specimen), HumanMadeObject to crm:E22_Human-Made_Object and NaturalSpecimen
+        to crm:E20_Biological_Object. Profiles narrow this to a single value.'
       x-jsonld-id: '@type'
   required:
   - id
   - type
 - $ref: '#/$defs/properties'
 x-jsonld-extra-terms:
-  HeritageObject: http://www.cidoc-crm.org/cidoc-crm/E22_Man-Made_Object
+  HeritageObject: http://www.cidoc-crm.org/cidoc-crm/E19_Physical_Object
+  HumanMadeObject: http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object
+  NaturalSpecimen: http://www.cidoc-crm.org/cidoc-crm/E20_Biological_Object
   parentSpace:
     x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P46i_forms_part_of
     x-jsonld-type: '@id'
@@ -420,13 +508,14 @@ x-jsonld-extra-terms:
 x-jsonld-prefixes:
   crm: http://www.cidoc-crm.org/cidoc-crm/
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  dct: http://purl.org/dc/terms/
   prov: http://www.w3.org/ns/prov#
   hdto: http://isl.ics.forth.gr/ontology/echoes/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.heritage-object
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -445,6 +534,18 @@ Links to the schema:
     "type": "@type",
     "identifier": "crm:P1_is_identified_by",
     "title": "crm:P102_has_title",
+    "alternativeIdentifiers": {
+      "@id": "crm:P1_is_identified_by",
+      "@container": "@set"
+    },
+    "alternativeTitles": {
+      "@context": {
+        "value": "@value",
+        "language": "@language"
+      },
+      "@id": "crm:P102_has_title",
+      "@container": "@set"
+    },
     "description": "crm:P3_has_note",
     "objectType": {
       "@id": "crm:P2_has_type",
@@ -463,11 +564,20 @@ Links to the schema:
       "@id": "crm:P1_is_identified_by",
       "@type": "@id"
     },
+    "dimensions": "dct:extent",
+    "culturalSignificance": "dct:description",
+    "theme": {
+      "@id": "dct:subject",
+      "@type": "@id",
+      "@container": "@set"
+    },
     "hdtoType": {
       "@id": "rdf:type",
       "@type": "@id"
     },
-    "HeritageObject": "crm:E22_Man-Made_Object",
+    "HeritageObject": "crm:E19_Physical_Object",
+    "HumanMadeObject": "crm:E22_Human-Made_Object",
+    "NaturalSpecimen": "crm:E20_Biological_Object",
     "parentSpace": {
       "@id": "crm:P46i_forms_part_of",
       "@type": "@id"
@@ -479,6 +589,7 @@ Links to the schema:
     },
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "dct": "http://purl.org/dc/terms/",
     "prov": "http://www.w3.org/ns/prov#",
     "hdto": "http://isl.ics.forth.gr/ontology/echoes/",
     "@version": 1.1
@@ -492,6 +603,7 @@ You can find the full JSON-LD context here:
 ## Sources
 
 * [CIDOC-CRM](https://www.cidoc-crm.org/)
+* [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers
 

@@ -1,6 +1,8 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record",
+  "crmType": "crm:E31_Document",
   "identifier": "WHM-1923.45-LIDO",
   "isAbout": "https://heritalise-eccch.eu/resource/object/fishing-creel",
   "mediaType": "text/xml",

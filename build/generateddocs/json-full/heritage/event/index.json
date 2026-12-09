@@ -7,7 +7,7 @@
   "status": "under-development",
   "dateTimeAddition": "2026-06-25T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.3",
+  "version": "0.4",
   "rdfType": [
     "http://www.cidoc-crm.org/cidoc-crm/E5_Event"
   ],
@@ -19,6 +19,17 @@
     {
       "title": "PROV-O",
       "link": "https://www.w3.org/TR/prov-o/"
+    },
+    {
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    }
+  ],
+  "links": [
+    {
+      "title": "ECHOES project (ECCCH)",
+      "href": "https://www.echoes-eccch.eu/",
+      "rel": "related"
     }
   ],
   "tags": [
@@ -31,7 +42,7 @@
   "isProfileOf": [
     "ogc.ogc-utils.prov-activity"
   ],
-  "dateOfLastChange": "2026-11-04",
+  "dateOfLastChange": "2026-12-09",
   "shaclShapes": {
     "ogc.heritage.event": [
       "https://ogcincubator.github.io/bblocks-heritage/_sources/event/shapes.shacl"
@@ -64,20 +75,20 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/examples/restoration.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_1_1.json",
-          "sizeBytes": 511,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/event/restoration-2024\",\n  \"identifier\": \"RV-INT-2024-03\",\n  \"eventType\": \"http://vocab.getty.edu/aat/300053683\",\n  \"startedAtTime\": \"2024-03-04T00:00:00Z\",\n  \"endedAtTime\": \"2024-06-21T00:00:00Z\",\n  \"used\": [\n    \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\"\n  ],\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"atLocation\": \"https://heritalise-eccch.eu/resource/place/great-gallery\"\n}\n"
+          "sizeBytes": 566,
+          "code": "{\n  \"provType\": \"Activity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/restoration-2024\",\n  \"crmType\": \"crm:E5_Event\",\n  \"identifier\": \"RV-INT-2024-03\",\n  \"eventType\": \"http://vocab.getty.edu/aat/300053683\",\n  \"startedAtTime\": \"2024-03-04T00:00:00Z\",\n  \"endedAtTime\": \"2024-06-21T00:00:00Z\",\n  \"used\": [\n    \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\"\n  ],\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"atLocation\": \"https://heritalise-eccch.eu/resource/place/great-gallery\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_1_1.jsonld",
-          "sizeBytes": 621,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/restoration-2024\",\n  \"identifier\": \"RV-INT-2024-03\",\n  \"eventType\": \"http://vocab.getty.edu/aat/300053683\",\n  \"startedAtTime\": \"2024-03-04T00:00:00Z\",\n  \"endedAtTime\": \"2024-06-21T00:00:00Z\",\n  \"used\": [\n    \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\"\n  ],\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"atLocation\": \"https://heritalise-eccch.eu/resource/place/great-gallery\"\n}"
+          "sizeBytes": 676,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld\",\n  \"provType\": \"Activity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/restoration-2024\",\n  \"crmType\": \"crm:E5_Event\",\n  \"identifier\": \"RV-INT-2024-03\",\n  \"eventType\": \"http://vocab.getty.edu/aat/300053683\",\n  \"startedAtTime\": \"2024-03-04T00:00:00Z\",\n  \"endedAtTime\": \"2024-06-21T00:00:00Z\",\n  \"used\": [\n    \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\"\n  ],\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"atLocation\": \"https://heritalise-eccch.eu/resource/place/great-gallery\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_1_1.ttl",
-          "sizeBytes": 708,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://heritalise-eccch.eu/resource/event/restoration-2024> crm:P1_is_identified_by \"RV-INT-2024-03\" ;\n    crm:P2_has_type <http://vocab.getty.edu/aat/300053683> ;\n    prov:atLocation <https://heritalise-eccch.eu/resource/place/great-gallery> ;\n    prov:endedAtTime \"2024-06-21T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:startedAtTime \"2024-03-04T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:used <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;\n    prov:wasAssociatedWith <https://heritalise-eccch.eu/resource/actor/giulia-bianchi> .\n\n"
+          "sizeBytes": 752,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://heritalise-eccch.eu/resource/event/restoration-2024> a crm:E5_Event,\n        prov:Activity ;\n    crm:P1_is_identified_by \"RV-INT-2024-03\" ;\n    crm:P2_has_type <http://vocab.getty.edu/aat/300053683> ;\n    prov:atLocation <https://heritalise-eccch.eu/resource/place/great-gallery> ;\n    prov:endedAtTime \"2024-06-21T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:startedAtTime \"2024-03-04T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:used <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;\n    prov:wasAssociatedWith <https://heritalise-eccch.eu/resource/actor/giulia-bianchi> .\n\n"
         }
       ]
     },
@@ -89,20 +100,20 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/examples/minimal.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_2_1.json",
-          "sizeBytes": 114,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy\",\n  \"identifier\": \"RV-INT-1987-LEGACY\"\n}\n"
+          "sizeBytes": 169,
+          "code": "{\n  \"provType\": \"Activity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy\",\n  \"crmType\": \"crm:E5_Event\",\n  \"identifier\": \"RV-INT-1987-LEGACY\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_2_1.jsonld",
-          "sizeBytes": 224,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy\",\n  \"identifier\": \"RV-INT-1987-LEGACY\"\n}"
+          "sizeBytes": 279,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld\",\n  \"provType\": \"Activity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy\",\n  \"crmType\": \"crm:E5_Event\",\n  \"identifier\": \"RV-INT-1987-LEGACY\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_2_1.ttl",
-          "sizeBytes": 166,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n\n<https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy> crm:P1_is_identified_by \"RV-INT-1987-LEGACY\" .\n\n"
+          "sizeBytes": 255,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy> a crm:E5_Event,\n        prov:Activity ;\n    crm:P1_is_identified_by \"RV-INT-1987-LEGACY\" .\n\n"
         }
       ]
     },
@@ -114,20 +125,20 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/examples/malta-ceremony.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_3_1.json",
-          "sizeBytes": 594,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820\",\n  \"identifier\": \"MT-EVT-1820-FOUND\",\n  \"eventType\": \"http://vocab.getty.edu/aat/300069748\",\n  \"startedAtTime\": \"1820-01-01T00:00:00Z\",\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/house-of-portelli\"\n  ],\n  \"atLocation\": \"https://heritalise-eccch.eu/resource/site/villa-portelli\",\n  \"description\": \"Foundation ceremony for the Villa Portelli estate, attended by the Portelli family and local clergy. Marks the beginning of the property's documented history as a noble residence.\"\n}\n"
+          "sizeBytes": 649,
+          "code": "{\n  \"provType\": \"Activity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820\",\n  \"crmType\": \"crm:E5_Event\",\n  \"identifier\": \"MT-EVT-1820-FOUND\",\n  \"eventType\": \"http://vocab.getty.edu/aat/300069748\",\n  \"startedAtTime\": \"1820-01-01T00:00:00Z\",\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/house-of-portelli\"\n  ],\n  \"atLocation\": \"https://heritalise-eccch.eu/resource/site/villa-portelli\",\n  \"description\": \"Foundation ceremony for the Villa Portelli estate, attended by the Portelli family and local clergy. Marks the beginning of the property's documented history as a noble residence.\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_3_1.jsonld",
-          "sizeBytes": 704,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820\",\n  \"identifier\": \"MT-EVT-1820-FOUND\",\n  \"eventType\": \"http://vocab.getty.edu/aat/300069748\",\n  \"startedAtTime\": \"1820-01-01T00:00:00Z\",\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/house-of-portelli\"\n  ],\n  \"atLocation\": \"https://heritalise-eccch.eu/resource/site/villa-portelli\",\n  \"description\": \"Foundation ceremony for the Villa Portelli estate, attended by the Portelli family and local clergy. Marks the beginning of the property's documented history as a noble residence.\"\n}"
+          "sizeBytes": 759,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld\",\n  \"provType\": \"Activity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820\",\n  \"crmType\": \"crm:E5_Event\",\n  \"identifier\": \"MT-EVT-1820-FOUND\",\n  \"eventType\": \"http://vocab.getty.edu/aat/300069748\",\n  \"startedAtTime\": \"1820-01-01T00:00:00Z\",\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/house-of-portelli\"\n  ],\n  \"atLocation\": \"https://heritalise-eccch.eu/resource/site/villa-portelli\",\n  \"description\": \"Foundation ceremony for the Villa Portelli estate, attended by the Portelli family and local clergy. Marks the beginning of the property's documented history as a noble residence.\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_3_1.ttl",
-          "sizeBytes": 572,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820> crm:P1_is_identified_by \"MT-EVT-1820-FOUND\" ;\n    crm:P2_has_type <http://vocab.getty.edu/aat/300069748> ;\n    prov:atLocation <https://heritalise-eccch.eu/resource/site/villa-portelli> ;\n    prov:startedAtTime \"1820-01-01T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:wasAssociatedWith <https://heritalise-eccch.eu/resource/actor/house-of-portelli> .\n\n"
+          "sizeBytes": 616,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820> a crm:E5_Event,\n        prov:Activity ;\n    crm:P1_is_identified_by \"MT-EVT-1820-FOUND\" ;\n    crm:P2_has_type <http://vocab.getty.edu/aat/300069748> ;\n    prov:atLocation <https://heritalise-eccch.eu/resource/site/villa-portelli> ;\n    prov:startedAtTime \"1820-01-01T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:wasAssociatedWith <https://heritalise-eccch.eu/resource/actor/house-of-portelli> .\n\n"
         }
       ]
     },
@@ -139,25 +150,25 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/examples/hdt-maintenance.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_4_1.json",
-          "sizeBytes": 554,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026\",\n  \"identifier\": \"HDT-MAINT-2026-01\",\n  \"eventType\": \"http://isl.ics.forth.gr/ontology/echoes/HC11_Digital_Twin_Maintenance\",\n  \"startedAtTime\": \"2026-09-01T00:00:00Z\",\n  \"endedAtTime\": \"2026-09-16T00:00:00Z\",\n  \"used\": [\n    \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\"\n  ],\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"hdtoType\": \"hdto:HC11_Digital_Twin_Maintenance\"\n}\n"
+          "sizeBytes": 609,
+          "code": "{\n  \"provType\": \"Activity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026\",\n  \"crmType\": \"crm:E5_Event\",\n  \"identifier\": \"HDT-MAINT-2026-01\",\n  \"eventType\": \"http://isl.ics.forth.gr/ontology/echoes/HC11_Digital_Twin_Maintenance\",\n  \"startedAtTime\": \"2026-09-01T00:00:00Z\",\n  \"endedAtTime\": \"2026-09-16T00:00:00Z\",\n  \"used\": [\n    \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\"\n  ],\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"hdtoType\": \"hdto:HC11_Digital_Twin_Maintenance\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_4_1.jsonld",
-          "sizeBytes": 664,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026\",\n  \"identifier\": \"HDT-MAINT-2026-01\",\n  \"eventType\": \"http://isl.ics.forth.gr/ontology/echoes/HC11_Digital_Twin_Maintenance\",\n  \"startedAtTime\": \"2026-09-01T00:00:00Z\",\n  \"endedAtTime\": \"2026-09-16T00:00:00Z\",\n  \"used\": [\n    \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\"\n  ],\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"hdtoType\": \"hdto:HC11_Digital_Twin_Maintenance\"\n}"
+          "sizeBytes": 719,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld\",\n  \"provType\": \"Activity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026\",\n  \"crmType\": \"crm:E5_Event\",\n  \"identifier\": \"HDT-MAINT-2026-01\",\n  \"eventType\": \"http://isl.ics.forth.gr/ontology/echoes/HC11_Digital_Twin_Maintenance\",\n  \"startedAtTime\": \"2026-09-01T00:00:00Z\",\n  \"endedAtTime\": \"2026-09-16T00:00:00Z\",\n  \"used\": [\n    \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\"\n  ],\n  \"wasAssociatedWith\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"hdtoType\": \"hdto:HC11_Digital_Twin_Maintenance\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/event/example_4_1.ttl",
-          "sizeBytes": 759,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026> a hdto:HC11_Digital_Twin_Maintenance ;\n    crm:P1_is_identified_by \"HDT-MAINT-2026-01\" ;\n    crm:P2_has_type hdto:HC11_Digital_Twin_Maintenance ;\n    prov:endedAtTime \"2026-09-16T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:startedAtTime \"2026-09-01T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:used <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;\n    prov:wasAssociatedWith <https://heritalise-eccch.eu/resource/actor/giulia-bianchi> .\n\n"
+          "sizeBytes": 804,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026> a hdto:HC11_Digital_Twin_Maintenance,\n        crm:E5_Event,\n        prov:Activity ;\n    crm:P1_is_identified_by \"HDT-MAINT-2026-01\" ;\n    crm:P2_has_type hdto:HC11_Digital_Twin_Maintenance ;\n    prov:endedAtTime \"2026-09-16T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:startedAtTime \"2026-09-01T00:00:00+00:00\"^^xsd:dateTime ;\n    prov:used <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;\n    prov:wasAssociatedWith <https://heritalise-eccch.eu/resource/actor/giulia-bianchi> .\n\n"
         }
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Event\ndescription: \"An event in the history of a heritage object \\u2014 production, restoration,\n  modification,\\nacquisition \\u2014 modelled as a CIDOC-CRM E5 Event. Profiles PROV-O's\n  Activity: `startedAtTime`/\\n`endedAtTime` carry the time-span (P4_has_time-span),\n  `wasAssociatedWith` the actors who\\ncarried it out (P14_carried_out_by), `used`/`generated`\n  the objects involved (P16_used_specific_object\\n/ P108_has_produced / P31_has_modified)\n  and `atLocation` where it took place (P7_took_place_at).\\nThis block adds a local\n  identifier and a CIDOC-CRM event type.\\n\"\nallOf:\n- $ref: https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml\n- type: object\n  required:\n  - id\n  properties:\n    identifier:\n      type: string\n      description: A local identifier for this event (CIDOC-CRM P1_is_identified_by).\n      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n    eventType:\n      type: string\n      format: uri\n      description: \"The type of event, typically a Getty AAT concept URI, e.g. production\n        or restoration (CIDOC-CRM P2_has_type). Set to an HDTO class URI (hdto:HC11_Digital_Twin_Maintenance\n        / hdto:HC13_Project) to identify this event as a digital-twin-maintenance\n        or project activity \\u2014 see `hdtoType` below, required in that case.\"\n      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P2_has_type\n      x-jsonld-type: '@id'\n    hdtoType:\n      type: string\n      enum:\n      - hdto:HC11_Digital_Twin_Maintenance\n      - hdto:HC13_Project\n      description: \"HDTO co-type (D7.1). Maps via context directly to rdf:type. Not\n        applicable to most events (an ordinary production/restoration/acquisition\n        has no HC11/HC13 counterpart) \\u2014 required only when eventType is itself\n        set to the matching HDTO class URI (see the `if`/`then` blocks below), since\n        nothing about an Event's CRM/PROV-O type alone distinguishes a digital-twin-maintenance\n        or project activity from any other event.\"\n      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n      x-jsonld-type: '@id'\n- if:\n    properties:\n      eventType:\n        const: http://isl.ics.forth.gr/ontology/echoes/HC11_Digital_Twin_Maintenance\n    required:\n    - eventType\n  then:\n    required:\n    - hdtoType\n    properties:\n      hdtoType:\n        const: hdto:HC11_Digital_Twin_Maintenance\n        x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n        x-jsonld-type: '@id'\n- if:\n    properties:\n      eventType:\n        const: http://isl.ics.forth.gr/ontology/echoes/HC13_Project\n    required:\n    - eventType\n  then:\n    required:\n    - hdtoType\n    properties:\n      hdtoType:\n        const: hdto:HC13_Project\n        x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n        x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  crm: http://www.cidoc-crm.org/cidoc-crm/\n  hdto: http://isl.ics.forth.gr/ontology/echoes/\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.event\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.3'\n  dateOfLastChange: '2026-11-04'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Event\ndescription: \"An event in the history of a heritage object \\u2014 production, restoration,\n  modification,\\nacquisition \\u2014 modelled as a CIDOC-CRM E5 Event. Profiles PROV-O's\n  Activity: `startedAtTime`/\\n`endedAtTime` carry the time-span (P4_has_time-span),\n  `wasAssociatedWith` the actors who\\ncarried it out (P14_carried_out_by), `used`/`generated`\n  the objects involved (P16_used_specific_object\\n/ P108_has_produced / P31_has_modified)\n  and `atLocation` where it took place (P7_took_place_at).\\nThis block adds a local\n  identifier and a CIDOC-CRM event type.\\n\"\nallOf:\n- $ref: https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml\n- type: object\n  required:\n  - id\n  - crmType\n  properties:\n    crmType:\n      const: crm:E5_Event\n      description: Fixed CIDOC-CRM class (E5 Event), mapped via context to rdf:type\n        alongside the PROV-O class the inherited `provType` emits.\n      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n      x-jsonld-type: '@id'\n    identifier:\n      type: string\n      description: A local identifier for this event (CIDOC-CRM P1_is_identified_by).\n      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n    eventType:\n      type: string\n      format: uri\n      description: \"The type of event, typically a Getty AAT concept URI, e.g. production\n        or restoration (CIDOC-CRM P2_has_type). Set to an HDTO class URI (hdto:HC11_Digital_Twin_Maintenance\n        / hdto:HC13_Project) to identify this event as a digital-twin-maintenance\n        or project activity \\u2014 see `hdtoType` below, required in that case.\"\n      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P2_has_type\n      x-jsonld-type: '@id'\n    hdtoType:\n      type: string\n      enum:\n      - hdto:HC11_Digital_Twin_Maintenance\n      - hdto:HC13_Project\n      description: \"HDTO co-type (D7.1). Maps via context directly to rdf:type. Not\n        applicable to most events (an ordinary production/restoration/acquisition\n        has no HC11/HC13 counterpart) \\u2014 required only when eventType is itself\n        set to the matching HDTO class URI (see the `if`/`then` blocks below), since\n        nothing about an Event's CRM/PROV-O type alone distinguishes a digital-twin-maintenance\n        or project activity from any other event.\"\n      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n      x-jsonld-type: '@id'\n- if:\n    properties:\n      eventType:\n        const: http://isl.ics.forth.gr/ontology/echoes/HC11_Digital_Twin_Maintenance\n    required:\n    - eventType\n  then:\n    required:\n    - hdtoType\n    properties:\n      hdtoType:\n        const: hdto:HC11_Digital_Twin_Maintenance\n        x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n        x-jsonld-type: '@id'\n- if:\n    properties:\n      eventType:\n        const: http://isl.ics.forth.gr/ontology/echoes/HC13_Project\n    required:\n    - eventType\n  then:\n    required:\n    - hdtoType\n    properties:\n      hdtoType:\n        const: hdto:HC13_Project\n        x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n        x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  crm: http://www.cidoc-crm.org/cidoc-crm/\n  hdto: http://isl.ics.forth.gr/ontology/echoes/\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.event\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.4'\n  dateOfLastChange: '2026-12-09'\n",
   "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
   "gitPath": "_sources/event"
 }

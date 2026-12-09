@@ -17,6 +17,9 @@
       "role": "http://www.w3.org/ns/dx/prof/role/",
       "shacl": "https://www.w3.org/TR/shacl/",
       "owl": "http://www.w3.org/2002/07/owl#",
+      "iana": "http://www.iana.org/assignments/",
+      "linkrel": "http://www.iana.org/assignments/relation/",
+      "oa": "http://www.w3.org/ns/oa#",
       "baseURL": "@id",
       "name": "rdfs:label",
       "abstract": {
@@ -110,6 +113,10 @@
         "@id": "prof:isProfileOf",
         "@type": "@id"
       },
+      "isDescribedBy": {
+        "@id": "http://www.iana.org/assignments/relation/describedby",
+        "@type": "@id"
+      },
       "hasFormat": {
         "@id": "dct:hasFormat",
         "@type": "@id"
@@ -164,10 +171,6 @@
         "@id": "prof:hasResource",
         "@type": "@id"
       },
-      "rdfData": {
-        "@id": "prof:hasResource",
-        "@type": "@id"
-      },
       "links": {
         "@id": "prof:hasResource",
         "@context": "https://opengeospatial.github.io/bblocks/annotated-schemas/ogc-utils/json-link/context.jsonld"
@@ -196,6 +199,9 @@
           "validation": "role:validation",
           "vocabulary": "role:vocabulary",
           "data": "role:data",
+          "requirements": "role:requirements",
+          "terms": "role:terms",
+          "references": "role:references",
           "ref": {
             "@id": "prof:hasArtifact",
             "@type": "@id"
@@ -213,12 +219,12 @@
   "name": "Building Blocks - Cultural Heritage Building Blocks",
   "abstract": "Reusable OGC Building Blocks for modelling cultural heritage data, covering heritage objects,\ndigital representations, provenance, sensor observations and dataset metadata.\n",
   "description": "This register defines reusable, machine-readable specification components for the cultural\nheritage domain, building on CIDOC-CRM, PROV-O, SOSA/SSN, EDM and DCAT. It originated from the\nstandards profiling work of the [HERITALISE](https://heritalise.eu) project (deliverables D8.1\nand D8.2), but is intended as a general-purpose register usable beyond that project.\n",
-  "modified": "2026-11-04T11:33:09.256591",
+  "modified": "2026-12-09T19:14:25.991924",
   "tooling": {
     "bblocks-postprocess": {
-      "commitId": "\"373c26d1cdf143759ae2c602c0713e98e6af6fc9",
-      "shortCommitId": "\"373c26",
-      "date": "2026-11-03T13:31:34+00:00\""
+      "commitId": "4065de2c4e01c848710649f7c39631b6684feb91",
+      "shortCommitId": "4065de2",
+      "date": "2026-12-09T11:16:07+00:00"
     }
   },
   "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
@@ -353,9 +359,9 @@
       "skos:prefLabel": "Heritage Aggregation",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
       "dependsOn": null,
       "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -368,7 +374,7 @@
       "dateTimeAddition": "2026-09-16T00:00:00Z",
       "itemClass": "schema",
       "version": "0.1",
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "rdfType": [
         "http://isl.ics.forth.gr/ontology/echoes/HC2_Heritage_Digital_Twin"
       ],
@@ -380,6 +386,13 @@
         {
           "title": "HDTO live ontology page",
           "link": "https://isl.ics.forth.gr/ontology/echoes/html/HDT_v1.1.html"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -461,9 +474,9 @@
       ],
       "skos:prefLabel": "Heritage Digital Twin",
       "openAPIDocument": null,
-      "rdfData": [],
       "dependsOn": null,
       "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -471,18 +484,29 @@
     {
       "itemIdentifier": "ogc.heritage.heritage-object",
       "name": "Heritage Object",
-      "abstract": "A physical cultural heritage item \u2014 an artwork, building element, garden feature or museum object \u2014 modelled as a CIDOC-CRM E22 Man-Made Object.",
+      "abstract": "A physical cultural heritage item \u2014 an artwork, building element, garden feature, museum object or natural-history specimen \u2014 modelled as a CIDOC-CRM E19 Physical Object, with E22 Human-Made Object and E20 Biological Object selectable through profiles.",
       "status": "under-development",
       "dateTimeAddition": "2026-06-25T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.3",
+      "version": "0.4",
       "rdfType": [
-        "http://www.cidoc-crm.org/cidoc-crm/E22_Man-Made_Object"
+        "http://www.cidoc-crm.org/cidoc-crm/E19_Physical_Object"
       ],
       "sources": [
         {
           "title": "CIDOC-CRM",
           "link": "https://www.cidoc-crm.org/"
+        },
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -491,7 +515,7 @@
         "object"
       ],
       "group": "Core",
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -553,9 +577,9 @@
       "skos:prefLabel": "Heritage Object",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
       "dependsOn": null,
       "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -567,8 +591,8 @@
       "status": "under-development",
       "dateTimeAddition": "2026-09-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.1",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.2",
+      "dateOfLastChange": "2026-12-09",
       "rdfType": [
         "http://isl.ics.forth.gr/ontology/echoes/HC16_Heritage_Proposition_Set"
       ],
@@ -580,6 +604,13 @@
         {
           "title": "HDTO live ontology page",
           "link": "https://isl.ics.forth.gr/ontology/echoes/html/HDT_v1.1.html"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -655,9 +686,9 @@
       "skos:prefLabel": "Heritage Proposition Set",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
       "dependsOn": null,
       "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -670,7 +701,7 @@
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
       "version": "0.1",
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
           "title": "CIDOC-CRM E13 Attribute Assignment",
@@ -687,10 +718,6 @@
         {
           "title": "PROV-O: The PROV Ontology",
           "link": "https://www.w3.org/TR/prov-o/"
-        },
-        {
-          "title": "HERITALISE D8.2 CRRS-014 (Extracted Historical Statement)",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -763,9 +790,9 @@
       "skos:prefLabel": "Historical Statement",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
       "dependsOn": null,
       "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -778,7 +805,7 @@
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
       "version": "0.2",
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
           "title": "W3C/OGC SOSA ObservableProperty",
@@ -791,10 +818,6 @@
         {
           "title": "CIDOC-CRM E55 Type",
           "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E55"
-        },
-        {
-          "title": "HERITALISE D8.2 CRRS-011",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -867,9 +890,114 @@
       "skos:prefLabel": "Heritage Monitoring Threshold",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
       "dependsOn": null,
       "isProfileOf": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.pilots.venaria.exchange-dataset",
+      "name": "Venaria Pilot Exchange Dataset",
+      "abstract": "Partner-aligned JSON structure of the POLITO Venaria pilot extract: current and historical spaces, archival photograph and document metadata, selected HBIM elements with IFC representations, managed heritage objects, classification terms, typed relationships and source provenance. No semantics; transformed to heritage blocks by a jq transform.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-09T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "HERITALISE Venaria pilot dataset v0.1 (POLITO), JSON Schema",
+          "link": "https://heritalise.eu"
+        }
+      ],
+      "tags": [
+        "heritage",
+        "pilot",
+        "venaria",
+        "hbim",
+        "ifc"
+      ],
+      "group": "Pilot exchange formats",
+      "shaclShapes": null,
+      "dateOfLastChange": "2026-12-09",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/pilots/venaria/exchange-dataset/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/pilots/venaria/exchange-dataset/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/pilots/venaria/exchange-dataset/schema.yaml",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/pilots/venaria/exchange-dataset/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/pilots/venaria/exchange-dataset/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/pilots/venaria/exchange-dataset/",
+      "transforms": [
+        {
+          "id": "to-heritage-bundle",
+          "description": "Maps the Venaria pilot exchange dataset onto the register's heritage blocks: current and historical spaces, archival photographs and documents, documentary claims, HBIM elements with IFC properties, managed objects, and classification, Family and Type terms as SKOS concepts. Candidate room bridges stay marked `unconfirmed`; nothing is inferred between photographs, HBIM elements and spaces. Nulls are dropped (absence means not mapped); the exchange dataset remains the lossless view. Record URIs use a placeholder namespace (see the jq `base`).",
+          "type": "jq",
+          "inputs": {
+            "mediaTypes": [
+              {
+                "mimeType": "application/json",
+                "label": "JSON",
+                "defaultExtension": "json"
+              }
+            ]
+          },
+          "outputs": {
+            "mediaTypes": [
+              {
+                "mimeType": "application/json",
+                "label": "JSON",
+                "defaultExtension": "json"
+              }
+            ],
+            "profiles": [
+              "bblocks://ogc.heritage.pilots.venaria.heritage-bundle"
+            ]
+          },
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/pilots/venaria/exchange-dataset/transforms/to-heritage-bundle.jq",
+          "code": "# Venaria pilot exchange dataset -> bundle of heritage blocks\n# (ogc.heritage.pilots.venaria.heritage-bundle).\n#\n# Placeholder namespace: replace with the namespace HERITALISE agrees for pilot records.\ndef base: \"https://example.org/pilots/venaria/\";\n\n# \"collection:local-id\" -> <base>/collection/<percent-encoded local id>\ndef uri: base + .[:index(\":\")] + \"/\" + (.[index(\":\") + 1:] | @uri);\n\ndef present: select(. != null and . != \"\");\n\n# Index a collection by id, and edges by predicate.\ndef by_id: INDEX(.[]; .id);\n\n# Targets of one predicate from one subject; exactly one expected unless stated.\ndef targets($edges; $s; $p): [$edges[] | select(.subject_id == $s and .predicate == $p) | .object_id];\ndef sources_of($edges; $o; $p): [$edges[] | select(.object_id == $o and .predicate == $p) | .subject_id];\ndef only($what): if length > 1 then error(\"more than one \\($what): \\(.)\") else .[0] end;\n\ndef media_type:\n  {\".jpg\": \"image/jpeg\", \".jpeg\": \"image/jpeg\", \".png\": \"image/png\",\n   \".tif\": \"image/tiff\", \".tiff\": \"image/tiff\"}[. | ascii_downcase] // \"application/octet-stream\";\n\n. as $d\n| ($d.relationships) as $rel\n| ($d.digital_representations | by_id) as $reps\n| ($d.classifications | by_id) as $cls\n| ($d.documents | by_id) as $docs\n| {\n    spaces: [\n      $d.spaces[] | . as $s\n      | ([.names[] | select(.name_kind == \"guide\")]) as $guide\n      | ($guide | map(select(.language == \"it\")) | .[0] // $guide[0]) as $main\n      | {\n          type: \"Feature\",\n          id: ($s.id | uri),\n          geometry: null,\n          properties: ({\n            choType: \"HumanMadeObject\",\n            hdtoType: \"hdto:HC3_Tangible_Heritage_Entity\",\n            identifier: $s.formal_code,\n            # heritage-object requires a title; with no recorded name the formal code is the label\n            # (a real identifier, not an invented placeholder).\n            title: ($main.value // $s.formal_code),\n            alternativeIdentifiers: [$s.source_code, $s.spatial_entity_id],\n            parentBuilding: (base + \"building/\" + ($s.building_code | @uri))\n          }\n          + (if ($guide | length) > 1 then\n               {alternativeTitles: [$guide | to_entries[] | select(.value != $main)\n                  | .value | {value, language} | with_entries(select(.value != null))]}\n             else {} end)\n          + (if $s.project_level then {floorLevel: $s.project_level} else {} end)\n          + ([$s.names[] | select(.name_kind == \"historical\")] as $hist\n             | if ($hist | length) > 0 then\n                 {historicalNames: [$hist[] | {name: .value}\n                    + (if .source_label then {source: .source_label} else {} end)]}\n               else {} end))\n        }\n    ],\n\n    historicalPlaces: [\n      $d.historical_spaces[] | . as $h\n      | (targets($rel; $h.id; \"candidate_correspondence\") | only(\"candidate bridge for \\($h.id)\")) as $cur\n      | {\n          type: \"Feature\",\n          id: ($h.id | uri),\n          geometry: null,\n          properties: ({\n            crmType: \"crm:E53_Place\",\n            identifier: $h.historical_spec_id,\n            name: $h.name_it,\n            mappingConfidence: \"unconfirmed\"\n          } + (if $cur then {currentEquivalent: ($cur | uri)} else {} end))\n        }\n    ],\n\n    photographs: [\n      $d.photographs[] | . as $p\n      | (targets($rel; $p.id; \"archived_under_historical_room\") | only(\"archive membership for \\($p.id)\")) as $room\n      | {\n          provType: \"Entity\",\n          id: ($p.id | uri),\n          identifier: $p.inventory_id,\n          mediaType: ($p.file_extension | media_type),\n          crmdigType: \"crmdig:D9_Data_Object\",\n          hdtoType: \"hdto:HC7_Digital_Audiovisual_Object\"\n        } + (if $room then {archivalContext: ($room | uri)} else {} end)\n    ],\n\n    documents: [\n      $d.documents[] | select(.record_kind == \"DIGITAL_DOCUMENT_REFERENCE\") | . as $x\n      | (targets($rel; $x.id; \"catalogued_in_historical_context\") | only(\"context for \\($x.id)\")) as $room\n      | {\n          provType: \"Entity\",\n          id: ($x.id | uri),\n          identifier: ($x.original_record_id // $x.source_uid),\n          crmdigType: \"crmdig:D9_Data_Object\",\n          hdtoType: \"hdto:HC5_Digital_Representation\"\n        } + (if $room then {archivalContext: ($room | uri)} else {} end)\n    ],\n\n    # Document-source records: kind of carrier unknown (carrierType left out), modelled as\n    # source-carrier because that is what historical-statement.sourceRecord expects.\n    sourceCarriers: [\n      $d.documents[] | select(.record_kind == \"DOCUMENT_SOURCE\")\n      | {\n          type: \"SourceCarrier\",\n          id: (.id | uri),\n          crmType: \"crm:E22_Human-Made_Object\",\n          # title is required; an untitled source is labelled by its UID, never by a borrowed title\n          title: (.title // .source_uid)\n        }\n    ],\n\n    statements: [\n      $d.documentary_claims[] | . as $c\n      | (sources_of($rel; $c.id; \"indexes_claim\") | only(\"source document for \\($c.id)\")) as $doc\n      | (targets($rel; $c.id; \"indexed_under_historical_room\") | only(\"room for \\($c.id)\")) as $room\n      | {\n          type: \"HistoricalStatement\",\n          id: ($c.id | uri),\n          statementType: ($c.relation_kind // \"documentary claim\"),\n          sourceRecord: ($doc | uri),\n          # nobody has assessed these claims yet\n          confidence: \"unconfirmed\"\n        }\n        + (if $room then {describedObject: ($room | uri)} else {} end)\n        + (if $c.date_as_indexed then {datePeriod: $c.date_as_indexed} else {} end)\n    ],\n\n    hbimElements: [\n      $d.hbim_elements[] | . as $e\n      | (targets($rel; $e.id; \"corroborated_in_ifc_export\") | only(\"IFC representation for \\($e.id)\")) as $rid\n      | if $rid == null then error(\"no IFC representation for \\($e.id)\") else . end\n      | if $e.spatial_mapping_status == \"MAPPED\" or $e.classification_mapping_status == \"MAPPED\"\n        then error(\"MAPPED spatial or classification assignments are not supported in v0.1: \\($e.id)\") else . end\n      | $reps[$rid] as $r\n      | {\n          provType: \"Entity\",\n          id: (\"hbim_elements:\" + $e.source_element_guid | uri),\n          identifier: $e.source_element_guid,\n          crmdigType: \"crmdig:D9_Data_Object\",\n          hdtoType: \"hdto:HC5_Digital_Representation\",\n          ifcGlobalId: $r.ifc_global_id,\n          ifcClass: $r.ifc_class,\n          ifcStepId: $r.step_entity_id,\n          ifcTag: $r.ifc_tag,\n          modelIdentifier: $r.model_identifier,\n          modelSha256: $r.model_sha256,\n          sourceCategory: $e.original_category,\n          sourceFamilyName: $e.original_family_name,\n          sourceTypeName: $e.original_type_name,\n          ifcProperties: [$r.measured_properties[] | {\n            propertySet: .property_set,\n            propertyName: .name,\n            valueType: .ifc_value_type,\n            value: .value,\n            lexicalValue: .source_lexical_value,\n            unit: .unit\n          }]\n        }\n        + (if $e.object_mapping_status == \"MAPPED\" then {isAbout: ($e.managed_object_uid | \"managed_objects:\" + . | uri)} else {} end)\n    ],\n\n    objects: [\n      $d.managed_objects[] | . as $o\n      | (targets($rel; $o.id; \"registered_in_space\") | only(\"space for \\($o.id)\")) as $sp\n      | (targets($rel; $o.id; \"registered_classification\") | only(\"classification for \\($o.id)\")) as $c\n      | {\n          type: \"HumanMadeObject\",\n          id: ($o.id | uri),\n          identifier: $o.readable_code,\n          alternativeIdentifiers: [$o.object_uid],\n          # heritage-object requires a title; the readable code is the only human-oriented label.\n          title: $o.readable_code,\n          hdtoType: \"hdto:HC3_Tangible_Heritage_Entity\"\n        }\n        + (if $sp then {currentLocation: ($sp | uri)} else {} end)\n        + (if $c then {objectType: ($c | uri)} else {} end)\n    ],\n\n    # HMD terms, registered Families and Types as SKOS concepts. Type -> Family is broader;\n    # Family -> HMD term is only \"related\" (no evidence of a subsumption). The match properties are\n    # used because ogc.skos.concept maps broaderConcepts/relatedConcepts to skos:broaderConcepts and\n    # skos:relatedConcepts, which SKOS does not define (skos:broader, skos:related are the terms).\n    # skos:broadMatch is a sub-property of skos:broader.\n    concepts: (\n      [$d.classifications[] | {\n         id: (.id | uri), skosType: \"Concept\", prefLabel: {en: .name_en}, notation: .token,\n         note: [\"Source status: role \\(.role); individual approval \\(.individual_approval); production active \\(.production_active).\"]\n       }]\n      + [$d.families[] | . as $f | {\n         id: ($f.id | uri), skosType: \"Concept\", prefLabel: $f.source_name, notation: $f.family_uid,\n         note: [\"Source status: \\($f.role); \\($f.source_status // \"no status\").\"]\n       } + (targets($rel; $f.id; \"registered_classification\") as $t\n            | if ($t | length) > 0 then {relatedMatch: [$t[] | uri]} else {} end)]\n      + [$d.types[] | . as $t | {\n         id: ($t.id | uri), skosType: \"Concept\", prefLabel: $t.source_name, notation: $t.type_uid,\n         broadMatch: [targets($rel; $t.id; \"type_of_registered_family\")[] | uri],\n         note: [\"Source status: \\($t.role); \\($t.source_status // \"no status\").\"]\n       }]\n    )\n  }\n\n# One JSON-LD graph: every member is an instance of its own block.\n| {graph: [.[][]]}\n"
+        }
+      ],
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/pilots/venaria/exchange-dataset/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/pilots/venaria/exchange-dataset/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.pilots.venaria.exchange-dataset"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.pilots.venaria.exchange-dataset",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Venaria Pilot Exchange Dataset",
+      "ldContext": null,
+      "openAPIDocument": null,
+      "ontology": null,
+      "dependsOn": null,
+      "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -881,8 +1009,8 @@
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.1",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.4",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
           "title": "CIDOC-CRM E31 Document",
@@ -891,14 +1019,6 @@
         {
           "title": "ISAD(G) General International Standard Archival Description",
           "link": "https://www.ica.org/sites/default/files/CBPS_2000_Guidelines_ISAD%28G%29_Second-edition_EN.pdf"
-        },
-        {
-          "title": "HERITALISE D8.2 REQ-012 (Original Historical Source Carrier)",
-          "link": "https://heritalise-eccch.eu/"
-        },
-        {
-          "title": "HERITALISE D8.2 MT-05 (Historic Photographs, Malta)",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -971,119 +1091,9 @@
       "skos:prefLabel": "Source Carrier",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
       "dependsOn": null,
       "isProfileOf": null,
-      "skos:topConceptOf": {
-        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
-      }
-    },
-    {
-      "itemIdentifier": "ogc.heritage.event",
-      "name": "Heritage Event",
-      "abstract": "An event in the history of a heritage object \u2014 production, restoration, modification, acquisition \u2014 modelled as a CIDOC-CRM E5 Event (generalising E12 Production and E11 Modification) and profiling the PROV-O Activity.",
-      "status": "under-development",
-      "dateTimeAddition": "2026-06-25T00:00:00Z",
-      "itemClass": "schema",
-      "version": "0.3",
-      "rdfType": [
-        "http://www.cidoc-crm.org/cidoc-crm/E5_Event"
-      ],
-      "sources": [
-        {
-          "title": "CIDOC-CRM",
-          "link": "https://www.cidoc-crm.org/"
-        },
-        {
-          "title": "PROV-O",
-          "link": "https://www.w3.org/TR/prov-o/"
-        }
-      ],
-      "tags": [
-        "cidoc-crm",
-        "heritage",
-        "event",
-        "prov"
-      ],
-      "group": "Core",
-      "isProfileOf": [
-        "bblocks://ogc.ogc-utils.prov-activity"
-      ],
-      "dateOfLastChange": "2026-11-04",
-      "shaclShapes": [
-        {
-          "prof:hasArtifact": [
-            "https://ogcincubator.github.io/bblocks-heritage/_sources/event/shapes.shacl"
-          ],
-          "rdfs:seeAlso": "bblocks://ogc.heritage.event",
-          "prof:hasRole": "role:validation",
-          "dct:format": "text/turtle",
-          "dct:conformsTo": "shacl:"
-        },
-        {
-          "prof:hasArtifact": [
-            "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
-          ],
-          "rdfs:seeAlso": "bblocks://ogc.model.cross-domain.prov",
-          "prof:hasRole": "role:validation",
-          "dct:format": "text/turtle",
-          "dct:conformsTo": "shacl:"
-        }
-      ],
-      "dependsOn": [
-        "bblocks://ogc.ogc-utils.prov-activity"
-      ],
-      "ldContext": {
-        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
-      "schema": [
-        {
-          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/schema.yaml",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/yaml",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        },
-        {
-          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/schema.json",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/json",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        }
-      ],
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/schema.yaml",
-      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/context.jsonld",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/event/",
-      "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/event/index.md"
-        },
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/event/index.json"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.event"
-        }
-      },
-      "@id": "bblocks://ogc.heritage.event",
-      "@type": [
-        "bblocks:Schema",
-        "skos:Concept",
-        "dcat:Dataset",
-        "bblocks:BBlock"
-      ],
-      "skos:prefLabel": "Heritage Event",
-      "openAPIDocument": null,
-      "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -1095,7 +1105,7 @@
       "status": "under-development",
       "dateTimeAddition": "2026-06-25T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.3",
+      "version": "0.5",
       "rdfType": [
         "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object"
       ],
@@ -1107,6 +1117,17 @@
         {
           "title": "PROV-O",
           "link": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -1119,7 +1140,7 @@
       "isProfileOf": [
         "bblocks://ogc.ogc-utils.prov-entity"
       ],
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -1193,7 +1214,7 @@
       "skos:prefLabel": "Heritage Digital Representation",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -1205,7 +1226,7 @@
       "status": "under-development",
       "dateTimeAddition": "2026-06-25T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.1",
+      "version": "0.2",
       "rdfType": [
         "http://www.cidoc-crm.org/cidoc-crm/E39_Actor"
       ],
@@ -1229,6 +1250,7 @@
       "isProfileOf": [
         "bblocks://ogc.ogc-utils.prov-agent"
       ],
+      "dateOfLastChange": "2026-12-09",
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -1252,7 +1274,6 @@
       "dependsOn": [
         "bblocks://ogc.ogc-utils.prov-agent"
       ],
-      "dateOfLastChange": "2026-11-04",
       "ldContext": {
         "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1303,117 +1324,225 @@
       "skos:prefLabel": "Heritage Actor",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
     },
     {
-      "itemIdentifier": "ogc.heritage.place",
-      "name": "Heritage Place",
-      "abstract": "A spatial location relevant to cultural heritage \u2014 a site, building, room or landscape feature \u2014 modelled as a CIDOC-CRM E53 Place and encoded as an OGC JSON-FG Feature.",
+      "itemIdentifier": "ogc.heritage.human-made-object",
+      "name": "Heritage Human-Made Object",
+      "abstract": "A human-made physical heritage item (artwork, tool, furniture, architectural element), modelled as a CIDOC-CRM E22 Human-Made Object. Profile of heritage-object adding an optional production period.",
       "status": "under-development",
-      "dateTimeAddition": "2026-06-25T00:00:00Z",
+      "dateTimeAddition": "2026-12-09T00:00:00Z",
       "itemClass": "schema",
       "version": "0.1",
+      "dateOfLastChange": "2026-12-09",
       "rdfType": [
-        "http://www.cidoc-crm.org/cidoc-crm/E53_Place"
+        "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object"
       ],
       "sources": [
         {
-          "title": "CIDOC-CRM",
-          "link": "https://www.cidoc-crm.org/"
-        },
-        {
-          "title": "OGC Testbed-17: OGC Features and Geometries JSON (JSON-FG) Engineering Report",
-          "link": "http://docs.ogc.org/per/21-017r1.html"
+          "title": "CIDOC-CRM E22 Human-Made Object",
+          "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22"
         }
       ],
       "tags": [
-        "cidoc-crm",
         "heritage",
-        "place",
-        "json-fg"
+        "cidoc-crm",
+        "object",
+        "human-made"
       ],
-      "group": "Core",
+      "group": "Heritage object profiles",
       "isProfileOf": [
-        "bblocks://ogc.geo.json-fg.feature-lenient"
+        "bblocks://ogc.heritage.heritage-object"
       ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/bblocks-heritage/_sources/place/shapes.shacl"
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/shapes.shacl"
           ],
-          "rdfs:seeAlso": "bblocks://ogc.heritage.place",
+          "rdfs:seeAlso": "bblocks://ogc.heritage.human-made-object",
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
         },
         {
           "prof:hasArtifact": [
-            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/heritage-object/shapes.shacl"
           ],
-          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "rdfs:seeAlso": "bblocks://ogc.heritage.heritage-object",
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
         }
       ],
       "dependsOn": [
-        "bblocks://ogc.geo.json-fg.feature-lenient"
+        "bblocks://ogc.heritage.heritage-object"
       ],
-      "dateOfLastChange": "2026-11-04",
       "ldContext": {
-        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/context.jsonld",
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/context.jsonld",
         "prof:hasRole": "role:mapping",
         "dct:format": "application/ld+json",
         "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
       },
       "schema": [
         {
-          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml",
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/schema.yaml",
           "prof:hasRole": "role:schema",
           "dct:format": "application/yaml",
           "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
         },
         {
-          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.json",
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/schema.json",
           "prof:hasRole": "role:schema",
           "dct:format": "application/json",
           "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
         }
       ],
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/place/schema.yaml",
-      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/place/context.jsonld",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/place/",
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/",
       "validationPassed": true,
-      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/place/",
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/human-made-object/",
       "documentation": {
         "markdown": {
           "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/place/index.md"
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/human-made-object/index.md"
         },
         "json-full": {
           "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/place/index.json"
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/human-made-object/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.place"
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.human-made-object"
         }
       },
-      "@id": "bblocks://ogc.heritage.place",
+      "@id": "bblocks://ogc.heritage.human-made-object",
       "@type": [
         "bblocks:Schema",
         "skos:Concept",
         "dcat:Dataset",
         "bblocks:BBlock"
       ],
-      "skos:prefLabel": "Heritage Place",
+      "skos:prefLabel": "Heritage Human-Made Object",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.natural-specimen",
+      "name": "Heritage Natural Specimen",
+      "abstract": "A natural-history specimen (fossil, taxidermy mount, herbarium or zoological specimen), modelled as a CIDOC-CRM E20 Biological Object. Profile of heritage-object adding scientific name and geological age.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-09T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "dateOfLastChange": "2026-12-09",
+      "rdfType": [
+        "http://www.cidoc-crm.org/cidoc-crm/E20_Biological_Object"
+      ],
+      "sources": [
+        {
+          "title": "CIDOC-CRM E20 Biological Object",
+          "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E20"
+        },
+        {
+          "title": "Darwin Core scientificName",
+          "link": "https://dwc.tdwg.org/terms/#dwc:scientificName"
+        }
+      ],
+      "tags": [
+        "heritage",
+        "cidoc-crm",
+        "object",
+        "natural-history",
+        "fossil",
+        "taxidermy"
+      ],
+      "group": "Heritage object profiles",
+      "isProfileOf": [
+        "bblocks://ogc.heritage.heritage-object"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.natural-specimen",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/heritage-object/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.heritage-object",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.heritage.heritage-object"
+      ],
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/natural-specimen/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/natural-specimen/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/natural-specimen/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.natural-specimen"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.natural-specimen",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Heritage Natural Specimen",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -1425,7 +1554,7 @@
       "status": "under-development",
       "dateTimeAddition": "2026-06-25T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.3",
+      "version": "0.4",
       "sources": [
         {
           "title": "PDF/A (ISO 19005)",
@@ -1434,6 +1563,17 @@
         {
           "title": "LIDO",
           "link": "https://lido-schema.org/"
+        },
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -1446,7 +1586,7 @@
       "isProfileOf": [
         "bblocks://ogc.heritage.digital-representation"
       ],
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -1470,6 +1610,12 @@
       "dependsOn": [
         "bblocks://ogc.heritage.digital-representation"
       ],
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/schema.yaml",
@@ -1485,12 +1631,7 @@
         }
       ],
       "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/archival-document/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/archival-document/context.jsonld",
       "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/resolvedProperties.json",
       "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/archival-document/",
       "validationPassed": true,
@@ -1519,7 +1660,126 @@
       "skos:prefLabel": "Heritage Archival Document",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.audiovisual-resource",
+      "name": "Heritage Audiovisual Resource",
+      "abstract": "An audio or video resource documenting or interpreting a heritage entity (story recording, documentary, drone footage, art film, narrated loop), modelled as a CIDOC-CRM E73 Information Object and the HDTO HC7 Digital Audiovisual Object. Profile of digital-representation.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-09T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "dateOfLastChange": "2026-12-09",
+      "rdfType": [
+        "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object"
+      ],
+      "sources": [
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO), HC7 Digital Audiovisual Object",
+          "link": "https://zenodo.org/records/20445938"
+        },
+        {
+          "title": "CIDOC-CRM E73 Information Object",
+          "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E73"
+        }
+      ],
+      "tags": [
+        "heritage",
+        "audio",
+        "video",
+        "hdto"
+      ],
+      "group": "Core",
+      "isProfileOf": [
+        "bblocks://ogc.heritage.digital-representation"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/audiovisual-resource/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.audiovisual-resource",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/digital-representation/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.digital-representation",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.model.cross-domain.prov",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.heritage.digital-representation"
+      ],
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/audiovisual-resource/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/audiovisual-resource/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/audiovisual-resource/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/audiovisual-resource/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/audiovisual-resource/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/audiovisual-resource/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.audiovisual-resource"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.audiovisual-resource",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Heritage Audiovisual Resource",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -1532,7 +1792,7 @@
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
       "version": "0.3",
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "rdfType": [
         "http://www.cidoc-crm.org/extensions/crmdig/D9_Data_Object"
       ],
@@ -1546,8 +1806,15 @@
           "link": "https://www.w3.org/TR/prov-o/"
         },
         {
-          "title": "HERITALISE D8.2 CRRS-008 (Derived Survey / QA Product)",
-          "link": "https://heritalise-eccch.eu/"
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -1646,7 +1913,7 @@
       "skos:prefLabel": "Derived Survey Product",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -1658,12 +1925,12 @@
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.2",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.3",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
           "title": "CRMdig D1 Digital Object / D7 Digital Machine Event",
-          "link": "https://www.ics.forth.gr/isl/CRMdig/"
+          "link": "https://www.cidoc-crm.org/extensions/crmdig/"
         },
         {
           "title": "PROV-O: The PROV Ontology",
@@ -1674,12 +1941,15 @@
           "link": "https://iiif.io/api/presentation/3.0/"
         },
         {
-          "title": "HERITALISE D8.2 CRRS-013 (Digital Surrogate / Migrated Digital Resource)",
-          "link": "https://heritalise-eccch.eu/"
-        },
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
         {
-          "title": "HERITALISE D8.2 HM-05 (Digital Photographs, Malta)",
-          "link": "https://heritalise-eccch.eu/"
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -1777,7 +2047,7 @@
       "skos:prefLabel": "Digital Surrogate",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -1790,11 +2060,22 @@
       "dateTimeAddition": "2026-06-25T00:00:00Z",
       "itemClass": "schema",
       "version": "0.2",
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
           "title": "3MF",
           "link": "https://3mf.io/specification/"
+        },
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -1888,58 +2169,45 @@
       "skos:prefLabel": "Heritage Fabrication Output",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
     },
     {
-      "itemIdentifier": "ogc.heritage.oral-history",
-      "name": "Oral History",
-      "abstract": "An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.digital-representation and adds schema.org AudioObject/VideoObject alignment for web visibility.",
+      "itemIdentifier": "ogc.heritage.hbim-element",
+      "name": "HBIM Element",
+      "abstract": "A digital-representation profile for a building element exported from an HBIM model: its IFC identity (GlobalId, class, tag, STEP line), the model it comes from, the original category, family and type labels, and selected IFC properties with their original lexical values and units. Makes no claim about which room, heritage object or classification the element belongs to.",
       "status": "under-development",
-      "dateTimeAddition": "2026-07-16T00:00:00Z",
+      "dateTimeAddition": "2026-12-09T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.3",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.1",
       "sources": [
         {
-          "title": "CIDOC-CRM E73 Information Object",
-          "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E73"
+          "title": "ISO 16739-1 Industry Foundation Classes (IFC)",
+          "link": "https://standards.buildingsmart.org/IFC/"
         },
         {
-          "title": "IIIF Presentation API 3.0",
-          "link": "https://iiif.io/api/presentation/3.0/"
-        },
-        {
-          "title": "schema.org AudioObject / VideoObject",
-          "link": "https://schema.org/AudioObject"
-        },
-        {
-          "title": "HERITALISE D8.2 HM-07 (Audiovisual Media / Oral Histories)",
-          "link": "https://heritalise-eccch.eu/"
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
         }
       ],
       "tags": [
         "heritage",
-        "cidoc-crm",
-        "oral-history",
-        "iiif",
-        "schema.org",
-        "audio",
-        "video",
-        "community-heritage"
+        "digital-representation",
+        "hbim",
+        "ifc"
       ],
-      "group": "Archival & Documentation",
+      "group": "Digital representation profiles",
       "isProfileOf": [
         "bblocks://ogc.heritage.digital-representation"
       ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/bblocks-heritage/_sources/oral-history/shapes.shacl"
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/hbim-element/shapes.shacl"
           ],
-          "rdfs:seeAlso": "bblocks://ogc.heritage.oral-history",
+          "rdfs:seeAlso": "bblocks://ogc.heritage.hbim-element",
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
@@ -1966,57 +2234,58 @@
       "dependsOn": [
         "bblocks://ogc.heritage.digital-representation"
       ],
+      "dateOfLastChange": "2026-12-09",
       "ldContext": {
-        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/context.jsonld",
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/context.jsonld",
         "prof:hasRole": "role:mapping",
         "dct:format": "application/ld+json",
         "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
       },
       "schema": [
         {
-          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/schema.yaml",
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml",
           "prof:hasRole": "role:schema",
           "dct:format": "application/yaml",
           "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
         },
         {
-          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/schema.json",
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.json",
           "prof:hasRole": "role:schema",
           "dct:format": "application/json",
           "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
         }
       ],
-      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/oral-history/schema.yaml",
-      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/oral-history/context.jsonld",
-      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/resolvedProperties.json",
-      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/oral-history/",
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/hbim-element/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/hbim-element/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/hbim-element/",
       "validationPassed": true,
-      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/oral-history/",
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/hbim-element/",
       "documentation": {
         "markdown": {
           "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/oral-history/index.md"
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/hbim-element/index.md"
         },
         "json-full": {
           "mediatype": "application/json",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/oral-history/index.json"
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/hbim-element/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.oral-history"
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.hbim-element"
         }
       },
-      "@id": "bblocks://ogc.heritage.oral-history",
+      "@id": "bblocks://ogc.heritage.hbim-element",
       "@type": [
         "bblocks:Schema",
         "skos:Concept",
         "dcat:Dataset",
         "bblocks:BBlock"
       ],
-      "skos:prefLabel": "Oral History",
+      "skos:prefLabel": "HBIM Element",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -2037,6 +2306,17 @@
         {
           "title": "OGC 3D Tiles",
           "link": "https://www.ogc.org/standard/3dtiles/"
+        },
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -2049,7 +2329,7 @@
       "isProfileOf": [
         "bblocks://ogc.heritage.digital-representation"
       ],
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -2131,7 +2411,728 @@
       "skos:prefLabel": "Heritage 3D Model",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.virtual-reconstruction",
+      "name": "Heritage Virtual Reconstruction",
+      "abstract": "A digital reconstruction of a heritage site, building or object as it may have been at a stated period, with the evidence it rests on, typed as HDTO HC7 (which D7.1 reserves for VR/AR products). Profile of digital-representation; a local extension, since HDTO v1.1 has no reconstruction class.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-09T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "dateOfLastChange": "2026-12-09",
+      "rdfType": [
+        "http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object"
+      ],
+      "sources": [
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "tags": [
+        "heritage",
+        "reconstruction",
+        "hypothesis",
+        "vr"
+      ],
+      "group": "Digital representation profiles",
+      "isProfileOf": [
+        "bblocks://ogc.heritage.digital-representation"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/digital-representation/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.digital-representation",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.model.cross-domain.prov",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.heritage.digital-representation"
+      ],
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/virtual-reconstruction/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/virtual-reconstruction/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/virtual-reconstruction/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/virtual-reconstruction/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/virtual-reconstruction/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/virtual-reconstruction/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/virtual-reconstruction/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.virtual-reconstruction"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.virtual-reconstruction",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Heritage Virtual Reconstruction",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.event",
+      "name": "Heritage Event",
+      "abstract": "An event in the history of a heritage object \u2014 production, restoration, modification, acquisition \u2014 modelled as a CIDOC-CRM E5 Event (generalising E12 Production and E11 Modification) and profiling the PROV-O Activity.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-06-25T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.4",
+      "rdfType": [
+        "http://www.cidoc-crm.org/cidoc-crm/E5_Event"
+      ],
+      "sources": [
+        {
+          "title": "CIDOC-CRM",
+          "link": "https://www.cidoc-crm.org/"
+        },
+        {
+          "title": "PROV-O",
+          "link": "https://www.w3.org/TR/prov-o/"
+        },
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
+        }
+      ],
+      "tags": [
+        "cidoc-crm",
+        "heritage",
+        "event",
+        "prov"
+      ],
+      "group": "Core",
+      "isProfileOf": [
+        "bblocks://ogc.ogc-utils.prov-activity"
+      ],
+      "dateOfLastChange": "2026-12-09",
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/event/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.event",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.model.cross-domain.prov",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ogc-utils.prov-activity"
+      ],
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/event/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/event/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/event/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/event/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.event"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.event",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Heritage Event",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.device",
+      "name": "Heritage Device",
+      "abstract": "A capture or recording device used on heritage data (3D scanner, 360 camera, drone, audio recorder), recorded as a PROV-O Agent co-typed as CRMdig D8 Digital Device. Profile of actor.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-09T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.2",
+      "dateOfLastChange": "2026-12-09",
+      "sources": [
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        },
+        {
+          "title": "CRMdig",
+          "link": "https://cidoc-crm.org/crmdig/"
+        }
+      ],
+      "tags": [
+        "heritage",
+        "paradata",
+        "device",
+        "crmdig",
+        "prov"
+      ],
+      "group": "Core",
+      "isProfileOf": [
+        "bblocks://ogc.heritage.actor"
+      ],
+      "rdfType": [
+        "http://www.cidoc-crm.org/extensions/crmdig/D8_Digital_Device"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/device/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.device",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/actor/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.actor",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.model.cross-domain.prov",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.heritage.actor"
+      ],
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/device/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/device/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/device/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/device/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/device/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/device/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/device/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.device"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.device",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Heritage Device",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.software-agent",
+      "name": "Heritage Software Agent",
+      "abstract": "A software application used to capture, process or publish heritage data (for example Agisoft Metashape, Unreal Engine, Audacity), recorded as a PROV-O SoftwareAgent co-typed as CRMdig D14 Software. Profile of actor.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-09T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "dateOfLastChange": "2026-12-09",
+      "sources": [
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        },
+        {
+          "title": "CRMdig",
+          "link": "https://cidoc-crm.org/crmdig/"
+        }
+      ],
+      "tags": [
+        "heritage",
+        "paradata",
+        "software",
+        "crmdig",
+        "prov"
+      ],
+      "group": "Core",
+      "isProfileOf": [
+        "bblocks://ogc.heritage.actor"
+      ],
+      "rdfType": [
+        "http://www.cidoc-crm.org/extensions/crmdig/D14_Software"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/software-agent/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.software-agent",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/actor/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.actor",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.model.cross-domain.prov",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.heritage.actor"
+      ],
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/software-agent/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/software-agent/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/software-agent/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/software-agent/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/software-agent/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/software-agent/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/software-agent/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/software-agent/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/software-agent/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/software-agent/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.software-agent"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.software-agent",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Heritage Software Agent",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.place",
+      "name": "Heritage Place",
+      "abstract": "A spatial location relevant to cultural heritage \u2014 a site, building, room or landscape feature \u2014 modelled as a CIDOC-CRM E53 Place and encoded as an OGC JSON-FG Feature.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-06-25T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.3",
+      "rdfType": [
+        "http://www.cidoc-crm.org/cidoc-crm/E53_Place"
+      ],
+      "sources": [
+        {
+          "title": "CIDOC-CRM",
+          "link": "https://www.cidoc-crm.org/"
+        },
+        {
+          "title": "OGC Testbed-17: OGC Features and Geometries JSON (JSON-FG) Engineering Report",
+          "link": "http://docs.ogc.org/per/21-017r1.html"
+        }
+      ],
+      "tags": [
+        "cidoc-crm",
+        "heritage",
+        "place",
+        "json-fg"
+      ],
+      "group": "Core",
+      "isProfileOf": [
+        "bblocks://ogc.geo.json-fg.feature-lenient"
+      ],
+      "dateOfLastChange": "2026-12-09",
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/place/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.place",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.geo.json-fg.feature-lenient"
+      ],
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/place/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/place/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/place/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/place/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/place/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/place/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.place"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.place",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Heritage Place",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.oral-history",
+      "name": "Oral History",
+      "abstract": "An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.audiovisual-resource (HDTO HC7) and adds schema.org AudioObject/VideoObject alignment for web visibility.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-07-16T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.5",
+      "dateOfLastChange": "2026-12-09",
+      "sources": [
+        {
+          "title": "CIDOC-CRM E73 Information Object",
+          "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E73"
+        },
+        {
+          "title": "IIIF Presentation API 3.0",
+          "link": "https://iiif.io/api/presentation/3.0/"
+        },
+        {
+          "title": "schema.org AudioObject / VideoObject",
+          "link": "https://schema.org/AudioObject"
+        },
+        {
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
+        }
+      ],
+      "tags": [
+        "heritage",
+        "cidoc-crm",
+        "oral-history",
+        "iiif",
+        "schema.org",
+        "audio",
+        "video",
+        "community-heritage"
+      ],
+      "group": "Archival & Documentation",
+      "isProfileOf": [
+        "bblocks://ogc.heritage.audiovisual-resource"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/oral-history/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.oral-history",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/audiovisual-resource/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.audiovisual-resource",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/digital-representation/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.digital-representation",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.model.cross-domain.prov",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.heritage.audiovisual-resource"
+      ],
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/oral-history/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/oral-history/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/oral-history/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/oral-history/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/oral-history/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/oral-history/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.oral-history"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.oral-history",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Oral History",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -2139,12 +3140,12 @@
     {
       "itemIdentifier": "ogc.heritage.monitoring-point",
       "name": "Heritage Monitoring Point",
-      "abstract": "A physical sensor or monitoring device installed at a heritage resource, modelled as a SOSA Sensor with a CIDOC-CRM E22 Man-Made Object identity layer. Profiles ogc.sosa.properties.sensor.",
+      "abstract": "A physical sensor or monitoring device installed at a heritage resource, modelled as a SOSA Sensor with a CRMdig D8 Digital Device identity layer. Profiles ogc.sosa.properties.sensor.",
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.2",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.4",
+      "dateOfLastChange": "2026-12-09",
       "rdfType": [
         "http://www.cidoc-crm.org/extensions/crmdig/D8_Digital_Device"
       ],
@@ -2156,10 +3157,6 @@
         {
           "title": "CRMdig D8 Digital Device (v5.0)",
           "link": "https://www.cidoc-crm.org/extensions/crmdig/"
-        },
-        {
-          "title": "HERITALISE D8.2 REQ-009",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -2238,7 +3235,7 @@
       "skos:prefLabel": "Heritage Monitoring Point",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -2361,7 +3358,7 @@
       "skos:prefLabel": "Heritage Observation",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -2373,16 +3370,23 @@
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.3",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.5",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
           "title": "CIDOC-CRM E27 Site",
           "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E27"
         },
         {
-          "title": "HERITALISE D8.2 REQ-001",
-          "link": "https://heritalise-eccch.eu/"
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -2394,6 +3398,9 @@
       "group": "Place profiles",
       "isProfileOf": [
         "bblocks://ogc.heritage.place"
+      ],
+      "rdfType": [
+        "http://www.cidoc-crm.org/cidoc-crm/E27_Site"
       ],
       "shaclShapes": [
         {
@@ -2477,7 +3484,7 @@
       "skos:prefLabel": "Heritage Site",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -2489,8 +3496,8 @@
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.1",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.3",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
           "title": "CIDOC-CRM E53 Place",
@@ -2499,10 +3506,6 @@
         {
           "title": "CIDOC-CRM P89 falls within",
           "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#P89"
-        },
-        {
-          "title": "HERITALISE D8.2 CRRS-015",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -2598,7 +3601,7 @@
       "skos:prefLabel": "Historical Place",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -2610,16 +3613,12 @@
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.1",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.4",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
           "title": "CIDOC-CRM E26 Physical Feature",
           "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E26"
-        },
-        {
-          "title": "HERITALISE D8.2 CRRS-017",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -2632,6 +3631,9 @@
       "group": "Place profiles",
       "isProfileOf": [
         "bblocks://ogc.heritage.place"
+      ],
+      "rdfType": [
+        "http://www.cidoc-crm.org/cidoc-crm/E26_Physical_Feature"
       ],
       "shaclShapes": [
         {
@@ -2715,7 +3717,7 @@
       "skos:prefLabel": "Heritage Route",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -2723,24 +3725,20 @@
     {
       "itemIdentifier": "ogc.heritage.condition-assessment",
       "name": "Condition Assessment",
-      "abstract": "A qualitative conservation inspection event (CRMsci E14 Condition Assessment) recording the condition state of a heritage object or place at a point in time, with assessor, method, severity and optional spatial localisation.",
+      "abstract": "A qualitative conservation inspection event (CIDOC-CRM E14 Condition Assessment) recording the condition state of a heritage object or place at a point in time, with assessor, method, severity and optional spatial localisation.",
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.1",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.2",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
-          "title": "CRMsci E14 Condition Assessment",
-          "link": "https://www.ics.forth.gr/isl/CRMsci/CRMsci_v2.0.pdf"
+          "title": "CIDOC-CRM E14 Condition Assessment",
+          "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E14"
         },
         {
           "title": "CIDOC-CRM E3 Condition State",
           "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E3"
-        },
-        {
-          "title": "HERITALISE D8.2 REQ-006",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -2772,8 +3770,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature",
           "prof:hasRole": "role:validation",
@@ -2791,8 +3789,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature-collection",
           "prof:hasRole": "role:validation",
@@ -2863,8 +3861,8 @@
       "skos:prefLabel": "Condition Assessment",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
       "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -2877,7 +3875,7 @@
       "dateTimeAddition": "2026-07-17T00:00:00Z",
       "itemClass": "schema",
       "version": "0.2",
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "isProfileOf": [
         "bblocks://ogc.heritage.digital-representation"
       ],
@@ -2916,8 +3914,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature",
           "prof:hasRole": "role:validation",
@@ -2935,8 +3933,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature-collection",
           "prof:hasRole": "role:validation",
@@ -3027,7 +4025,7 @@
       "skos:prefLabel": "Heritage Digital Representation Feature",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -3035,15 +4033,12 @@
     {
       "itemIdentifier": "ogc.heritage.heritage-object-feature",
       "name": "Heritage Object Feature",
-      "abstract": "Feature-envelope wrapper for Heritage Object: a spatially located CIDOC-CRM E22 Man-Made Object encoded as a GeoJSON/JSON-FG Feature, or as a topo-feature when geometry is defined by reference/topology.",
+      "abstract": "Feature-envelope wrapper for Heritage Object: a spatially located CIDOC-CRM physical object (E19, E22 or E20, selected by choType) encoded as a GeoJSON/JSON-FG Feature, or as a topo-feature when geometry is defined by reference/topology.",
       "status": "under-development",
       "dateTimeAddition": "2026-07-17T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.3",
-      "dateOfLastChange": "2026-11-04",
-      "isProfileOf": [
-        "bblocks://ogc.heritage.heritage-object"
-      ],
+      "version": "0.4",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
           "title": "CIDOC-CRM",
@@ -3062,6 +4057,11 @@
         "topology"
       ],
       "group": "Core",
+      "dependsOn": [
+        "bblocks://ogc.geo.json-fg.feature-lenient",
+        "bblocks://ogc.geo.topo.features.topo-feature",
+        "bblocks://ogc.heritage.heritage-object"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -3074,8 +4074,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature",
           "prof:hasRole": "role:validation",
@@ -3093,8 +4093,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature-collection",
           "prof:hasRole": "role:validation",
@@ -3119,11 +4119,6 @@
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
         }
-      ],
-      "dependsOn": [
-        "bblocks://ogc.geo.json-fg.feature-lenient",
-        "bblocks://ogc.geo.topo.features.topo-feature",
-        "bblocks://ogc.heritage.heritage-object"
       ],
       "ldContext": {
         "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/context.jsonld",
@@ -3175,7 +4170,8 @@
       "skos:prefLabel": "Heritage Object Feature",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -3183,24 +4179,20 @@
     {
       "itemIdentifier": "ogc.heritage.surface",
       "name": "Heritage Surface",
-      "abstract": "A material finish layer or physical surface feature recognised on an architectural component or heritage object (CIDOC-CRM E25 Man-Made Feature), documenting material, application technique, historical phase and spatial footprint (CRRS-005).",
+      "abstract": "A material finish layer or physical surface feature recognised on an architectural component or heritage object (CIDOC-CRM E25 Human-Made Feature), documenting material, application technique, historical phase and spatial footprint (CRRS-005).",
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.1",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.2",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
-          "title": "CIDOC-CRM E25 Man-Made Feature",
+          "title": "CIDOC-CRM E25 Human-Made Feature",
           "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E25"
         },
         {
           "title": "Getty Art & Architecture Thesaurus",
           "link": "https://www.getty.edu/research/tools/vocabularies/aat/"
-        },
-        {
-          "title": "HERITALISE D8.2 CRRS-005",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -3232,8 +4224,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature",
           "prof:hasRole": "role:validation",
@@ -3251,8 +4243,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature-collection",
           "prof:hasRole": "role:validation",
@@ -3323,8 +4315,8 @@
       "skos:prefLabel": "Heritage Surface",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
       "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -3337,7 +4329,7 @@
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
       "version": "0.3",
-      "dateOfLastChange": "2026-11-04",
+      "dateOfLastChange": "2026-12-09",
       "rdfType": [
         "http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object"
       ],
@@ -3351,8 +4343,15 @@
           "link": "https://www.w3.org/TR/vocab-dcat-3/"
         },
         {
-          "title": "HERITALISE D8.2 REQ-007 (Survey Dataset)",
-          "link": "https://heritalise-eccch.eu/"
+          "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+          "link": "https://zenodo.org/records/20445938"
+        }
+      ],
+      "links": [
+        {
+          "title": "ECHOES project (ECCCH)",
+          "href": "https://www.echoes-eccch.eu/",
+          "rel": "related"
         }
       ],
       "tags": [
@@ -3390,8 +4389,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature",
           "prof:hasRole": "role:validation",
@@ -3409,8 +4408,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature-collection",
           "prof:hasRole": "role:validation",
@@ -3498,7 +4497,7 @@
       "skos:prefLabel": "Heritage Survey Dataset",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -3506,20 +4505,16 @@
     {
       "itemIdentifier": "ogc.heritage.architectural-space",
       "name": "Architectural Space",
-      "abstract": "An interior room, bay, hall, zone or level within a building, modelled as CIDOC-CRM E22 Man-Made Object. Profile of heritage-object adding containment hierarchy, historical name crosswalk, floor/bay identifiers and optional IFC space reference.",
+      "abstract": "An interior room, bay, hall, zone or level within a building, modelled as CIDOC-CRM E22 Human-Made Object. Profile of heritage-object-feature adding containment hierarchy, historical name crosswalk, floor/bay identifiers and optional IFC space reference.",
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.2",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.4",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
-          "title": "CIDOC-CRM E22 Man-Made Object",
+          "title": "CIDOC-CRM E22 Human-Made Object",
           "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22"
-        },
-        {
-          "title": "HERITALISE D8.2 REQ-003",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -3554,8 +4549,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature",
           "prof:hasRole": "role:validation",
@@ -3573,8 +4568,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature-collection",
           "prof:hasRole": "role:validation",
@@ -3653,7 +4648,7 @@
       "skos:prefLabel": "Architectural Space",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -3661,20 +4656,16 @@
     {
       "itemIdentifier": "ogc.heritage.building",
       "name": "Heritage Building",
-      "abstract": "A principal heritage building or architectural unit as a CIDOC-CRM E22 Man-Made Object with spatial footprint and optional IFC/BIM reference. Profile of heritage-object.",
+      "abstract": "A principal heritage building or architectural unit as a CIDOC-CRM E22 Human-Made Object with spatial footprint and optional IFC/BIM reference. Profile of heritage-object-feature.",
       "status": "under-development",
       "dateTimeAddition": "2026-07-16T00:00:00Z",
       "itemClass": "schema",
-      "version": "0.3",
-      "dateOfLastChange": "2026-11-04",
+      "version": "0.5",
+      "dateOfLastChange": "2026-12-09",
       "sources": [
         {
-          "title": "CIDOC-CRM E22 Man-Made Object",
+          "title": "CIDOC-CRM E22 Human-Made Object",
           "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22"
-        },
-        {
-          "title": "HERITALISE D8.2 REQ-002",
-          "link": "https://heritalise-eccch.eu/"
         }
       ],
       "tags": [
@@ -3708,8 +4699,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature",
           "prof:hasRole": "role:validation",
@@ -3727,8 +4718,8 @@
         },
         {
           "prof:hasArtifact": [
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl",
-            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl"
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
           ],
           "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature-collection",
           "prof:hasRole": "role:validation",
@@ -3807,7 +4798,256 @@
       "skos:prefLabel": "Heritage Building",
       "openAPIDocument": null,
       "ontology": null,
-      "rdfData": [],
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.pilots.venaria.heritage-bundle",
+      "name": "Venaria Pilot Heritage Bundle",
+      "abstract": "A bundle of instances of the heritage register's blocks produced from the Venaria pilot exchange dataset: architectural spaces, historical places with unconfirmed candidate links, archival photographs and documents, documentary claims, HBIM elements and managed objects, with classification terms as SKOS concepts. A container only: each member is validated, and uplifted, by its own block.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-09T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "tags": [
+        "heritage",
+        "pilot",
+        "venaria",
+        "bundle"
+      ],
+      "group": "Pilot exchange formats",
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/architectural-space/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.architectural-space",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/topo-feature/_sources/ontology/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.topo.ontology",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature-collection/tests/topo-refs-exist.shacl",
+            "https://ogcincubator.github.io/topo-feature/_sources/features/topo-feature/tests/geometry-coordinates.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.topo.features.topo-feature-collection",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.featureCollection",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/heritage-object/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.heritage-object",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/audiovisual-resource/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.audiovisual-resource",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/digital-representation/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.digital-representation",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.model.cross-domain.prov",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/hbim-element/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.hbim-element",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/historical-place/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.historical-place",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/place/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.place",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/historical-statement/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.historical-statement",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/human-made-object/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.human-made-object",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-heritage/_sources/source-carrier/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.heritage.source-carrier",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.skos.concept",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://ogcincubator.github.io/bblocks-skos/_sources/common/rules.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.skos.common",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.heritage.architectural-space",
+        "bblocks://ogc.heritage.audiovisual-resource",
+        "bblocks://ogc.heritage.digital-representation",
+        "bblocks://ogc.heritage.hbim-element",
+        "bblocks://ogc.heritage.historical-place",
+        "bblocks://ogc.heritage.historical-statement",
+        "bblocks://ogc.heritage.human-made-object",
+        "bblocks://ogc.heritage.source-carrier",
+        "bblocks://ogc.skos.concept"
+      ],
+      "dateOfLastChange": "2026-12-09",
+      "ldContext": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/pilots/venaria/heritage-bundle/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/pilots/venaria/heritage-bundle/schema.yaml",
+      "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/pilots/venaria/heritage-bundle/context.jsonld",
+      "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/pilots/venaria/heritage-bundle/resolvedProperties.json",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/pilots/venaria/heritage-bundle/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/pilots/venaria/heritage-bundle/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/pilots/venaria/heritage-bundle/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/pilots/venaria/heritage-bundle/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.pilots.venaria.heritage-bundle"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.pilots.venaria.heritage-bundle",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Venaria Pilot Heritage Bundle",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://ogcincubator.github.io/bblocks-heritage/"
       }
@@ -3833,10 +5073,10 @@
       "@id": "bblocks://ogc.heritage.monitoring-threshold"
     },
     {
-      "@id": "bblocks://ogc.heritage.source-carrier"
+      "@id": "bblocks://ogc.heritage.pilots.venaria.exchange-dataset"
     },
     {
-      "@id": "bblocks://ogc.heritage.event"
+      "@id": "bblocks://ogc.heritage.source-carrier"
     },
     {
       "@id": "bblocks://ogc.heritage.digital-representation"
@@ -3845,10 +5085,16 @@
       "@id": "bblocks://ogc.heritage.actor"
     },
     {
-      "@id": "bblocks://ogc.heritage.place"
+      "@id": "bblocks://ogc.heritage.human-made-object"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.natural-specimen"
     },
     {
       "@id": "bblocks://ogc.heritage.archival-document"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.audiovisual-resource"
     },
     {
       "@id": "bblocks://ogc.heritage.derived-survey-product"
@@ -3860,10 +5106,28 @@
       "@id": "bblocks://ogc.heritage.fabrication-output"
     },
     {
-      "@id": "bblocks://ogc.heritage.oral-history"
+      "@id": "bblocks://ogc.heritage.hbim-element"
     },
     {
       "@id": "bblocks://ogc.heritage.three-d-model"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.virtual-reconstruction"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.event"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.device"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.software-agent"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.place"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.oral-history"
     },
     {
       "@id": "bblocks://ogc.heritage.monitoring-point"
@@ -3900,6 +5164,9 @@
     },
     {
       "@id": "bblocks://ogc.heritage.building"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.pilots.venaria.heritage-bundle"
     }
   ]
 }

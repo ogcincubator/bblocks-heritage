@@ -1,5 +1,4 @@
 Validation report for ogc.heritage.monitoring-threshold - Heritage Monitoring Threshold
-Generated 2026-11-04T11:33:25.118461+00:00
 === Files ===
 Using examples/venaria-rh-threshold.json from examples
 JSON-LD context is present - uplifting
@@ -12,13 +11,10 @@ Validation passed
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/monitoring-threshold/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/monitoring-threshold/shapes.shacl: no results
 Focus nodes for _sources/monitoring-threshold/shapes.shacl:
- - Shape <file:///github/workspace/_sources/monitoring-threshold/shapes.shacl#S15Shape>: <https://heritalise.eu/venaria/threshold/rh-galleria-grande-bay7>
  - Shape <file:///github/workspace/_sources/monitoring-threshold/shapes.shacl#MonitoringThresholdShape>: <https://heritalise.eu/venaria/threshold/rh-galleria-grande-bay7>
+ - Shape <file:///github/workspace/_sources/monitoring-threshold/shapes.shacl#S15Shape>: <https://heritalise.eu/venaria/threshold/rh-galleria-grande-bay7>
 
 === End SHACL ===
 

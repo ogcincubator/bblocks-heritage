@@ -85,11 +85,18 @@
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "routeType": {
       "@id": "crm:P2_has_type",
       "@type": "@id"
     },
+    "surface": "dct:medium",
+    "width": "dct:extent",
     "accessibilityRating": "crm:P44_has_condition",
+    "permittedUse": "dct:accessRights",
     "parentSite": {
       "@id": "crm:P89_falls_within",
       "@type": "@id"
@@ -102,8 +109,9 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "identifier": "crm:P1_is_identified_by",
-    "name": "crm:P87_is_identified_by",
+    "name": "rdfs:label",
     "placeType": {
       "@id": "crm:P2_has_type",
       "@type": "@id"

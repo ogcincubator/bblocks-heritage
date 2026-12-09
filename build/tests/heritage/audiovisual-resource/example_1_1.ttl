@@ -1,0 +1,18 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+
+<https://heritalise-eccch.eu/resource/digital/hhas-story-recording-001> a hdto:HC7_Digital_Audiovisual_Object,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    dct:format "audio/mpeg" ;
+    dct:language "gd" ;
+    dct:rights "https://creativecommons.org/licenses/by-nc/4.0/" ;
+    dct:title "Story recording (Gaelic)" ;
+    crm:P129_is_about <https://heritalise-eccch.eu/resource/site/helmsdale> ;
+    crm:P1_is_identified_by "HHAS-AV-001" ;
+    schema:duration "PT7M30S" .
+

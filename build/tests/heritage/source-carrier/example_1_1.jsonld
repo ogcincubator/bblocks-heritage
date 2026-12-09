@@ -2,10 +2,11 @@
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/context.jsonld",
   "type": "SourceCarrier",
   "id": "https://heritalise-eccch.eu/resource/carrier/asto-venaria-mazzo12-n3",
+  "crmType": "crm:E22_Human-Made_Object",
   "carrierType": "http://vocab.getty.edu/aat/300034787",
   "title": "Pianta del piano nobile della Reggia di Venaria \u2014 Juvarra, c. 1716",
   "creator": [
-    "https://vocab.getty.edu/ulan/500115568"
+    "http://vocab.getty.edu/ulan/500115568"
   ],
   "datePeriod": "c. 1716",
   "language": "it",

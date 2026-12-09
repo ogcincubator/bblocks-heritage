@@ -1,0 +1,47 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Heritage Software Agent
+description: 'A software application used to capture, process or publish heritage
+  data, such as a photogrammetry package, a game engine or an audio editor. Profiles
+  actor: `agentType` is fixed to SoftwareAgent (PROV-O) and the instance is co-typed
+  crmdig:D14_Software, so it can be named as the agent of a capture or processing
+  event (`wasAssociatedWith`) without being mistaken for a person or organization.'
+allOf:
+- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/schema.yaml
+- type: object
+  required:
+  - name
+  - agentType
+  - crmdigType
+  properties:
+    agentType:
+      const: prov:SoftwareAgent
+      description: Fixed PROV-O class. Written as a compact IRI because the inherited
+        `agentType` term expands its value as an IRI, so a bare `SoftwareAgent` would
+        resolve relative to the document instead of to prov:SoftwareAgent.
+    crmdigType:
+      const: crmdig:D14_Software
+      description: Fixed CRMdig co-type (D14 Software). Maps via context directly
+        to rdf:type.
+      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      x-jsonld-type: '@id'
+    version:
+      type: string
+      description: Software version used, e.g. "2.1.1" (owl:versionInfo).
+      x-jsonld-id: http://www.w3.org/2002/07/owl#versionInfo
+    seeAlso:
+      type: string
+      format: uri
+      description: Web page, Wikidata item or software-registry entry describing the
+        software (rdfs:seeAlso).
+      x-jsonld-id: http://www.w3.org/2000/01/rdf-schema#seeAlso
+      x-jsonld-type: '@id'
+x-jsonld-prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  owl: http://www.w3.org/2002/07/owl#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  crmdig: http://www.cidoc-crm.org/extensions/crmdig/
+x-bblocks-metadata:
+  itemIdentifier: ogc.heritage.software-agent
+  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2026-12-09'

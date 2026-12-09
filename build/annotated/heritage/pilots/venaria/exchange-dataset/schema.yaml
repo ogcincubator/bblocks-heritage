@@ -1,0 +1,1232 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Venaria pilot exchange dataset
+description: 'Partner-aligned exchange structure for the POLITO Venaria pilot extract:
+  current and historical spaces, archival photograph/document metadata, selected HBIM
+  elements with IFC representations, managed heritage objects, classification terms,
+  typed relationships and source provenance. Derived from the partner''s own JSON
+  Schema; carries no semantics. Graph-wide key uniqueness and reference resolution
+  are not expressible in JSON Schema.'
+type: object
+$defs:
+  source_pointer:
+    type: object
+    properties:
+      source_id:
+        enum:
+        - FORMAL
+        - HMD
+        - INDEX
+        - SPEC
+        - BRIDGE
+        - APPROVAL
+        - MEMBER
+        - PHOTO
+        - LEGACY_STATE
+        - SCHEDULE
+        - OBS
+        - LEGACY
+        - BOUND
+        - MODEL
+        - IFC
+        - RESEARCH
+        - DAILY
+      selector:
+        type: string
+        minLength: 1
+    required:
+    - source_id
+    - selector
+    additionalProperties: false
+  space_name:
+    type: object
+    properties:
+      value:
+        type: string
+        minLength: 1
+      language:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      name_kind:
+        type: string
+        minLength: 1
+      source_label:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+    required:
+    - value
+    - language
+    - name_kind
+    - source_label
+    additionalProperties: false
+  schedule_cell:
+    type: object
+    properties:
+      source_field:
+        type: string
+        minLength: 1
+      value:
+        type: string
+      unit:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      unit_status:
+        const: NOT_SUPPLIED
+    required:
+    - source_field
+    - value
+    - unit
+    - unit_status
+    additionalProperties: false
+  ifc_property:
+    type: object
+    properties:
+      property_set:
+        type: string
+        minLength: 1
+      name:
+        type: string
+        minLength: 1
+      ifc_value_type:
+        type: string
+        minLength: 1
+      value:
+        type:
+        - number
+        - boolean
+      source_lexical_value:
+        type: string
+        minLength: 1
+      unit:
+        enum:
+        - mm
+        - '1'
+        - null
+      relation_step:
+        type: string
+        minLength: 1
+      property_set_step:
+        type: string
+        minLength: 1
+      property_step:
+        type: string
+        minLength: 1
+      unit_step:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+    required:
+    - property_set
+    - name
+    - ifc_value_type
+    - value
+    - source_lexical_value
+    - unit
+    - relation_step
+    - property_set_step
+    - property_step
+    - unit_step
+    additionalProperties: false
+    allOf:
+    - if:
+        properties:
+          ifc_value_type:
+            const: IFCBOOLEAN
+      then:
+        properties:
+          value:
+            type: boolean
+          unit:
+            const: null
+    - if:
+        properties:
+          ifc_value_type:
+            const: IFCCOUNTMEASURE
+      then:
+        properties:
+          value:
+            type: integer
+          unit:
+            const: '1'
+    - if:
+        properties:
+          ifc_value_type:
+            const: IFCPOSITIVELENGTHMEASURE
+      then:
+        properties:
+          value:
+            type: number
+          unit:
+            const: mm
+    - if:
+        properties:
+          ifc_value_type:
+            const: IFCLENGTHMEASURE
+      then:
+        properties:
+          value:
+            type: number
+          unit:
+            const: mm
+  spaces:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^spaces:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      spatial_entity_id:
+        type: string
+        minLength: 1
+      formal_code:
+        type: string
+        minLength: 1
+      building_code:
+        type: string
+        minLength: 1
+      source_code:
+        type: string
+        minLength: 1
+      project_level:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      source_status:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      names:
+        type: array
+        items:
+          $ref: '#/$defs/space_name'
+    required:
+    - id
+    - sources
+    - spatial_entity_id
+    - formal_code
+    - building_code
+    - source_code
+    - project_level
+    - source_status
+    - names
+    additionalProperties: false
+  historical_spaces:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^historical_spaces:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      historical_spec_id:
+        type: string
+        minLength: 1
+      source_room_code:
+        type: string
+        minLength: 1
+      name_it:
+        type: string
+        minLength: 1
+      building_or_sector:
+        type: string
+        minLength: 1
+      level_it:
+        type: string
+        minLength: 1
+      identity_status:
+        type: string
+        minLength: 1
+    required:
+    - id
+    - sources
+    - historical_spec_id
+    - source_room_code
+    - name_it
+    - building_or_sector
+    - level_it
+    - identity_status
+    additionalProperties: false
+  historical_room_mappings:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^historical_room_mappings:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      review_link_id:
+        type: string
+        minLength: 1
+      historical_space_id:
+        type: string
+        minLength: 1
+      current_space_id:
+        type: string
+        minLength: 1
+      proposed_relation:
+        type: string
+        minLength: 1
+      cardinality:
+        type: string
+        minLength: 1
+      physical_change_event:
+        type: string
+        minLength: 1
+      source_status:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      approved:
+        const: false
+      decision:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+    required:
+    - id
+    - sources
+    - review_link_id
+    - historical_space_id
+    - current_space_id
+    - proposed_relation
+    - cardinality
+    - physical_change_event
+    - source_status
+    - approved
+    - decision
+    additionalProperties: false
+  photographs:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^photographs:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      inventory_id:
+        type: string
+        minLength: 1
+      file_extension:
+        type: string
+        minLength: 1
+      source_reference_ids:
+        type: string
+        minLength: 1
+      legacy_source_object_ids:
+        type: string
+        minLength: 1
+      evidence_type:
+        type: string
+        minLength: 1
+      archive_status:
+        type: string
+        minLength: 1
+      conflict_hold:
+        type: boolean
+      current_space_approved:
+        const: false
+    required:
+    - id
+    - sources
+    - inventory_id
+    - file_extension
+    - source_reference_ids
+    - legacy_source_object_ids
+    - evidence_type
+    - archive_status
+    - conflict_hold
+    - current_space_approved
+    additionalProperties: false
+  documents:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^documents:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      source_uid:
+        type: string
+        minLength: 1
+      original_record_id:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      record_kind:
+        type: string
+        minLength: 1
+      title:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      title_availability:
+        type: string
+        minLength: 1
+      source_status:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      spatial_approval:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+    required:
+    - id
+    - sources
+    - source_uid
+    - original_record_id
+    - record_kind
+    - title
+    - title_availability
+    - source_status
+    - spatial_approval
+    additionalProperties: false
+  documentary_claims:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^documentary_claims:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      claim_id:
+        type: string
+        minLength: 1
+      relation_kind:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      date_as_indexed:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      native_status:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      disposition:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+    required:
+    - id
+    - sources
+    - claim_id
+    - relation_kind
+    - date_as_indexed
+    - native_status
+    - disposition
+    additionalProperties: false
+  hbim_elements:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^hbim_elements:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      source_element_guid:
+        type: string
+        minLength: 1
+      schedule_row:
+        type: string
+        minLength: 1
+      source_model_id:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      source_edition_sha256:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+      native_revit_element_id:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      revit_unique_id:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      original_category:
+        type: string
+        minLength: 1
+      original_family_name:
+        type: string
+        minLength: 1
+      original_type_name:
+        type: string
+        minLength: 1
+      source_type_guid:
+        type: string
+        minLength: 1
+      legacy_object_reference:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      legacy_type_group_id:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      legacy_import_status:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      source_comparison:
+        type: string
+        minLength: 1
+      spatial_entity_id:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      spatial_mapping_status:
+        enum:
+        - NOT_MAPPED
+        - MAPPED
+      managed_object_uid:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      object_mapping_status:
+        enum:
+        - NOT_MAPPED
+        - MAPPED
+      hmd_id:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      classification_mapping_status:
+        enum:
+        - NOT_MAPPED
+        - MAPPED
+      hmd_candidate_ids:
+        type: array
+        items:
+          type: string
+          pattern: ^HMD-[0-9]{3}$
+        uniqueItems: true
+      properties:
+        type: array
+        items:
+          $ref: '#/$defs/schedule_cell'
+    required:
+    - id
+    - sources
+    - source_element_guid
+    - schedule_row
+    - source_model_id
+    - source_edition_sha256
+    - native_revit_element_id
+    - revit_unique_id
+    - original_category
+    - original_family_name
+    - original_type_name
+    - source_type_guid
+    - legacy_object_reference
+    - legacy_type_group_id
+    - legacy_import_status
+    - source_comparison
+    - spatial_entity_id
+    - spatial_mapping_status
+    - managed_object_uid
+    - object_mapping_status
+    - hmd_id
+    - classification_mapping_status
+    - hmd_candidate_ids
+    - properties
+    additionalProperties: false
+    allOf:
+    - if:
+        properties:
+          object_mapping_status:
+            const: NOT_MAPPED
+      then:
+        properties:
+          managed_object_uid:
+            type: 'null'
+      else:
+        properties:
+          managed_object_uid:
+            type: string
+            minLength: 1
+    - if:
+        properties:
+          spatial_mapping_status:
+            const: NOT_MAPPED
+      then:
+        properties:
+          spatial_entity_id:
+            type: 'null'
+      else:
+        properties:
+          spatial_entity_id:
+            type: string
+            minLength: 1
+    - if:
+        properties:
+          classification_mapping_status:
+            const: NOT_MAPPED
+      then:
+        properties:
+          hmd_id:
+            type: 'null'
+      else:
+        properties:
+          hmd_id:
+            type: string
+            minLength: 1
+  source_families:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^source_families:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      source_group_key:
+        type: string
+        minLength: 1
+      original_family_name:
+        type: string
+        minLength: 1
+      original_category:
+        type: string
+        minLength: 1
+      native_identity_status:
+        type: string
+        minLength: 1
+    required:
+    - id
+    - sources
+    - source_group_key
+    - original_family_name
+    - original_category
+    - native_identity_status
+    additionalProperties: false
+  source_types:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^source_types:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      type_ifc_guid:
+        type: string
+        minLength: 1
+      original_type_name:
+        type: string
+        minLength: 1
+      source_family_id:
+        type: string
+        minLength: 1
+      original_category:
+        type: string
+        minLength: 1
+      review_status:
+        type: string
+        minLength: 1
+    required:
+    - id
+    - sources
+    - type_ifc_guid
+    - original_type_name
+    - source_family_id
+    - original_category
+    - review_status
+    additionalProperties: false
+  digital_representations:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^digital_representations:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      model_identifier:
+        type: string
+        minLength: 1
+      model_sha256:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+      ifc_global_id:
+        type: string
+        minLength: 1
+      step_entity_id:
+        type: string
+        minLength: 1
+      ifc_class:
+        type: string
+        minLength: 1
+      ifc_tag:
+        type: string
+        minLength: 1
+      match_basis:
+        type: string
+        minLength: 1
+      registered_representation_uid:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      measured_properties:
+        type: array
+        items:
+          $ref: '#/$defs/ifc_property'
+    required:
+    - id
+    - sources
+    - model_identifier
+    - model_sha256
+    - ifc_global_id
+    - step_entity_id
+    - ifc_class
+    - ifc_tag
+    - match_basis
+    - registered_representation_uid
+    - measured_properties
+    additionalProperties: false
+  managed_objects:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^managed_objects:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      object_uid:
+        type: string
+        minLength: 1
+      readable_code:
+        type: string
+        minLength: 1
+      spatial_entity_id:
+        type: string
+        minLength: 1
+      building_code:
+        type: string
+        minLength: 1
+      side:
+        type: string
+        minLength: 1
+      hmd_id:
+        type: string
+        minLength: 1
+      carrier:
+        type: string
+        minLength: 1
+      source_status:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+    required:
+    - id
+    - sources
+    - object_uid
+    - readable_code
+    - spatial_entity_id
+    - building_code
+    - side
+    - hmd_id
+    - carrier
+    - source_status
+    additionalProperties: false
+  families:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^families:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      family_uid:
+        type: string
+        minLength: 1
+      source_name:
+        type: string
+        minLength: 1
+      building_code:
+        type: string
+        minLength: 1
+      side:
+        type: string
+        minLength: 1
+      hmd_id:
+        type: string
+        minLength: 1
+      role:
+        type: string
+        minLength: 1
+      source_status:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+    required:
+    - id
+    - sources
+    - family_uid
+    - source_name
+    - building_code
+    - side
+    - hmd_id
+    - role
+    - source_status
+    additionalProperties: false
+  types:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^types:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      type_uid:
+        type: string
+        minLength: 1
+      family_uid:
+        type: string
+        minLength: 1
+      source_name:
+        type: string
+        minLength: 1
+      role:
+        type: string
+        minLength: 1
+      source_status:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+    required:
+    - id
+    - sources
+    - type_uid
+    - family_uid
+    - source_name
+    - role
+    - source_status
+    additionalProperties: false
+  classifications:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^classifications:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      hmd_id:
+        type: string
+        minLength: 1
+      name_en:
+        type: string
+        minLength: 1
+      token:
+        type: string
+        minLength: 1
+      role:
+        type: string
+        minLength: 1
+      individual_approval:
+        type: string
+        minLength: 1
+      production_active:
+        type: string
+        minLength: 1
+    required:
+    - id
+    - sources
+    - hmd_id
+    - name_en
+    - token
+    - role
+    - individual_approval
+    - production_active
+    additionalProperties: false
+  relationships:
+    type: object
+    properties:
+      id:
+        type: string
+        pattern: ^relationships:.+
+      sources:
+        type: array
+        items:
+          $ref: '#/$defs/source_pointer'
+        minItems: 1
+        uniqueItems: true
+      subject_id:
+        type: string
+        minLength: 1
+      predicate:
+        type: string
+        minLength: 1
+      object_id:
+        type: string
+        minLength: 1
+      status:
+        type: string
+        minLength: 1
+      source_status:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+    required:
+    - id
+    - sources
+    - subject_id
+    - predicate
+    - object_id
+    - status
+    - source_status
+    additionalProperties: false
+    oneOf:
+    - properties:
+        predicate:
+          const: candidate_correspondence
+        subject_id:
+          pattern: '^historical_spaces:'
+        object_id:
+          pattern: '^spaces:'
+        status:
+          const: CANDIDATE
+    - properties:
+        predicate:
+          const: archived_under_historical_room
+        subject_id:
+          pattern: '^photographs:'
+        object_id:
+          pattern: '^historical_spaces:'
+        status:
+          const: ARCHIVAL_MEMBERSHIP
+    - properties:
+        predicate:
+          const: catalogued_in_historical_context
+        subject_id:
+          pattern: '^documents:'
+        object_id:
+          pattern: '^historical_spaces:'
+        status:
+          const: ARCHIVAL_CONTEXT
+    - properties:
+        predicate:
+          const: indexes_claim
+        subject_id:
+          pattern: '^documents:'
+        object_id:
+          pattern: '^documentary_claims:'
+        status:
+          const: SOURCE_INDEX
+    - properties:
+        predicate:
+          const: indexed_under_historical_room
+        subject_id:
+          pattern: '^documentary_claims:'
+        object_id:
+          pattern: '^historical_spaces:'
+        status:
+          const: ARCHIVAL_CONTEXT
+    - properties:
+        predicate:
+          const: registered_in_space
+        subject_id:
+          pattern: '^managed_objects:'
+        object_id:
+          pattern: '^spaces:'
+        status:
+          const: RESEARCH_DRAFT
+    - properties:
+        predicate:
+          const: registered_classification
+        subject_id:
+          pattern: '^families:'
+        object_id:
+          pattern: '^classifications:'
+        status:
+          const: RESEARCH_DRAFT
+    - properties:
+        predicate:
+          const: registered_classification
+        subject_id:
+          pattern: '^managed_objects:'
+        object_id:
+          pattern: '^classifications:'
+        status:
+          const: RESEARCH_DRAFT
+    - properties:
+        predicate:
+          const: type_of_registered_family
+        subject_id:
+          pattern: '^types:'
+        object_id:
+          pattern: '^families:'
+        status:
+          const: RESEARCH_DRAFT
+    - properties:
+        predicate:
+          const: type_in_source_family_group
+        subject_id:
+          pattern: '^source_types:'
+        object_id:
+          pattern: '^source_families:'
+        status:
+          const: EXPORT_GROUP
+    - properties:
+        predicate:
+          const: has_exported_type
+        subject_id:
+          pattern: '^hbim_elements:'
+        object_id:
+          pattern: '^source_types:'
+        status:
+          const: EXPORT_MEMBERSHIP
+    - properties:
+        predicate:
+          const: classification_review_hint
+        subject_id:
+          pattern: '^hbim_elements:'
+        object_id:
+          pattern: '^classifications:'
+        status:
+          const: CANDIDATE
+    - properties:
+        predicate:
+          const: corroborated_in_ifc_export
+        subject_id:
+          pattern: '^hbim_elements:'
+        object_id:
+          pattern: '^digital_representations:'
+        status:
+          const: EXACT_IDENTIFIER_MATCH
+  provenance:
+    type: object
+    properties:
+      id:
+        type: string
+        minLength: 1
+      title:
+        type:
+        - string
+        - 'null'
+        minLength: 1
+      version:
+        type: string
+        minLength: 1
+      sha256:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+    required:
+    - id
+    - title
+    - version
+    - sha256
+    additionalProperties: false
+properties:
+  dataset_id:
+    type: string
+    minLength: 1
+  version:
+    type: string
+    minLength: 1
+  date:
+    type: string
+    format: date
+  rights_status:
+    type: string
+    minLength: 1
+    description: Distribution status of the package, as declared by the data owner.
+  formal_commit:
+    type: string
+    pattern: ^[0-9a-f]{40}$
+  spaces:
+    type: array
+    items:
+      $ref: '#/$defs/spaces'
+    uniqueItems: true
+  historical_spaces:
+    type: array
+    items:
+      $ref: '#/$defs/historical_spaces'
+    uniqueItems: true
+  historical_room_mappings:
+    type: array
+    items:
+      $ref: '#/$defs/historical_room_mappings'
+    uniqueItems: true
+  photographs:
+    type: array
+    items:
+      $ref: '#/$defs/photographs'
+    uniqueItems: true
+  documents:
+    type: array
+    items:
+      $ref: '#/$defs/documents'
+    uniqueItems: true
+  documentary_claims:
+    type: array
+    items:
+      $ref: '#/$defs/documentary_claims'
+    uniqueItems: true
+  hbim_elements:
+    type: array
+    items:
+      $ref: '#/$defs/hbim_elements'
+    uniqueItems: true
+  source_families:
+    type: array
+    items:
+      $ref: '#/$defs/source_families'
+    uniqueItems: true
+  source_types:
+    type: array
+    items:
+      $ref: '#/$defs/source_types'
+    uniqueItems: true
+  digital_representations:
+    type: array
+    items:
+      $ref: '#/$defs/digital_representations'
+    uniqueItems: true
+  managed_objects:
+    type: array
+    items:
+      $ref: '#/$defs/managed_objects'
+    uniqueItems: true
+  families:
+    type: array
+    items:
+      $ref: '#/$defs/families'
+    uniqueItems: true
+  types:
+    type: array
+    items:
+      $ref: '#/$defs/types'
+    uniqueItems: true
+  classifications:
+    type: array
+    items:
+      $ref: '#/$defs/classifications'
+    uniqueItems: true
+  relationships:
+    type: array
+    items:
+      $ref: '#/$defs/relationships'
+    uniqueItems: true
+  provenance:
+    type: array
+    items:
+      $ref: '#/$defs/provenance'
+    uniqueItems: true
+required:
+- dataset_id
+- version
+- date
+- rights_status
+- formal_commit
+- spaces
+- historical_spaces
+- historical_room_mappings
+- photographs
+- documents
+- documentary_claims
+- hbim_elements
+- source_families
+- source_types
+- digital_representations
+- managed_objects
+- families
+- types
+- classifications
+- relationships
+- provenance
+additionalProperties: false
+x-bblocks-metadata:
+  itemIdentifier: ogc.heritage.pilots.venaria.exchange-dataset
+  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2026-12-09'

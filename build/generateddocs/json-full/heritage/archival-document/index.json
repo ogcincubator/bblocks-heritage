@@ -7,7 +7,7 @@
   "status": "under-development",
   "dateTimeAddition": "2026-06-25T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.3",
+  "version": "0.4",
   "sources": [
     {
       "title": "PDF/A (ISO 19005)",
@@ -16,6 +16,17 @@
     {
       "title": "LIDO",
       "link": "https://lido-schema.org/"
+    },
+    {
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    }
+  ],
+  "links": [
+    {
+      "title": "ECHOES project (ECCCH)",
+      "href": "https://www.echoes-eccch.eu/",
+      "rel": "related"
     }
   ],
   "tags": [
@@ -28,7 +39,7 @@
   "isProfileOf": [
     "ogc.heritage.digital-representation"
   ],
-  "dateOfLastChange": "2026-11-04",
+  "dateOfLastChange": "2026-12-09",
   "shaclShapes": {
     "ogc.heritage.digital-representation": [
       "https://ogcincubator.github.io/bblocks-heritage/_sources/digital-representation/shapes.shacl"
@@ -40,12 +51,13 @@
   "dependsOn": [
     "ogc.heritage.digital-representation"
   ],
+  "ldContext": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld",
   "schema": {
     "application/yaml": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/schema.yaml",
     "application/json": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/schema.json"
   },
   "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/archival-document/schema.yaml",
-  "ldContext": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld",
+  "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/archival-document/context.jsonld",
   "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/resolvedProperties.json",
   "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/archival-document/",
   "validationPassed": true,
@@ -60,20 +72,20 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/archival-document/examples/lido.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/archival-document/example_1_1.json",
-          "sizeBytes": 384,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record\",\n  \"identifier\": \"WHM-1923.45-LIDO\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/fishing-creel\",\n  \"mediaType\": \"text/xml\",\n  \"persistentIdentifier\": \"https://hdl.handle.net/10.1234/whm-1923.45\",\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC5_Digital_Representation\"\n}\n"
+          "sizeBytes": 441,
+          "code": "{\n  \"provType\": \"Entity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record\",\n  \"crmType\": \"crm:E31_Document\",\n  \"identifier\": \"WHM-1923.45-LIDO\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/fishing-creel\",\n  \"mediaType\": \"text/xml\",\n  \"persistentIdentifier\": \"https://hdl.handle.net/10.1234/whm-1923.45\",\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC5_Digital_Representation\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/archival-document/example_1_1.jsonld",
-          "sizeBytes": 506,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record\",\n  \"identifier\": \"WHM-1923.45-LIDO\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/fishing-creel\",\n  \"mediaType\": \"text/xml\",\n  \"persistentIdentifier\": \"https://hdl.handle.net/10.1234/whm-1923.45\",\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC5_Digital_Representation\"\n}"
+          "sizeBytes": 563,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld\",\n  \"provType\": \"Entity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record\",\n  \"crmType\": \"crm:E31_Document\",\n  \"identifier\": \"WHM-1923.45-LIDO\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/fishing-creel\",\n  \"mediaType\": \"text/xml\",\n  \"persistentIdentifier\": \"https://hdl.handle.net/10.1234/whm-1923.45\",\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC5_Digital_Representation\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/archival-document/example_1_1.ttl",
-          "sizeBytes": 576,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n\n<https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record> a hdto:HC5_Digital_Representation,\n        crmdig:D9_Data_Object ;\n    dct:format \"text/xml\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/object/fishing-creel> ;\n    crm:P1_is_identified_by \"WHM-1923.45-LIDO\",\n        \"https://hdl.handle.net/10.1234/whm-1923.45\" .\n\n"
+          "sizeBytes": 668,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/digital/fishing-creel-lido-record> a hdto:HC5_Digital_Representation,\n        crm:E31_Document,\n        crmdig:D9_Data_Object,\n        prov:Entity ;\n    dct:format \"text/xml\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/object/fishing-creel> ;\n    crm:P1_is_identified_by \"WHM-1923.45-LIDO\",\n        \"https://hdl.handle.net/10.1234/whm-1923.45\" .\n\n"
         }
       ]
     },
@@ -85,25 +97,25 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/archival-document/examples/malta-cad-plan.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/archival-document/example_2_1.json",
-          "sizeBytes": 590,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan\",\n  \"identifier\": \"MT-CAD-GFP-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/site/villa-portelli\",\n  \"mediaType\": \"application/dwg\",\n  \"persistentIdentifier\": \"https://hdl.handle.net/10.9999/mt-cad-gfp-001\",\n  \"url\": \"https://heritalise-eccch.eu/resource/files/villa-portelli-ground-floor.dwg\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/heritage-malta-conservation\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC5_Digital_Representation\"\n}\n"
+          "sizeBytes": 647,
+          "code": "{\n  \"provType\": \"Entity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan\",\n  \"crmType\": \"crm:E31_Document\",\n  \"identifier\": \"MT-CAD-GFP-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/site/villa-portelli\",\n  \"mediaType\": \"application/dwg\",\n  \"persistentIdentifier\": \"https://hdl.handle.net/10.9999/mt-cad-gfp-001\",\n  \"url\": \"https://heritalise-eccch.eu/resource/files/villa-portelli-ground-floor.dwg\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/heritage-malta-conservation\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC5_Digital_Representation\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/archival-document/example_2_1.jsonld",
-          "sizeBytes": 712,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan\",\n  \"identifier\": \"MT-CAD-GFP-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/site/villa-portelli\",\n  \"mediaType\": \"application/dwg\",\n  \"persistentIdentifier\": \"https://hdl.handle.net/10.9999/mt-cad-gfp-001\",\n  \"url\": \"https://heritalise-eccch.eu/resource/files/villa-portelli-ground-floor.dwg\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/heritage-malta-conservation\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC5_Digital_Representation\"\n}"
+          "sizeBytes": 769,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld\",\n  \"provType\": \"Entity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan\",\n  \"crmType\": \"crm:E31_Document\",\n  \"identifier\": \"MT-CAD-GFP-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/site/villa-portelli\",\n  \"mediaType\": \"application/dwg\",\n  \"persistentIdentifier\": \"https://hdl.handle.net/10.9999/mt-cad-gfp-001\",\n  \"url\": \"https://heritalise-eccch.eu/resource/files/villa-portelli-ground-floor.dwg\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/heritage-malta-conservation\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC5_Digital_Representation\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/archival-document/example_2_1.ttl",
-          "sizeBytes": 878,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan> a hdto:HC5_Digital_Representation,\n        crmdig:D9_Data_Object ;\n    dct:format \"application/dwg\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/site/villa-portelli> ;\n    crm:P1_is_identified_by \"MT-CAD-GFP-001\",\n        \"https://hdl.handle.net/10.9999/mt-cad-gfp-001\" ;\n    dcat:accessURL <https://heritalise-eccch.eu/resource/files/villa-portelli-ground-floor.dwg> ;\n    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/heritage-malta-conservation> .\n\n"
+          "sizeBytes": 925,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan> a hdto:HC5_Digital_Representation,\n        crm:E31_Document,\n        crmdig:D9_Data_Object,\n        prov:Entity ;\n    dct:format \"application/dwg\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/site/villa-portelli> ;\n    crm:P1_is_identified_by \"MT-CAD-GFP-001\",\n        \"https://hdl.handle.net/10.9999/mt-cad-gfp-001\" ;\n    dcat:accessURL <https://heritalise-eccch.eu/resource/files/villa-portelli-ground-floor.dwg> ;\n    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/heritage-malta-conservation> .\n\n"
         }
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Archival Document\ndescription: \"A `digital-representation` constrained to archival document formats\n  \\u2014 PDF/A or LIDO/XML \\u2014 with\\na mandatory persistent identifier, for long-term\n  archival reference (D8.2 profile C).\\n\"\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml\n- type: object\n  required:\n  - mediaType\n  - persistentIdentifier\n  properties:\n    hdtoType:\n      const: hdto:HC5_Digital_Representation\n      description: \"Pins the inherited hdtoType (from digital-representation, otherwise\n        an enum of HC5/HC7/HC8) to plain HC5 \\u2014 a digitised archival document\n        has no more specific HC5-family class in D7.1.\"\n    mediaType:\n      type: string\n      enum:\n      - application/pdf\n      - text/xml\n      - application/dwg\n      - image/vnd.dxf\n      description: '`application/pdf` for a PDF/A document (ISO 19005), `text/xml`\n        for a LIDO/XML record, `application/dwg` for an AutoCAD DWG architectural\n        drawing, or `image/vnd.dxf` for a DXF drawing exchange file.'\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.archival-document\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.3'\n  dateOfLastChange: '2026-11-04'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Archival Document\ndescription: \"A `digital-representation` constrained to archival document formats\n  \\u2014 PDF/A or LIDO/XML \\u2014 with\\na mandatory persistent identifier, for long-term\n  archival reference (D8.2 profile C).\\n\"\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml\n- type: object\n  required:\n  - isAbout\n  - mediaType\n  - persistentIdentifier\n  - crmType\n  properties:\n    crmType:\n      const: crm:E31_Document\n      description: Fixed CIDOC-CRM co-type (E31 Document), mapped to rdf:type. D7.1\n        directs digital documents to E31 (HC5 documents are documents in the sense\n        of E31).\n      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type\n      x-jsonld-type: '@id'\n    hdtoType:\n      const: hdto:HC5_Digital_Representation\n      description: \"Pins the inherited hdtoType (from digital-representation, otherwise\n        an enum of HC5/HC7/HC8) to plain HC5 \\u2014 a digitised archival document\n        has no more specific HC5-family class in D7.1.\"\n    mediaType:\n      type: string\n      enum:\n      - application/pdf\n      - text/xml\n      - application/dwg\n      - image/vnd.dxf\n      description: '`application/pdf` for a PDF/A document (ISO 19005), `text/xml`\n        for a LIDO/XML record, `application/dwg` for an AutoCAD DWG architectural\n        drawing, or `image/vnd.dxf` for a DXF drawing exchange file.'\nx-jsonld-prefixes:\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  crm: http://www.cidoc-crm.org/cidoc-crm/\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.archival-document\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.4'\n  dateOfLastChange: '2026-12-09'\n",
   "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
   "gitPath": "_sources/archival-document"
 }

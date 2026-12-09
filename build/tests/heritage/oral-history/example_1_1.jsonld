@@ -1,5 +1,6 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/context.jsonld",
+  "provType": "Entity",
   "id": "https://data.heritagemalta.org/oral-history/villap-oh-2023-004",
   "type": "OralHistory",
   "title": "Wartime memories of Villa Portelli \u2014 Interview with Maria Camilleri",

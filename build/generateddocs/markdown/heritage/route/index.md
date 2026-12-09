@@ -1,7 +1,7 @@
 
 # Heritage Route (Schema)
 
-`ogc.heritage.route` *v0.1*
+`ogc.heritage.route` *v0.4*
 
 A road, visitor path, internal track or circulation route within or between heritage zones, typed as CIDOC-CRM E26 Physical Feature. Profiles 'place', inheriting JSON-FG geometry and core CRM place attributes, and adding route type, surface, width, accessibility and permitted-use fields.
 
@@ -12,9 +12,10 @@ A road, visitor path, internal track or circulation route within or between heri
 # Heritage Route
 
 A road, visitor path, internal track or circulation route within or between heritage zones,
-typed as **CIDOC-CRM E26 Physical Feature** — a subclass of E53 Place that represents a
-spatially bounded physical feature of the landscape or built environment rather than a
-manufactured object. Routes are used for access management, visitor navigation, traffic
+typed as **CIDOC-CRM E26 Physical Feature** — a subclass of E18 Physical Thing that represents a
+physical feature attached in an integral way to the landscape or built environment rather than a
+manufactured object. The required `properties.crmType` (fixed `crm:E26_Physical_Feature`) maps to
+`rdf:type`, since the JSON-FG `type` is the literal `"Feature"`. Routes are used for access management, visitor navigation, traffic
 analysis and infrastructure documentation at heritage sites.
 
 This block profiles `ogc.heritage.place`, inheriting JSON-FG geometry encoding, coordinate
@@ -48,7 +49,7 @@ on the link properties.
 
 ## Design notes
 
-- E26 Physical Feature is a superclass of E25 Man-Made Feature and E27 Site in CIDOC-CRM.
+- E26 Physical Feature is a superclass of E25 Human-Made Feature and E27 Site in CIDOC-CRM.
   Using E26 directly is appropriate for a route, which may span built and natural surfaces
   and is not itself a manufactured artefact or a designated site.
 - Geometry is inherited as a mandatory JSON-FG `geometry` field (centreline as LineString
@@ -93,6 +94,7 @@ A gravel visitor path through the gardens of the Reggia di Venaria Reale, classi
   "properties": {
     "identifier": "RV-ROUTE-001",
     "name": "Viale centrale dei Giardini",
+    "crmType": "crm:E26_Physical_Feature",
     "routeType": "http://vocab.getty.edu/aat/300178825",
     "surface": "gravel",
     "width": 4.5,
@@ -134,6 +136,7 @@ A gravel visitor path through the gardens of the Reggia di Venaria Reale, classi
   "properties": {
     "identifier": "RV-ROUTE-001",
     "name": "Viale centrale dei Giardini",
+    "crmType": "crm:E26_Physical_Feature",
     "routeType": "http://vocab.getty.edu/aat/300178825",
     "surface": "gravel",
     "width": 4.5,
@@ -147,15 +150,21 @@ A gravel visitor path through the gardens of the Reggia di Venaria Reale, classi
 #### ttl
 ```ttl
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/route/venaria-main-path> a geojson:Feature ;
+<https://heritalise-eccch.eu/resource/route/venaria-main-path> a crm:E26_Physical_Feature,
+        geojson:Feature ;
+    rdfs:label "Viale centrale dei Giardini" ;
+    dct:accessRights "pedestrian only" ;
+    dct:extent 4.5e+00 ;
+    dct:medium "gravel" ;
     crm:P1_is_identified_by "RV-ROUTE-001" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300178825> ;
     crm:P44_has_condition "partially accessible" ;
-    crm:P87_is_identified_by "Viale centrale dei Giardini" ;
     crm:P89_falls_within <https://heritalise-eccch.eu/resource/site/reggia-di-venaria> ;
     geojson:geometry [ a geojson:LineString ;
             geojson:coordinates ( ( 7.619e+00 4.5132e+01 ) ( 7.623e+00 4.5135e+01 ) ( 7.628e+00 4.5137e+01 ) ( 7.633e+00 4.5138e+01 ) ) ] .
@@ -182,6 +191,7 @@ A stone-paved garden trail at Villa Portelli (Malta pilot), classified as a heri
   "properties": {
     "identifier": "MT-ROUTE-001",
     "name": "Villa Portelli Garden Trail",
+    "crmType": "crm:E26_Physical_Feature",
     "routeType": "http://vocab.getty.edu/aat/300006958",
     "surface": "stone paving",
     "accessibilityRating": "fully accessible",
@@ -218,6 +228,7 @@ A stone-paved garden trail at Villa Portelli (Malta pilot), classified as a heri
   "properties": {
     "identifier": "MT-ROUTE-001",
     "name": "Villa Portelli Garden Trail",
+    "crmType": "crm:E26_Physical_Feature",
     "routeType": "http://vocab.getty.edu/aat/300006958",
     "surface": "stone paving",
     "accessibilityRating": "fully accessible",
@@ -230,15 +241,20 @@ A stone-paved garden trail at Villa Portelli (Malta pilot), classified as a heri
 #### ttl
 ```ttl
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/route/malta-garden-trail> a geojson:Feature ;
+<https://heritalise-eccch.eu/resource/route/malta-garden-trail> a crm:E26_Physical_Feature,
+        geojson:Feature ;
+    rdfs:label "Villa Portelli Garden Trail" ;
+    dct:accessRights "pedestrian only" ;
+    dct:medium "stone paving" ;
     crm:P1_is_identified_by "MT-ROUTE-001" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300006958> ;
     crm:P44_has_condition "fully accessible" ;
-    crm:P87_is_identified_by "Villa Portelli Garden Trail" ;
     crm:P89_falls_within <https://heritalise-eccch.eu/resource/site/villa-portelli> ;
     geojson:geometry [ a geojson:LineString ;
             geojson:coordinates ( ( 1.44421e+01 3.59023e+01 ) ( 1.44425e+01 3.59027e+01 ) ( 1.4443e+01 3.59031e+01 ) ) ] .
@@ -254,7 +270,7 @@ title: Heritage Route
 description: 'A road, visitor path, internal track or circulation route within or
   between heritage zones,
 
-  typed as CIDOC-CRM E26 Physical Feature (a subclass of E53 Place). Profiles
+  typed as CIDOC-CRM E26 Physical Feature (a subclass of E18 Physical Thing). Profiles
 
   ogc.heritage.place, inheriting JSON-FG geometry and core CIDOC-CRM place attributes,
 
@@ -274,6 +290,14 @@ allOf:
     properties:
       type: object
       properties:
+        crmType:
+          type: string
+          const: crm:E26_Physical_Feature
+          description: Fixed CIDOC-CRM class (E26 Physical Feature). Maps via context
+            directly to rdf:type, because the JSON-FG envelope fixes `type` to the
+            literal "Feature" and so emits no CRM class of its own.
+          x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+          x-jsonld-type: '@id'
         routeType:
           type: string
           format: uri
@@ -286,10 +310,12 @@ allOf:
           type: string
           description: Surface material or condition description (e.g. "gravel", "cobblestone",
             "tarmac", "unpaved"). Informational; no controlled vocabulary required.
+          x-jsonld-id: http://purl.org/dc/terms/medium
         width:
           type: number
           minimum: 0
           description: Approximate path or road width in metres.
+          x-jsonld-id: http://purl.org/dc/terms/extent
         accessibilityRating:
           type: string
           description: Accessibility classification for visitors with reduced mobility
@@ -300,6 +326,7 @@ allOf:
           type: string
           description: Permitted use categories for this route (e.g. "pedestrian only",
             "vehicles permitted", "service access only"). Informational.
+          x-jsonld-id: http://purl.org/dc/terms/accessRights
         parentSite:
           type: string
           format: uri
@@ -309,13 +336,16 @@ allOf:
           x-jsonld-type: '@id'
       required:
       - routeType
+      - crmType
 x-jsonld-prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   crm: http://www.cidoc-crm.org/cidoc-crm/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.route
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -415,11 +445,18 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "routeType": {
       "@id": "crm:P2_has_type",
       "@type": "@id"
     },
+    "surface": "dct:medium",
+    "width": "dct:extent",
     "accessibilityRating": "crm:P44_has_condition",
+    "permittedUse": "dct:accessRights",
     "parentSite": {
       "@id": "crm:P89_falls_within",
       "@type": "@id"
@@ -432,8 +469,9 @@ Links to the schema:
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "identifier": "crm:P1_is_identified_by",
-    "name": "crm:P87_is_identified_by",
+    "name": "rdfs:label",
     "placeType": {
       "@id": "crm:P2_has_type",
       "@type": "@id"
@@ -457,7 +495,6 @@ You can find the full JSON-LD context here:
 ## Sources
 
 * [CIDOC-CRM E26 Physical Feature](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E26)
-* [HERITALISE D8.2 CRRS-017](https://heritalise-eccch.eu/)
 
 # For developers
 

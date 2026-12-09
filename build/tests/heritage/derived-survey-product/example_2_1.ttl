@@ -7,7 +7,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 <https://heritalise-eccch.eu/resource/product/villa-portelli-deviation-map-2025> a hdto:HC5_Digital_Representation,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:description "Roof surface excluded (access restrictions). Balcony undersides have partial occlusion." ;
     dct:format "image/tiff" ;
     dct:title "Facade Deviation Map — Villa Portelli exterior (derived from UAV survey 2025)" ;

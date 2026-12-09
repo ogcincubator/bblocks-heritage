@@ -32,9 +32,15 @@
     "identifier": "MT-SITE-GARDEN-01",
     "name": "Villa Portelli Garden",
     "siteType": "http://vocab.getty.edu/aat/300008012",
-    "designation": "Grade 1 Scheduled Monument (Malta)",
+    "designation": [
+      {
+        "reference": "Grade 1 Scheduled Monument",
+        "authority": "Superintendence of Cultural Heritage, Malta"
+      }
+    ],
     "responsibleOrganisation": "Heritage Malta",
     "rights": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "crmType": "crm:E27_Site",
     "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
   }
 }

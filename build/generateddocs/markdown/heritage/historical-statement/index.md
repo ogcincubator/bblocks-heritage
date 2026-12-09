@@ -31,8 +31,8 @@ OA `oa:hasBody` / `oa:SpecificResource` pattern.
 | `describedObject` | `crm:P140_assigned_attribute_to` | URI of the heritage entity described |
 | `sourceRecord` | `crm:P16_used_specific_object` | URI → source-carrier or digital-surrogate |
 | `evidenceLocator` | `oa:hasBody` | W3C OA SpecificResource; `@type: @json` |
-| `reviewer` | `prov:wasAttributedTo` | URI of the person/org who extracted the statement |
-| `confidence` | `crm:P3_has_note` | Qualitative confidence label |
+| `reviewer` | `prov:wasAttributedTo` | URI of the person/org who extracted the statement (optional: unreviewed statements have none) |
+| `confidence` | `crm:P3_has_note` | Qualitative confidence label; `unconfirmed` when not yet assessed |
 | `datePeriod` | `crm:P4_has_time-span` | Period the statement pertains to |
 
 ## Inner `statement` sub-object (E33 Linguistic Object)
@@ -248,7 +248,6 @@ required:
 - type
 - statementType
 - sourceRecord
-- reviewer
 - confidence
 properties:
   id:
@@ -340,14 +339,16 @@ properties:
   reviewer:
     type: string
     format: uri
-    description: URI of the person or organisation who extracted and reviewed this
-      statement (prov:wasAttributedTo). Required.
+    description: 'URI of the person or organisation who extracted and reviewed this
+      statement (prov:wasAttributedTo). Optional: absent for statements that have
+      not been reviewed yet.'
     x-jsonld-id: http://www.w3.org/ns/prov#wasAttributedTo
     x-jsonld-type: '@id'
   confidence:
     type: string
-    description: Qualitative confidence level assigned by the reviewer, e.g. "certain",
-      "probable", "possible", "speculative". Required.
+    description: 'Qualitative confidence level assigned by the reviewer, e.g. "certain",
+      "probable", "possible", "speculative". Required: use "unconfirmed" when no reviewer
+      has assessed the statement yet.'
     x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P3_has_note
   datePeriod:
     type: string
@@ -364,7 +365,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.heritage.historical-statement
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -422,7 +423,6 @@ You can find the full JSON-LD context here:
 * [CIDOC-CRM E33 Linguistic Object](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E33)
 * [W3C Web Annotation Data Model](https://www.w3.org/TR/annotation-model/)
 * [PROV-O: The PROV Ontology](https://www.w3.org/TR/prov-o/)
-* [HERITALISE D8.2 CRRS-014 (Extracted Historical Statement)](https://heritalise-eccch.eu/)
 
 # For developers
 

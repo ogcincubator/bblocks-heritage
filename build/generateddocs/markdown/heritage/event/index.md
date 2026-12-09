@@ -1,7 +1,7 @@
 
 # Heritage Event (Schema)
 
-`ogc.heritage.event` *v0.3*
+`ogc.heritage.event` *v0.4*
 
 An event in the history of a heritage object — production, restoration, modification, acquisition — modelled as a CIDOC-CRM E5 Event (generalising E12 Production and E11 Modification) and profiling the PROV-O Activity.
 
@@ -54,7 +54,9 @@ A 2024 restoration of the Great Gallery ceiling painting, with a time-span, the 
 #### json
 ```json
 {
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/restoration-2024",
+  "crmType": "crm:E5_Event",
   "identifier": "RV-INT-2024-03",
   "eventType": "http://vocab.getty.edu/aat/300053683",
   "startedAtTime": "2024-03-04T00:00:00Z",
@@ -74,7 +76,9 @@ A 2024 restoration of the Great Gallery ceiling painting, with a time-span, the 
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld",
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/restoration-2024",
+  "crmType": "crm:E5_Event",
   "identifier": "RV-INT-2024-03",
   "eventType": "http://vocab.getty.edu/aat/300053683",
   "startedAtTime": "2024-03-04T00:00:00Z",
@@ -95,7 +99,9 @@ A 2024 restoration of the Great Gallery ceiling painting, with a time-span, the 
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/event/restoration-2024> crm:P1_is_identified_by "RV-INT-2024-03" ;
+<https://heritalise-eccch.eu/resource/event/restoration-2024> a crm:E5_Event,
+        prov:Activity ;
+    crm:P1_is_identified_by "RV-INT-2024-03" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300053683> ;
     prov:atLocation <https://heritalise-eccch.eu/resource/place/great-gallery> ;
     prov:endedAtTime "2024-06-21T00:00:00+00:00"^^xsd:dateTime ;
@@ -112,7 +118,9 @@ Only `identifier` is required at this level — older archive records (UC-V-3) m
 #### json
 ```json
 {
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy",
+  "crmType": "crm:E5_Event",
   "identifier": "RV-INT-1987-LEGACY"
 }
 
@@ -122,7 +130,9 @@ Only `identifier` is required at this level — older archive records (UC-V-3) m
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld",
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy",
+  "crmType": "crm:E5_Event",
   "identifier": "RV-INT-1987-LEGACY"
 }
 ```
@@ -130,8 +140,11 @@ Only `identifier` is required at this level — older archive records (UC-V-3) m
 #### ttl
 ```ttl
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 
-<https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy> crm:P1_is_identified_by "RV-INT-1987-LEGACY" .
+<https://heritalise-eccch.eu/resource/event/rv-int-1987-legacy> a crm:E5_Event,
+        prov:Activity ;
+    crm:P1_is_identified_by "RV-INT-1987-LEGACY" .
 
 
 ```
@@ -142,7 +155,9 @@ The 1820 foundation of the Villa Portelli estate, typed as a ceremony/foundation
 #### json
 ```json
 {
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820",
+  "crmType": "crm:E5_Event",
   "identifier": "MT-EVT-1820-FOUND",
   "eventType": "http://vocab.getty.edu/aat/300069748",
   "startedAtTime": "1820-01-01T00:00:00Z",
@@ -159,7 +174,9 @@ The 1820 foundation of the Villa Portelli estate, typed as a ceremony/foundation
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld",
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820",
+  "crmType": "crm:E5_Event",
   "identifier": "MT-EVT-1820-FOUND",
   "eventType": "http://vocab.getty.edu/aat/300069748",
   "startedAtTime": "1820-01-01T00:00:00Z",
@@ -177,7 +194,9 @@ The 1820 foundation of the Villa Portelli estate, typed as a ceremony/foundation
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820> crm:P1_is_identified_by "MT-EVT-1820-FOUND" ;
+<https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820> a crm:E5_Event,
+        prov:Activity ;
+    crm:P1_is_identified_by "MT-EVT-1820-FOUND" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300069748> ;
     prov:atLocation <https://heritalise-eccch.eu/resource/site/villa-portelli> ;
     prov:startedAtTime "1820-01-01T00:00:00+00:00"^^xsd:dateTime ;
@@ -192,7 +211,9 @@ A digital-twin-maintenance session over the Great Gallery painting, with `eventT
 #### json
 ```json
 {
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026",
+  "crmType": "crm:E5_Event",
   "identifier": "HDT-MAINT-2026-01",
   "eventType": "http://isl.ics.forth.gr/ontology/echoes/HC11_Digital_Twin_Maintenance",
   "startedAtTime": "2026-09-01T00:00:00Z",
@@ -212,7 +233,9 @@ A digital-twin-maintenance session over the Great Gallery painting, with `eventT
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld",
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026",
+  "crmType": "crm:E5_Event",
   "identifier": "HDT-MAINT-2026-01",
   "eventType": "http://isl.ics.forth.gr/ontology/echoes/HC11_Digital_Twin_Maintenance",
   "startedAtTime": "2026-09-01T00:00:00Z",
@@ -234,7 +257,9 @@ A digital-twin-maintenance session over the Great Gallery painting, with `eventT
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026> a hdto:HC11_Digital_Twin_Maintenance ;
+<https://heritalise-eccch.eu/resource/event/hdt-maintenance-great-gallery-painting-014-2026> a hdto:HC11_Digital_Twin_Maintenance,
+        crm:E5_Event,
+        prov:Activity ;
     crm:P1_is_identified_by "HDT-MAINT-2026-01" ;
     crm:P2_has_type hdto:HC11_Digital_Twin_Maintenance ;
     prov:endedAtTime "2026-09-16T00:00:00+00:00"^^xsd:dateTime ;
@@ -262,7 +287,14 @@ allOf:
 - type: object
   required:
   - id
+  - crmType
   properties:
+    crmType:
+      const: crm:E5_Event
+      description: Fixed CIDOC-CRM class (E5 Event), mapped via context to rdf:type
+        alongside the PROV-O class the inherited `provType` emits.
+      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      x-jsonld-type: '@id'
     identifier:
       type: string
       description: A local identifier for this event (CIDOC-CRM P1_is_identified_by).
@@ -324,8 +356,8 @@ x-jsonld-prefixes:
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.event
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -342,7 +374,28 @@ Links to the schema:
   "@context": {
     "wasInfluencedBy": {
       "@context": {
-        "links": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
+      "@id": "prov:wasInfluencedBy",
+      "@type": "@id"
+    },
+    "qualifiedInfluence": {
+      "@context": {
+        "influencer": {
           "@context": {
             "href": {
               "@type": "@id",
@@ -360,17 +413,12 @@ Links to the schema:
             "title": "rdfs:label",
             "length": "dct:extent"
           },
-          "@id": "rdfs:seeAlso"
-        }
-      },
-      "@id": "prov:wasInfluencedBy",
-      "@type": "@id"
-    },
-    "qualifiedInfluence": {
-      "@context": {
-        "influencer": {
+          "@id": "prov:influencer",
+          "@type": "@id"
+        },
+        "entity": {
           "@context": {
-            "links": {
+            "wasAttributedTo": {
               "@context": {
                 "href": {
                   "@type": "@id",
@@ -388,14 +436,9 @@ Links to the schema:
                 "title": "rdfs:label",
                 "length": "dct:extent"
               },
-              "@id": "rdfs:seeAlso"
-            }
-          },
-          "@id": "prov:influencer",
-          "@type": "@id"
-        },
-        "entity": {
-          "@context": {
+              "@id": "prov:wasAttributedTo",
+              "@type": "@id"
+            },
             "links": {
               "@context": {
                 "href": {
@@ -419,6 +462,27 @@ Links to the schema:
           },
           "@id": "prov:entity",
           "@type": "@id"
+        },
+        "agent": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
         }
       },
       "@id": "prov:qualifiedInfluence",
@@ -426,7 +490,11 @@ Links to the schema:
     },
     "id": "@id",
     "provType": "@type",
-    "activityType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "name": "rdfs:label",
     "startedAtTime": {
       "@id": "prov:startedAtTime",
       "@type": "xsd:dateTime"
@@ -436,6 +504,23 @@ Links to the schema:
       "@type": "xsd:dateTime"
     },
     "wasAssociatedWith": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasAssociatedWith",
       "@type": "@id"
     },
@@ -445,6 +530,27 @@ Links to the schema:
     },
     "used": {
       "@context": {
+        "wasAttributedTo": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:wasAttributedTo",
+          "@type": "@id"
+        },
         "links": {
           "@context": {
             "href": {
@@ -471,6 +577,27 @@ Links to the schema:
     },
     "wasStartedBy": {
       "@context": {
+        "wasAttributedTo": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:wasAttributedTo",
+          "@type": "@id"
+        },
         "links": {
           "@context": {
             "href": {
@@ -497,6 +624,27 @@ Links to the schema:
     },
     "wasEndedBy": {
       "@context": {
+        "wasAttributedTo": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:wasAttributedTo",
+          "@type": "@id"
+        },
         "links": {
           "@context": {
             "href": {
@@ -523,6 +671,27 @@ Links to the schema:
     },
     "invalidated": {
       "@context": {
+        "wasAttributedTo": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:wasAttributedTo",
+          "@type": "@id"
+        },
         "links": {
           "@context": {
             "href": {
@@ -549,6 +718,27 @@ Links to the schema:
     },
     "generated": {
       "@context": {
+        "wasAttributedTo": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:wasAttributedTo",
+          "@type": "@id"
+        },
         "links": {
           "@context": {
             "href": {
@@ -589,6 +779,27 @@ Links to the schema:
       "@context": {
         "entity": {
           "@context": {
+            "wasAttributedTo": {
+              "@context": {
+                "href": {
+                  "@type": "@id",
+                  "@id": "oa:hasTarget"
+                },
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAttributedTo",
+              "@type": "@id"
+            },
             "links": {
               "@context": {
                 "href": {
@@ -621,6 +832,27 @@ Links to the schema:
       "@context": {
         "entity": {
           "@context": {
+            "wasAttributedTo": {
+              "@context": {
+                "href": {
+                  "@type": "@id",
+                  "@id": "oa:hasTarget"
+                },
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAttributedTo",
+              "@type": "@id"
+            },
             "links": {
               "@context": {
                 "href": {
@@ -650,12 +882,50 @@ Links to the schema:
       "@type": "@id"
     },
     "qualifiedAssociation": {
+      "@context": {
+        "agent": {
+          "@context": {
+            "actedOnBehalfOf": {
+              "@context": {
+                "href": {
+                  "@type": "@id",
+                  "@id": "oa:hasTarget"
+                },
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:actedOnBehalfOf",
+              "@type": "@id"
+            }
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
+        }
+      },
       "@id": "prov:qualifiedAssociation",
       "@type": "@id"
     },
-    "agentType": "@type",
-    "entityType": "@type",
-    "featureType": "@type",
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "entityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -848,10 +1118,6 @@ Links to the schema:
       "@id": "prov:has_anchor",
       "@type": "@id"
     },
-    "has_provenance": {
-      "@id": "dct:provenance",
-      "@type": "@id"
-    },
     "has_query_service": {
       "@id": "prov:has_query_service",
       "@type": "@id"
@@ -904,8 +1170,11 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "rdfs:label",
     "links": "rdfs:seeAlso",
+    "crmType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "identifier": "crm:P1_is_identified_by",
     "eventType": {
       "@id": "crm:P2_has_type",
@@ -920,6 +1189,11 @@ Links to the schema:
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "dct": "http://purl.org/dc/terms/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "oa": "http://www.w3.org/ns/oa#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "hdto": "http://isl.ics.forth.gr/ontology/echoes/",
@@ -935,6 +1209,7 @@ You can find the full JSON-LD context here:
 
 * [CIDOC-CRM](https://www.cidoc-crm.org/)
 * [PROV-O](https://www.w3.org/TR/prov-o/)
+* [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers
 

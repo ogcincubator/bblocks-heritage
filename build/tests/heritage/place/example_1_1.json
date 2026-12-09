@@ -10,6 +10,7 @@
   },
   "properties": {
     "identifier": "RV-ROOM-GG",
+    "crmType": "crm:E53_Place",
     "name": "Great Gallery, Reggia di Venaria",
     "placeType": "http://vocab.getty.edu/aat/300004826",
     "partOf": "https://heritalise-eccch.eu/resource/place/reggia-di-venaria",

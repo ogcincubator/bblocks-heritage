@@ -1,9 +1,9 @@
 
 # Oral History (Schema)
 
-`ogc.heritage.oral-history` *v0.3*
+`ogc.heritage.oral-history` *v0.5*
 
-An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.digital-representation and adds schema.org AudioObject/VideoObject alignment for web visibility.
+An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.audiovisual-resource (HDTO HC7) and adds schema.org AudioObject/VideoObject alignment for web visibility.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -13,8 +13,11 @@ An audio or video oral history recording or community narrative, modelled as a C
 
 An audio or video oral history recording, community narrative, or witness testimony associated
 with a heritage site. Modelled as a **CIDOC-CRM E73 Information Object** (the recording as
-an information-bearing object) and profiling `ogc.heritage.digital-representation` for its
-PROV-O provenance chain, `isAbout` link, and media type field.
+an information-bearing object) and profiling [`audiovisual-resource`](../audiovisual-resource) (itself a profile of
+`digital-representation`) for the HC7 co-type, PROV-O provenance chain, `isAbout` link, audio/video
+media type and the generic recording properties (`language`, `duration`, `transcriptUri`,
+`creator`, `contributor`, `rights`). Resources that are not interviews belong in
+`audiovisual-resource` directly.
 
 This block adds mandatory fields for the **interviewee**, **language**, **consent status**
 (required for legal compliance), and an **IIIF Presentation API manifest** enabling playback
@@ -26,17 +29,17 @@ for web-visible metadata (`schema:interviewee`, `schema:duration`).
 | JSON property | Predicate | Notes |
 |---|---|---|
 | `type` | `rdf:type crm:E73_Information_Object` | Fixed const `"OralHistory"` |
-| `title` | `dct:title` | Human-readable recording title |
+| `title` | `dct:title` | Inherited; human-readable recording title |
 | `interviewee` | `schema:interviewee` | URI → actor; mandatory |
-| `language` | `crm:P72_has_language` | BCP 47 code; mandatory |
+| `language` | `dct:language` | Inherited; BCP 47 code; required here |
 | `consentStatus` | `dct:accessRights` | Consent/access label; mandatory |
-| `iiifManifest` | `crm:P70i_is_documented_in` | IIIF manifest URI; mandatory |
+| `iiifManifest` | `dct:hasFormat` | IIIF manifest URI; mandatory |
 | `mediaType` | `dct:format` | Inherited; must be audio/* or video/* |
 | `rights` | `dct:rights` | Licence; inherited and required here |
 | `isAbout` | `crm:P129_is_about` | Inherited; URI of heritage entity; required |
-| `transcriptUri` | `crm:P70i_is_documented_in` | Optional transcript URI (same predicate as iiifManifest) |
-| `duration` | `schema:duration` | ISO 8601 duration, e.g. "PT1H23M" |
-| `contributor` | `dct:contributor` | Interviewer, technician, etc. |
+| `transcriptUri` | `crm:P70i_is_documented_in` | Inherited; optional transcript URI |
+| `duration` | `schema:duration` | Inherited; ISO 8601 duration, e.g. "PT1H23M" |
+| `contributor` | `dct:contributor` | Inherited; interviewer, technician, etc. |
 | `theme` | `dct:subject` | Thematic keywords or controlled terms |
 | `historicalPeriod` | `crm:P4_has_time-span` | Period addressed in the narrative |
 
@@ -61,9 +64,8 @@ Canvas, enabling rich viewer integration without modifying this block's schema.
 
 ## SHACL targeting
 
-`sh:targetClass crm:E73_Information_Object` is unambiguous: no other block in this register
-uses E73 as a type const (the parent `digital-representation` has it in its bblock.json
-metadata but no `type: const` in schema, so instances do not emit that RDF triple).
+The shape targets the subjects of `schema:interviewee` rather than the E73 class, since other
+blocks (for example `digital-representation-feature`) also emit E73.
 
 ## Pilot use case
 
@@ -85,6 +87,7 @@ A video interview with a local resident recounting wartime memories of Villa Por
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://data.heritagemalta.org/oral-history/villap-oh-2023-004",
   "type": "OralHistory",
   "title": "Wartime memories of Villa Portelli \u2014 Interview with Maria Camilleri",
@@ -119,6 +122,7 @@ A video interview with a local resident recounting wartime memories of Villa Por
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/context.jsonld",
+  "provType": "Entity",
   "id": "https://data.heritagemalta.org/oral-history/villap-oh-2023-004",
   "type": "OralHistory",
   "title": "Wartime memories of Villa Portelli \u2014 Interview with Maria Camilleri",
@@ -154,15 +158,19 @@ A video interview with a local resident recounting wartime memories of Villa Por
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix schema: <https://schema.org/> .
 
 <https://data.heritagemalta.org/oral-history/villap-oh-2023-004> a hdto:HC7_Digital_Audiovisual_Object,
         crm:E73_Information_Object,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:accessRights "consented — public access" ;
     dct:contributor <https://data.heritagemalta.org/actor/heritage-malta-oral-history-unit>,
         <https://data.heritagemalta.org/actor/john-farrugia> ;
     dct:format "video/mp4" ;
+    dct:hasFormat <https://data.heritagemalta.org/iiif/3/villap-oh-2023-004/manifest> ;
+    dct:language "mt" ;
     dct:rights "https://creativecommons.org/licenses/by-nc/4.0/" ;
     dct:subject "Villa Portelli gardens",
         "World War II",
@@ -172,9 +180,7 @@ A video interview with a local resident recounting wartime memories of Villa Por
     crm:P129_is_about <https://data.heritagemalta.org/place/villa-portelli> ;
     crm:P1_is_identified_by "https://hdl.handle.net/21.T11998/hm-oh-2023-004" ;
     crm:P4_has_time-span "1940–1945" ;
-    crm:P70i_is_documented_in <https://data.heritagemalta.org/iiif/3/villap-oh-2023-004/manifest>,
-        <https://data.heritagemalta.org/oral-history/villap-oh-2023-004/transcript.pdf> ;
-    crm:P72_has_language "mt" ;
+    crm:P70i_is_documented_in <https://data.heritagemalta.org/oral-history/villap-oh-2023-004/transcript.pdf> ;
     schema:duration "PT1H12M33S" ;
     schema:interviewee <https://data.heritagemalta.org/actor/maria-camilleri> .
 
@@ -187,6 +193,7 @@ A shorter audio recording of a garden keeper's account of traditional horticultu
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://data.heritagemalta.org/oral-history/villap-oh-2023-007",
   "type": "OralHistory",
   "title": "Traditional horticultural practices at Villa Portelli \u2014 Garden keeper account",
@@ -213,6 +220,7 @@ A shorter audio recording of a garden keeper's account of traditional horticultu
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/oral-history/context.jsonld",
+  "provType": "Entity",
   "id": "https://data.heritagemalta.org/oral-history/villap-oh-2023-007",
   "type": "OralHistory",
   "title": "Traditional horticultural practices at Villa Portelli \u2014 Garden keeper account",
@@ -240,21 +248,23 @@ A shorter audio recording of a garden keeper's account of traditional horticultu
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix schema: <https://schema.org/> .
 
 <https://data.heritagemalta.org/oral-history/villap-oh-2023-007> a hdto:HC7_Digital_Audiovisual_Object,
         crm:E73_Information_Object,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:accessRights "pending consent review" ;
     dct:format "audio/mp4" ;
+    dct:hasFormat <https://data.heritagemalta.org/iiif/3/villap-oh-2023-007/manifest> ;
+    dct:language "mt" ;
     dct:rights "All rights reserved — Heritage Malta" ;
     dct:subject "Villa Portelli",
         "garden history",
         "horticulture" ;
     dct:title "Traditional horticultural practices at Villa Portelli — Garden keeper account" ;
     crm:P129_is_about <https://data.heritagemalta.org/heritage-site/villa-portelli-garden> ;
-    crm:P70i_is_documented_in <https://data.heritagemalta.org/iiif/3/villap-oh-2023-007/manifest> ;
-    crm:P72_has_language "mt" ;
     schema:duration "PT24M10S" ;
     schema:interviewee <https://data.heritagemalta.org/actor/joseph-debono> .
 
@@ -266,34 +276,31 @@ A shorter audio recording of a garden keeper's account of traditional horticultu
 ```yaml
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Oral History
-description: An audio or video oral history recording or community narrative. Profiles
-  digital-representation (CIDOC-CRM E73 Information Object) and adds mandatory fields
-  for interviewee, language, consent status and IIIF manifest, with optional schema.org
-  AudioObject/VideoObject alignment for web-visible metadata.
+description: 'An audio or video oral history recording or community narrative. Profiles
+  audiovisual-resource (itself a profile of digital-representation, CIDOC-CRM E73
+  Information Object, HDTO HC7) and adds the interview-specific rules: mandatory interviewee,
+  language, consent status, IIIF manifest and rights, with optional schema.org AudioObject/VideoObject
+  alignment for web-visible metadata.'
 allOf:
-- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
+- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 - type: object
   required:
+  - isAbout
   - type
   - interviewee
   - language
   - consentStatus
   - iiifManifest
-  - mediaType
   - rights
   properties:
+    mediaType:
+      pattern: ^(audio|video)/
+      description: An oral history is a recording, so an audio/* or video/* media
+        type.
     type:
       const: OralHistory
       description: Fixed type token (maps to crm:E73_Information_Object).
       x-jsonld-id: '@type'
-    hdtoType:
-      const: hdto:HC7_Digital_Audiovisual_Object
-      description: "Narrows the inherited hdtoType (from digital-representation) to
-        HC7 \u2014 this block's own specific HDTO class (HC7 \u2291 HC5 per D7.1)."
-    title:
-      type: string
-      description: Human-readable title of the recording (dct:title).
-      x-jsonld-id: http://purl.org/dc/terms/title
     interviewee:
       type: string
       format: uri
@@ -301,11 +308,6 @@ allOf:
         Must reference an ogc.heritage.actor record. Required.
       x-jsonld-id: https://schema.org/interviewee
       x-jsonld-type: '@id'
-    language:
-      type: string
-      description: BCP 47 language code of the recording, e.g. "mt", "en", "it" (crm:P72_has_language).
-        Required.
-      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P72_has_language
     consentStatus:
       type: string
       description: "Consent and access status of the recording, e.g. \"consented \u2014
@@ -316,43 +318,8 @@ allOf:
       type: string
       format: uri
       description: URI of an IIIF Presentation API 3 manifest for this recording,
-        enabling playback and timed annotation in IIIF viewers (crm:P70i_is_documented_in).
-        Required.
-      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P70i_is_documented_in
-      x-jsonld-type: '@id'
-    mediaType:
-      type: string
-      description: IANA media type of the recording file (dct:format), e.g. "audio/mp4",
-        "audio/mpeg", "video/mp4". Required; must be an audio/* or video/* type.
-      pattern: ^(audio|video)/
-      x-jsonld-id: http://purl.org/dc/terms/format
-    rights:
-      type: string
-      description: "Licence or copyright statement (dct:rights), e.g. a Creative Commons
-        URI or \"All rights reserved \u2014 Heritage Malta\". Required."
-      x-jsonld-id: http://purl.org/dc/terms/rights
-    transcriptUri:
-      type: string
-      format: uri
-      description: URI of a text transcript of the recording (crm:P70i_is_documented_in).
-      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P70i_is_documented_in
-      x-jsonld-type: '@id'
-    duration:
-      type: string
-      description: Duration of the recording in ISO 8601 duration format (schema:duration),
-        e.g. "PT1H23M45S".
-      x-jsonld-id: https://schema.org/duration
-    contributor:
-      oneOf:
-      - type: string
-        format: uri
-      - type: array
-        items:
-          type: string
-          format: uri
-      description: URI(s) of other persons or organisations who contributed to the
-        recording (dct:contributor), e.g. interviewer, sound technician, transcriber.
-      x-jsonld-id: http://purl.org/dc/terms/contributor
+        enabling playback and timed annotation in IIIF viewers (dct:hasFormat). Required.
+      x-jsonld-id: http://purl.org/dc/terms/hasFormat
       x-jsonld-type: '@id'
     theme:
       oneOf:
@@ -373,13 +340,13 @@ x-jsonld-extra-terms:
   OralHistory: http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object
 x-jsonld-prefixes:
   crm: http://www.cidoc-crm.org/cidoc-crm/
-  dct: http://purl.org/dc/terms/
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.oral-history
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.5'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -395,31 +362,134 @@ Links to the schema:
 {
   "@context": {
     "wasInfluencedBy": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
     },
     "qualifiedInfluence": {
+      "@context": {
+        "influencer": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:influencer",
+          "@type": "@id"
+        },
+        "activity": {
+          "@context": {
+            "wasAssociatedWith": {
+              "@context": {
+                "href": {
+                  "@type": "@id",
+                  "@id": "oa:hasTarget"
+                },
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            }
+          },
+          "@id": "prov:activity",
+          "@type": "@id"
+        },
+        "agent": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
+        }
+      },
       "@id": "prov:qualifiedInfluence",
       "@type": "@id"
     },
-    "type": "@type",
     "hadMember": {
       "@id": "prov:hadMember",
       "@type": "@id"
     },
     "id": "@id",
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "rdfs:label",
     "wasGeneratedBy": {
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
@@ -451,27 +521,6 @@ Links to the schema:
       "@id": "prov:wasRevisionOf",
       "@type": "@id"
     },
-    "generatedAtTime": {
-      "@id": "prov:generatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "invalidatedAtTime": {
-      "@id": "prov:invalidatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "value": "prov:value",
-    "qualifiedPrimarySource": {
-      "@id": "prov:qualifiedPrimarySource",
-      "@type": "@id"
-    },
-    "qualifiedQuotation": {
-      "@id": "prov:qualifiedQuotation",
-      "@type": "@id"
-    },
-    "qualifiedRevision": {
-      "@id": "prov:qualifiedRevision",
-      "@type": "@id"
-    },
     "atLocation": {
       "@id": "prov:atLocation",
       "@type": "@id"
@@ -496,6 +545,27 @@ Links to the schema:
       },
       "@id": "rdfs:seeAlso"
     },
+    "generatedAtTime": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "invalidatedAtTime": {
+      "@id": "prov:invalidatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "value": "prov:value",
+    "qualifiedPrimarySource": {
+      "@id": "prov:qualifiedPrimarySource",
+      "@type": "@id"
+    },
+    "qualifiedQuotation": {
+      "@id": "prov:qualifiedQuotation",
+      "@type": "@id"
+    },
+    "qualifiedRevision": {
+      "@id": "prov:qualifiedRevision",
+      "@type": "@id"
+    },
     "qualifiedGeneration": {
       "@id": "prov:qualifiedGeneration",
       "@type": "@id"
@@ -512,8 +582,18 @@ Links to the schema:
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -737,10 +817,13 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "rdfs:label",
     "identifier": "crm:P1_is_identified_by",
     "isAbout": {
       "@id": "crm:P129_is_about",
+      "@type": "@id"
+    },
+    "archivalContext": {
+      "@id": "dct:relation",
       "@type": "@id"
     },
     "mediaType": "dct:format",
@@ -758,24 +841,29 @@ Links to the schema:
       "@type": "@id"
     },
     "title": "dct:title",
-    "interviewee": {
-      "@id": "schema:interviewee",
-      "@type": "@id"
-    },
-    "language": "crm:P72_has_language",
-    "consentStatus": "dct:accessRights",
-    "iiifManifest": {
-      "@id": "crm:P70i_is_documented_in",
-      "@type": "@id"
-    },
-    "rights": "dct:rights",
+    "language": "dct:language",
+    "duration": "schema:duration",
     "transcriptUri": {
       "@id": "crm:P70i_is_documented_in",
       "@type": "@id"
     },
-    "duration": "schema:duration",
+    "creator": {
+      "@id": "dct:creator",
+      "@type": "@id"
+    },
     "contributor": {
       "@id": "dct:contributor",
+      "@type": "@id"
+    },
+    "rights": "dct:rights",
+    "type": "@type",
+    "interviewee": {
+      "@id": "schema:interviewee",
+      "@type": "@id"
+    },
+    "consentStatus": "dct:accessRights",
+    "iiifManifest": {
+      "@id": "dct:hasFormat",
       "@type": "@id"
     },
     "theme": "dct:subject",
@@ -786,12 +874,16 @@ Links to the schema:
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "dct": "http://purl.org/dc/terms/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "oa": "http://www.w3.org/ns/oa#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "dcat": "http://www.w3.org/ns/dcat#",
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "hdto": "http://isl.ics.forth.gr/ontology/echoes/",
-    "schema": "https://schema.org/",
     "@version": 1.1
   }
 }
@@ -805,7 +897,7 @@ You can find the full JSON-LD context here:
 * [CIDOC-CRM E73 Information Object](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E73)
 * [IIIF Presentation API 3.0](https://iiif.io/api/presentation/3.0/)
 * [schema.org AudioObject / VideoObject](https://schema.org/AudioObject)
-* [HERITALISE D8.2 HM-07 (Audiovisual Media / Oral Histories)](https://heritalise-eccch.eu/)
+* [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers
 

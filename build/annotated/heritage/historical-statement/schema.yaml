@@ -10,7 +10,6 @@ required:
 - type
 - statementType
 - sourceRecord
-- reviewer
 - confidence
 properties:
   id:
@@ -102,14 +101,16 @@ properties:
   reviewer:
     type: string
     format: uri
-    description: URI of the person or organisation who extracted and reviewed this
-      statement (prov:wasAttributedTo). Required.
+    description: 'URI of the person or organisation who extracted and reviewed this
+      statement (prov:wasAttributedTo). Optional: absent for statements that have
+      not been reviewed yet.'
     x-jsonld-id: http://www.w3.org/ns/prov#wasAttributedTo
     x-jsonld-type: '@id'
   confidence:
     type: string
-    description: Qualitative confidence level assigned by the reviewer, e.g. "certain",
-      "probable", "possible", "speculative". Required.
+    description: 'Qualitative confidence level assigned by the reviewer, e.g. "certain",
+      "probable", "possible", "speculative". Required: use "unconfirmed" when no reviewer
+      has assessed the statement yet.'
     x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P3_has_note
   datePeriod:
     type: string
@@ -126,4 +127,4 @@ x-bblocks-metadata:
   itemIdentifier: ogc.heritage.historical-statement
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-12-09'

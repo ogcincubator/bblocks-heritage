@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Heritage Object",
-  "description": "A physical cultural heritage item (artwork, building element, garden feature, museum object...),\nmodelled as a CIDOC-CRM E22 Man-Made Object.\n",
+  "description": "A physical cultural heritage item (artwork, building element, garden feature, museum object,\nnatural-history specimen...), modelled as a CIDOC-CRM E19 Physical Object. The more specific\nCRM class is chosen with `type`: `HeritageObject` (E19, the generic default), `HumanMadeObject`\n(E22 Human-Made Object) or `NaturalSpecimen` (E20 Biological Object); see the `human-made-object`\nand `natural-specimen` profiles.\n",
   "$defs": {
     "properties": {
       "type": "object",
@@ -13,8 +13,42 @@
         },
         "title": {
           "type": "string",
-          "description": "A human-readable title or name for the object (CIDOC-CRM P102_has_title).",
+          "description": "A human-readable title or name for the object (CIDOC-CRM P102_has_title). Required: when no name is recorded, use the identifier or code as the label rather than an invented placeholder.",
           "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P102_has_title"
+        },
+        "alternativeIdentifiers": {
+          "type": "array",
+          "description": "Further identifiers of the same object (formal code, legacy or source codes), as strings (CIDOC-CRM P1_is_identified_by). Keep codes as text: leading zeros are significant.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by",
+          "x-jsonld-container": "@set"
+        },
+        "alternativeTitles": {
+          "type": "array",
+          "description": "Further titles or names, each with an optional BCP 47 language tag, for objects known under several names (CIDOC-CRM P102_has_title).",
+          "items": {
+            "type": "object",
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "x-jsonld-id": "@value"
+              },
+              "language": {
+                "type": "string",
+                "description": "BCP 47 language tag, e.g. \"it\" or \"en\".",
+                "x-jsonld-id": "@language"
+              }
+            }
+          },
+          "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P102_has_title",
+          "x-jsonld-container": "@set"
         },
         "description": {
           "type": "string",
@@ -53,10 +87,31 @@
           "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by",
           "x-jsonld-type": "@id"
         },
+        "dimensions": {
+          "type": "string",
+          "description": "Overall dimensions with units, free text (e.g. \"120 x 80 x 15 cm\"). Maps to dct:extent.",
+          "x-jsonld-id": "http://purl.org/dc/terms/extent"
+        },
+        "culturalSignificance": {
+          "type": "string",
+          "description": "Statement of the object's cultural or heritage significance. Maps to dct:description, kept distinct from `description` (crm:P3_has_note).",
+          "x-jsonld-id": "http://purl.org/dc/terms/description"
+        },
+        "theme": {
+          "type": "array",
+          "description": "Themes the object is associated with (e.g. climate change, decolonization, a Sustainable Development Goal), as SKOS concept URIs. Maps to dct:subject.",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "x-jsonld-id": "http://purl.org/dc/terms/subject",
+          "x-jsonld-type": "@id",
+          "x-jsonld-container": "@set"
+        },
         "hdtoType": {
           "type": "string",
           "const": "hdto:HC3_Tangible_Heritage_Entity",
-          "description": "Fixed HDTO co-type (ECCCH Heritage Digital Twin Ontology, D7.1). Maps via context directly to rdf:type, alongside crm:E22_Man-Made_Object \u2014 additive, not a replacement (D7.1 Figure 20's own worked example shows the same node typed as both classes at once). Required so every valid instance is HDTO-typed on a plain JSON-LD parse, with no extra post-processing step needed.",
+          "description": "Fixed HDTO co-type (ECCCH Heritage Digital Twin Ontology, D7.1). Maps via context directly to rdf:type, alongside the CIDOC-CRM class selected by `type` \u2014 additive, not a replacement (D7.1 Figure 20's own worked example shows the same node typed as both classes at once). Required so every valid instance is HDTO-typed on a plain JSON-LD parse, with no extra post-processing step needed.",
           "x-jsonld-id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
           "x-jsonld-type": "@id"
         }
@@ -80,7 +135,12 @@
           "x-jsonld-id": "@id"
         },
         "type": {
-          "const": "HeritageObject",
+          "enum": [
+            "HeritageObject",
+            "HumanMadeObject",
+            "NaturalSpecimen"
+          ],
+          "description": "CIDOC-CRM class of the object: HeritageObject maps to crm:E19_Physical_Object (generic, use when the object is neither clearly human-made nor a natural specimen), HumanMadeObject to crm:E22_Human-Made_Object and NaturalSpecimen to crm:E20_Biological_Object. Profiles narrow this to a single value.",
           "x-jsonld-id": "@type"
         }
       },
@@ -94,7 +154,9 @@
     }
   ],
   "x-jsonld-extra-terms": {
-    "HeritageObject": "http://www.cidoc-crm.org/cidoc-crm/E22_Man-Made_Object",
+    "HeritageObject": "http://www.cidoc-crm.org/cidoc-crm/E19_Physical_Object",
+    "HumanMadeObject": "http://www.cidoc-crm.org/cidoc-crm/E22_Human-Made_Object",
+    "NaturalSpecimen": "http://www.cidoc-crm.org/cidoc-crm/E20_Biological_Object",
     "parentSpace": {
       "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P46i_forms_part_of",
       "x-jsonld-type": "@id"
@@ -108,13 +170,14 @@
   "x-jsonld-prefixes": {
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "dct": "http://purl.org/dc/terms/",
     "prov": "http://www.w3.org/ns/prov#",
     "hdto": "http://isl.ics.forth.gr/ontology/echoes/"
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.heritage-object",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.3",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.4",
+    "dateOfLastChange": "2026-12-09"
   }
 }

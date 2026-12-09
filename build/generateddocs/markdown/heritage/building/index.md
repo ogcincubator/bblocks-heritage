@@ -1,9 +1,9 @@
 
 # Heritage Building (Schema)
 
-`ogc.heritage.building` *v0.3*
+`ogc.heritage.building` *v0.5*
 
-A principal heritage building or architectural unit as a CIDOC-CRM E22 Man-Made Object with spatial footprint and optional IFC/BIM reference. Profile of heritage-object.
+A principal heritage building or architectural unit as a CIDOC-CRM E22 Human-Made Object with spatial footprint and optional IFC/BIM reference. Profile of heritage-object-feature.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -12,7 +12,7 @@ A principal heritage building or architectural unit as a CIDOC-CRM E22 Man-Made 
 ## Heritage Building
 
 A `Building` is a principal building or architectural unit — a palace wing, chapel,
-outbuilding, or villa — modelled as CIDOC-CRM **E22 Man-Made Object**. It profiles
+outbuilding, or villa — modelled as CIDOC-CRM **E22 Human-Made Object**. It profiles
 [`ogc.heritage.heritage-object-feature`](../heritage-object-feature), inheriting the inventory
 identifier, title, object type, materials and provenance fields (nested under `properties`),
 and adds site containment, construction history, operational status, and an optional IFC GUID
@@ -20,8 +20,9 @@ for HBIM cross-referencing.
 
 The building category is conveyed through `properties.objectType` pointing to a Getty AAT
 architectural concept (e.g. `aat:300007733` *palace*). `properties.choType` is fixed to
-`"HeritageObject"` from the parent (a second alias to `@type`, alongside the fixed
-`type: "Feature"`); overriding it would make the schema unsatisfiable.
+`"HumanMadeObject"`, narrowing the parent's enum (a second alias to `@type`, alongside the fixed
+`type: "Feature"`), so buildings are typed `crm:E22_Human-Made_Object` rather than the generic
+E19 Physical Object.
 
 Properties added by this block (all nested under `properties`):
 
@@ -95,7 +96,7 @@ The Galleria Grande as a building: linked to the Venaria heritage site, construc
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-BLD-GG",
     "title": "Galleria Grande, Reggia di Venaria Reale",
     "description": "The main ceremonial gallery of the Reggia di Venaria, designed by Michelangelo Garove and completed by Filippo Juvara.",
@@ -144,7 +145,7 @@ The Galleria Grande as a building: linked to the Venaria heritage site, construc
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "RV-BLD-GG",
     "title": "Galleria Grande, Reggia di Venaria Reale",
     "description": "The main ceremonial gallery of the Reggia di Venaria, designed by Michelangelo Garove and completed by Filippo Juvara.",
@@ -168,7 +169,7 @@ The Galleria Grande as a building: linked to the Venaria heritage site, construc
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/building/galleria-grande> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object,
+        crm:E22_Human-Made_Object,
         geojson:Feature ;
     dct:created "1699/1733" ;
     crm:P102_has_title "Galleria Grande, Reggia di Venaria Reale" ;
@@ -220,7 +221,7 @@ The main villa building at Villa Portelli, Malta: linked to the garden heritage 
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "MT-BLD-VP-01",
     "title": "Villa Portelli \u2014 Main Villa Building",
     "description": "The principal residential building of Villa Portelli, a historic Baroque-era villa in Malta.",
@@ -270,7 +271,7 @@ The main villa building at Villa Portelli, Malta: linked to the garden heritage 
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "MT-BLD-VP-01",
     "title": "Villa Portelli \u2014 Main Villa Building",
     "description": "The principal residential building of Villa Portelli, a historic Baroque-era villa in Malta.",
@@ -295,7 +296,7 @@ The main villa building at Villa Portelli, Malta: linked to the garden heritage 
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://heritalise-eccch.eu/resource/building/villa-portelli-main> a hdto:HC3_Tangible_Heritage_Entity,
-        crm:E22_Man-Made_Object,
+        crm:E22_Human-Made_Object,
         geojson:Feature ;
     dct:created "18th century" ;
     crm:P102_has_title "Villa Portelli — Main Villa Building" ;
@@ -320,7 +321,7 @@ title: Heritage Building
 description: 'A principal building or architectural unit (palace wing, chapel, outbuilding,
   villa)
 
-  modelled as a CIDOC-CRM E22 Man-Made Object. Profiles ogc.heritage.heritage-object-feature
+  modelled as a CIDOC-CRM E22 Human-Made Object. Profiles ogc.heritage.heritage-object-feature
 
   and adds site containment, construction history, operational status and an optional
   IFC
@@ -331,8 +332,7 @@ description: 'A principal building or architectural unit (palace wing, chapel, o
   directly, given by reference/topology, or omitted entirely.
 
 
-  Instances carry `properties.choType: "HeritageObject"` (inherited); the building
-  category
+  Instances carry `properties.choType: "HumanMadeObject"`; the building category
 
   is conveyed through `objectType` pointing to a Getty AAT architectural concept.
 
@@ -344,6 +344,10 @@ allOf:
     properties:
       type: object
       properties:
+        choType:
+          const: HumanMadeObject
+          description: 'Narrows the inherited choType enum to crm:E22_Human-Made_Object:
+            buildings are human-made.'
         parentSite:
           type: string
           format: uri
@@ -382,8 +386,8 @@ x-jsonld-prefixes:
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.building
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.5'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -528,13 +532,34 @@ Links to the schema:
       "@type": "@id",
       "@id": "geojson:topology"
     },
-    "HeritageObject": "crm:E22_Man-Made_Object",
+    "HeritageObject": "crm:E19_Physical_Object",
+    "HumanMadeObject": "crm:E22_Human-Made_Object",
+    "NaturalSpecimen": "crm:E20_Biological_Object",
     "hdtoType": {
       "@id": "rdf:type",
       "@type": "@id"
     },
     "identifier": "crm:P1_is_identified_by",
+    "dimensions": "dct:extent",
+    "culturalSignificance": "dct:description",
+    "theme": {
+      "@id": "dct:subject",
+      "@type": "@id",
+      "@container": "@set"
+    },
     "title": "crm:P102_has_title",
+    "alternativeIdentifiers": {
+      "@id": "crm:P1_is_identified_by",
+      "@container": "@set"
+    },
+    "alternativeTitles": {
+      "@id": "crm:P102_has_title",
+      "@container": "@set",
+      "@context": {
+        "value": "@value",
+        "language": "@language"
+      }
+    },
     "description": "crm:P3_has_note",
     "objectType": {
       "@id": "crm:P2_has_type",
@@ -626,8 +651,7 @@ You can find the full JSON-LD context here:
 
 ## Sources
 
-* [CIDOC-CRM E22 Man-Made Object](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22)
-* [HERITALISE D8.2 REQ-002](https://heritalise-eccch.eu/)
+* [CIDOC-CRM E22 Human-Made Object](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22)
 
 # For developers
 

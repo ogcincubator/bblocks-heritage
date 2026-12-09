@@ -1,0 +1,68 @@
+{
+  "@context": {
+    "id": "@id",
+    "type": "@type",
+    "identifier": "crm:P1_is_identified_by",
+    "title": "crm:P102_has_title",
+    "alternativeIdentifiers": {
+      "@id": "crm:P1_is_identified_by",
+      "@container": "@set"
+    },
+    "alternativeTitles": {
+      "@context": {
+        "value": "@value",
+        "language": "@language"
+      },
+      "@id": "crm:P102_has_title",
+      "@container": "@set"
+    },
+    "description": "crm:P3_has_note",
+    "objectType": {
+      "@id": "crm:P2_has_type",
+      "@type": "@id"
+    },
+    "material": {
+      "@id": "crm:P45_consists_of",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "currentLocation": {
+      "@id": "crm:P53_has_former_or_current_location",
+      "@type": "@id"
+    },
+    "persistentIdentifier": {
+      "@id": "crm:P1_is_identified_by",
+      "@type": "@id"
+    },
+    "dimensions": "dct:extent",
+    "culturalSignificance": "dct:description",
+    "theme": {
+      "@id": "dct:subject",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "hdtoType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
+    "HeritageObject": "crm:E19_Physical_Object",
+    "HumanMadeObject": "crm:E22_Human-Made_Object",
+    "NaturalSpecimen": "crm:E20_Biological_Object",
+    "parentSpace": {
+      "@id": "crm:P46i_forms_part_of",
+      "@type": "@id"
+    },
+    "movementHistory": {
+      "@id": "prov:wasUsedBy",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "productionPeriod": "dct:created",
+    "crm": "http://www.cidoc-crm.org/cidoc-crm/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "hdto": "http://isl.ics.forth.gr/ontology/echoes/",
+    "@version": 1.1
+  }
+}

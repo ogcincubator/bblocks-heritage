@@ -1,7 +1,7 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/context.jsonld",
   "id": "https://heritalise-eccch.eu/resource/object/north-vault-bay-3",
-  "type": "HeritageObject",
+  "type": "HumanMadeObject",
   "identifier": "RV-ARCH-NV-003",
   "title": "North gallery vault, bay 3",
   "objectType": "http://vocab.getty.edu/aat/300002862",

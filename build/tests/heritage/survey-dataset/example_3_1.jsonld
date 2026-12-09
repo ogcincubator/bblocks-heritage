@@ -1,5 +1,6 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/survey-dataset/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/survey/gg-bay7-vault-tls-2024",
   "type": "Feature",
   "geometry": null,

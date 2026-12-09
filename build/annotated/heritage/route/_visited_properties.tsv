@@ -150,14 +150,15 @@ path	@id	schema
 /place/_oneOf/16/geometries/_oneOf/2/type		https://beta.schemas.opengis.net/json-fg/geometry-object.json
 /place/_oneOf/16/bbox		https://beta.schemas.opengis.net/json-fg/geometry-object.json
 /place/_oneOf/17/type		https://beta.schemas.opengis.net/json-fg/geometry-object.json
+/properties/crmType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	/github/workspace/build/annotated/heritage/route/schema.yaml
 /properties/identifier	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
-/properties/name	http://www.cidoc-crm.org/cidoc-crm/P87_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
+/properties/name	http://www.w3.org/2000/01/rdf-schema#label	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /properties/placeType	http://www.cidoc-crm.org/cidoc-crm/P2_has_type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /properties/partOf	http://www.cidoc-crm.org/cidoc-crm/P89_falls_within	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /properties/sameAs	http://www.w3.org/2002/07/owl#sameAs	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /properties/routeType	http://www.cidoc-crm.org/cidoc-crm/P2_has_type	/github/workspace/build/annotated/heritage/route/schema.yaml
-/properties/surface		/github/workspace/build/annotated/heritage/route/schema.yaml
-/properties/width		/github/workspace/build/annotated/heritage/route/schema.yaml
+/properties/surface	http://purl.org/dc/terms/medium	/github/workspace/build/annotated/heritage/route/schema.yaml
+/properties/width	http://purl.org/dc/terms/extent	/github/workspace/build/annotated/heritage/route/schema.yaml
 /properties/accessibilityRating	http://www.cidoc-crm.org/cidoc-crm/P44_has_condition	/github/workspace/build/annotated/heritage/route/schema.yaml
-/properties/permittedUse		/github/workspace/build/annotated/heritage/route/schema.yaml
+/properties/permittedUse	http://purl.org/dc/terms/accessRights	/github/workspace/build/annotated/heritage/route/schema.yaml
 /properties/parentSite	http://www.cidoc-crm.org/cidoc-crm/P89_falls_within	/github/workspace/build/annotated/heritage/route/schema.yaml

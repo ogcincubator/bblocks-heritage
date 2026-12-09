@@ -1,5 +1,4 @@
 Validation report for ogc.heritage.source-carrier - Source Carrier
-Generated 2026-11-04T11:33:25.134968+00:00
 === Files ===
 Using examples/malta-villa-portelli-photo.json from examples
 JSON-LD context is present - uplifting
@@ -12,11 +11,10 @@ Validation passed
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/source-carrier/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/source-carrier/shapes.shacl: no results
 Focus nodes for _sources/source-carrier/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:first: *none*
+ - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>/sh:or/rdf:rest/rdf:first: *none*
  - Shape <file:///github/workspace/_sources/source-carrier/shapes.shacl#SourceCarrierShape>: <https://heritalise-eccch.eu/resource/carrier/mna-portelli-photo-1920-042>
 
 === End SHACL ===

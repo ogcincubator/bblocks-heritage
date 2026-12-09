@@ -1,9 +1,9 @@
 
 # Heritage Surface (Schema)
 
-`ogc.heritage.surface` *v0.1*
+`ogc.heritage.surface` *v0.2*
 
-A material finish layer or physical surface feature recognised on an architectural component or heritage object (CIDOC-CRM E25 Man-Made Feature), documenting material, application technique, historical phase and spatial footprint (CRRS-005).
+A material finish layer or physical surface feature recognised on an architectural component or heritage object (CIDOC-CRM E25 Human-Made Feature), documenting material, application technique, historical phase and spatial footprint (CRRS-005).
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -19,7 +19,7 @@ polygon footprint delineating the spatial extent of the surface.
 
 ## Semantic anchor
 
-The block is modelled as **CIDOC-CRM E25 Man-Made Feature** (`crm:E25_Man-Made_Feature`), a
+The block is modelled as **CIDOC-CRM E25 Human-Made Feature** (`crm:E25_Human-Made_Feature`), a
 subclass of E26 Physical Feature, representing a surface as a feature *recognised on* a physical
 object rather than an independently manufactured entity. The mandatory link `crm:P56i_is_found_on`
 connects the surface to its host heritage object or space.
@@ -29,7 +29,7 @@ connects the surface to its host heritage object or space.
 | Property | Required | CRM mapping | Description |
 |---|---|---|---|
 | `id` | no | `@id` | Persistent URI for this surface record |
-| `type` | yes | `@type` → `crm:E25_Man-Made_Feature` | Fixed token `Surface` |
+| `type` | yes | `@type` → `crm:E25_Human-Made_Feature` | Fixed token `Surface` |
 | `hostObject` | yes | `crm:P56i_is_found_on` (@id) | URI of the host heritage-object, architectural-space or building |
 | `material` | yes | `crm:P45_consists_of` (@id) | Getty AAT URI for the primary surface material |
 | `technique` | no | `crm:P33_used_specific_technique` (@id) | Getty AAT URI for the application technique |
@@ -49,19 +49,19 @@ connects the surface to its host heritage object or space.
   a surface always has area extent (not a point or line).
 - `conditionAssessment` and `reviewStatus` are left unmapped in context — they carry workflow
   or cross-reference payload with no suitable CRM predicate and are not validated by SHACL.
-- `sh:targetClass crm:E25_Man-Made_Feature` is safe: no other block in the register instantiates
+- `sh:targetClass crm:E25_Human-Made_Feature` is safe: no other block in the register instantiates
   that class.
 - `crm:P56i_is_found_on` is the inverse of `P56_bears_feature`; it records that this surface
   feature is found on (borne by) the host object.
 
 ## Standard alignments
 
-- **CIDOC-CRM** (● mandatory): E25 Man-Made Feature; P56i found on (host linkage); P45 consists
+- **CIDOC-CRM** (● mandatory): E25 Human-Made Feature; P56i found on (host linkage); P45 consists
   of (material); P33 technique; P4 time-span (phase); P3 note (exposure); P44 condition.
 - **Getty AAT** (● mandatory): material and technique URIs.
 - **GeoJSON / JSON-FG** (● mandatory): footprint geometry via `geojson:geometry`.
 - **JSON-LD** (● mandatory): full context mapping.
-- **CRMsci E14 Condition Assessment** (○ optional): linked via `conditionAssessment` URI.
+- **CIDOC-CRM E14 Condition Assessment** (○ optional): linked via `conditionAssessment` URI.
 
 ## Use cases
 
@@ -171,7 +171,7 @@ The painted fresco plaster of vault bay 7 in the Galleria Grande at Reggia di Ve
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise.eu/venaria/surface/GG-vault-bay7-fresco> a crm:E25_Man-Made_Feature,
+<https://heritalise.eu/venaria/surface/GG-vault-bay7-fresco> a crm:E25_Human-Made_Feature,
         geojson:Feature ;
     crm:P33_used_specific_technique <http://vocab.getty.edu/aat/300053343> ;
     crm:P3_has_note "vault intrados" ;
@@ -263,7 +263,7 @@ The limestone floor surface of the Grand Salon at Villa Portelli. A minimal exam
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://heritalise.eu/malta/surface/VP-grand-salon-floor> a crm:E25_Man-Made_Feature,
+<https://heritalise.eu/malta/surface/VP-grand-salon-floor> a crm:E25_Human-Made_Feature,
         geojson:Feature ;
     crm:P45_consists_of <http://vocab.getty.edu/aat/300011176> ;
     crm:P56i_is_found_on <https://heritalise.eu/malta/space/grand-salon> ;
@@ -333,7 +333,7 @@ The fresco covering the vault of Galleria Grande bay 7 extends across the entire
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix topo: <https://purl.org/geojson/topo#> .
 
-<https://heritalise-eccch.eu/resource/surface/galleria-grande-bay-7-vault-fresco> a crm:E25_Man-Made_Feature,
+<https://heritalise-eccch.eu/resource/surface/galleria-grande-bay-7-vault-fresco> a crm:E25_Human-Made_Feature,
         geojson:Feature ;
     crm:P33_used_specific_technique <http://vocab.getty.edu/aat/300053343> ;
     crm:P3_has_note "vault intrados" ;
@@ -353,7 +353,7 @@ The fresco covering the vault of Galleria Grande bay 7 extends across the entire
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Heritage Surface
 description: 'A material finish layer or physical surface feature recognised on an
-  architectural component or heritage object (CIDOC-CRM E25 Man-Made Feature), encoded
+  architectural component or heritage object (CIDOC-CRM E25 Human-Made Feature), encoded
   as a GeoJSON/ JSON-FG Feature: CIDOC-CRM attributes nest under `properties` (GeoJSON
   convention), and a `choType` property carries the CIDOC-CRM class as a second alias
   to `@type`, alongside the fixed `type: "Feature"`. Geometry is either embedded directly
@@ -370,7 +370,7 @@ $defs:
     properties:
       choType:
         const: Surface
-        description: 'CIDOC-CRM class discriminator for this record (maps to crm:E25_Man-Made_Feature
+        description: 'CIDOC-CRM class discriminator for this record (maps to crm:E25_Human-Made_Feature
           via a second alias to @type, alongside the fixed GeoJSON `type: "Feature"`).'
         x-jsonld-id: '@type'
       hostObject:
@@ -468,14 +468,14 @@ allOf:
     properties:
       $ref: '#/$defs/properties'
 x-jsonld-extra-terms:
-  Surface: http://www.cidoc-crm.org/cidoc-crm/E25_Man-Made_Feature
+  Surface: http://www.cidoc-crm.org/cidoc-crm/E25_Human-Made_Feature
 x-jsonld-prefixes:
   crm: http://www.cidoc-crm.org/cidoc-crm/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.surface
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  version: '0.2'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -640,7 +640,7 @@ Links to the schema:
       "@id": "crm:P70i_is_documented_in",
       "@type": "@id"
     },
-    "Surface": "crm:E25_Man-Made_Feature",
+    "Surface": "crm:E25_Human-Made_Feature",
     "Arc": "geojson:Arc",
     "ArcWithCenter": "geojson:ArcWithCenter",
     "ArcByChord": "geojson:ArcByChord",
@@ -693,9 +693,8 @@ You can find the full JSON-LD context here:
 
 ## Sources
 
-* [CIDOC-CRM E25 Man-Made Feature](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E25)
+* [CIDOC-CRM E25 Human-Made Feature](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E25)
 * [Getty Art & Architecture Thesaurus](https://www.getty.edu/research/tools/vocabularies/aat/)
-* [HERITALISE D8.2 CRRS-005](https://heritalise-eccch.eu/)
 
 # For developers
 

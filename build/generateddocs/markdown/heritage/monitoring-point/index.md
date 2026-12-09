@@ -1,9 +1,9 @@
 
 # Heritage Monitoring Point (Schema)
 
-`ogc.heritage.monitoring-point` *v0.2*
+`ogc.heritage.monitoring-point` *v0.4*
 
-A physical sensor or monitoring device installed at a heritage resource, modelled as a SOSA Sensor with a CIDOC-CRM E22 Man-Made Object identity layer. Profiles ogc.sosa.properties.sensor.
+A physical sensor or monitoring device installed at a heritage resource, modelled as a SOSA Sensor with a CRMdig D8 Digital Device identity layer. Profiles ogc.sosa.properties.sensor.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -15,14 +15,16 @@ A `MonitoringPoint` is a physical sensor or monitoring device installed at a her
 for environmental and condition monitoring. It profiles
 [`ogc.sosa.properties.sensor`](https://www.w3.org/TR/vocab-ssn/#SOSASensor) — the SOSA/SSN
 Sensor entity representing a device that can generate observations pertaining to an observable
-property — and adds a CIDOC-CRM **E22 Man-Made Object** identity layer.
+property — and adds a CRMdig **D8 Digital Device** identity layer.
 
 The `type` field is set to `"MonitoringPoint"`, which the JSON-LD context maps to
-`crmdig:D8_Digital_Device`, enabling SHACL targeting by class.
+`crmdig:D8_Digital_Device`. The required `sosaType` (fixed `sosa:Sensor`, mapped to `rdf:type`)
+is what SHACL shapes target, so monitoring points are not confused with other D8 records
+(for example the `device` block's capture equipment).
 
 ### HDTO correction (2026-09-16)
 
-Previously this block mapped `type: "MonitoringPoint"` to `crm:E22_Man-Made_Object`, noted at
+Previously this block mapped `type: "MonitoringPoint"` to `crm:E22_Human-Made_Object`, noted at
 the time as a workaround since SOSA Sensor has no native `type` property. **This was corrected**
 per HDTO's own OGC SensorThings API -> HDTO/CRM crosswalk table (D7.1 Table 1, p.28), which gives
 an explicit target for each STA entity:
@@ -38,7 +40,7 @@ an explicit target for each STA entity:
 | FeatureOfInterest | crm:E55 Type / S15 / E70 |
 
 `MonitoringPoint` corresponds to STA's Sensor entity, so it now targets `crmdig:D8_Digital_Device`
-instead of `crm:E22_Man-Made_Object` — a breaking change to the SHACL `sh:targetClass` (all
+instead of `crm:E22_Human-Made_Object` — a breaking change to the SHACL target class (all
 existing examples were re-validated against the new target; both still pass). The `crmdig:`
 namespace used is `http://www.cidoc-crm.org/extensions/crmdig/` (CRMdig v5.0, per HDTO's own live
 ontology page), matching the register-wide namespace decision recorded in `PLAN.md`'s "HDTO
@@ -55,11 +57,12 @@ Properties added by this block:
 
 | Property | CRM mapping | Notes |
 |---|---|---|
-| `type` (required) | `crmdig:D8_Digital_Device` | Fixed const; enables `sh:targetClass` |
+| `type` (required) | `crmdig:D8_Digital_Device` | Fixed const |
+| `sosaType` (required) | `rdf:type sosa:Sensor` | Fixed const; the SHACL target class |
 | `identifier` (required) | `crm:P1_is_identified_by` | Local pilot inventory code |
 | `sensorType` (required) | `crm:P2_has_type` (@id) | Getty AAT sensor/equipment category URI |
 | `locatedIn` (required) | `crm:P53_has_former_or_current_location` (@id) | URI of containing `architectural-space`, `heritage-object`, or `place` |
-| `position` (required) | `geojson:geometry` (@json) | GeoJSON Point; use 3D coordinates where known |
+| `position` (optional) | `geojson:geometry` (@json) | GeoJSON Point; use 3D coordinates where known |
 | `operationalStatus` | `crm:P44_has_condition` | "active", "decommissioned", "under maintenance" |
 | `responsibleOrganisation` | `crm:P50_has_current_keeper` | Operating body name or URI |
 
@@ -90,6 +93,7 @@ A capacitive RH sensor mounted in bay 7 of the Galleria Grande, linked to the ar
 {
   "id": "https://heritalise-eccch.eu/resource/monitoring-point/venaria-gg-b07-rh01",
   "type": "MonitoringPoint",
+  "sosaType": "sosa:Sensor",
   "name": "Galleria Grande Bay 7 — Relative Humidity Sensor RH01",
   "description": "Capacitive relative humidity sensor mounted at 2.5 m height on the north wall of bay 7, Galleria Grande. Primary MHS hotspot for microclimate monitoring in the painted vault zone.",
   "identifier": "RV-MP-GG-B07-RH01",
@@ -111,6 +115,7 @@ A capacitive RH sensor mounted in bay 7 of the Galleria Grande, linked to the ar
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/monitoring-point/context.jsonld",
   "id": "https://heritalise-eccch.eu/resource/monitoring-point/venaria-gg-b07-rh01",
   "type": "MonitoringPoint",
+  "sosaType": "sosa:Sensor",
   "name": "Galleria Grande Bay 7 \u2014 Relative Humidity Sensor RH01",
   "description": "Capacitive relative humidity sensor mounted at 2.5 m height on the north wall of bay 7, Galleria Grande. Primary MHS hotspot for microclimate monitoring in the painted vault zone.",
   "identifier": "RV-MP-GG-B07-RH01",
@@ -135,10 +140,15 @@ A capacitive RH sensor mounted in bay 7 of the Galleria Grande, linked to the ar
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
 
-<https://heritalise-eccch.eu/resource/monitoring-point/venaria-gg-b07-rh01> a crmdig:D8_Digital_Device ;
+<https://heritalise-eccch.eu/resource/monitoring-point/venaria-gg-b07-rh01> a crmdig:D8_Digital_Device,
+        sosa:Sensor ;
+    rdfs:label "Galleria Grande Bay 7 — Relative Humidity Sensor RH01" ;
     crm:P1_is_identified_by "RV-MP-GG-B07-RH01" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300379649> ;
+    crm:P3_has_note "Capacitive relative humidity sensor mounted at 2.5 m height on the north wall of bay 7, Galleria Grande. Primary MHS hotspot for microclimate monitoring in the painted vault zone." ;
     crm:P44_has_condition "active" ;
     crm:P50_has_current_keeper "Consorzio delle Residenze Reali Sabaude" ;
     crm:P53_has_former_or_current_location <https://heritalise-eccch.eu/resource/space/galleria-grande-bay-7> ;
@@ -155,6 +165,7 @@ A resistance temperature detector in the Grand Salon of Villa Portelli, linked t
 {
   "id": "https://heritalise-eccch.eu/resource/monitoring-point/villa-portelli-salon-t01",
   "type": "MonitoringPoint",
+  "sosaType": "sosa:Sensor",
   "name": "Villa Portelli Grand Salon — Temperature Sensor T01",
   "description": "Resistance temperature detector installed near the main entrance of the Grand Salon to monitor visitor-induced thermal loads.",
   "identifier": "MT-MP-VP-SALON-T01",
@@ -176,6 +187,7 @@ A resistance temperature detector in the Grand Salon of Villa Portelli, linked t
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/monitoring-point/context.jsonld",
   "id": "https://heritalise-eccch.eu/resource/monitoring-point/villa-portelli-salon-t01",
   "type": "MonitoringPoint",
+  "sosaType": "sosa:Sensor",
   "name": "Villa Portelli Grand Salon \u2014 Temperature Sensor T01",
   "description": "Resistance temperature detector installed near the main entrance of the Grand Salon to monitor visitor-induced thermal loads.",
   "identifier": "MT-MP-VP-SALON-T01",
@@ -200,10 +212,15 @@ A resistance temperature detector in the Grand Salon of Villa Portelli, linked t
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
 
-<https://heritalise-eccch.eu/resource/monitoring-point/villa-portelli-salon-t01> a crmdig:D8_Digital_Device ;
+<https://heritalise-eccch.eu/resource/monitoring-point/villa-portelli-salon-t01> a crmdig:D8_Digital_Device,
+        sosa:Sensor ;
+    rdfs:label "Villa Portelli Grand Salon — Temperature Sensor T01" ;
     crm:P1_is_identified_by "MT-MP-VP-SALON-T01" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300379652> ;
+    crm:P3_has_note "Resistance temperature detector installed near the main entrance of the Grand Salon to monitor visitor-induced thermal loads." ;
     crm:P44_has_condition "active" ;
     crm:P50_has_current_keeper "Heritage Malta" ;
     crm:P53_has_former_or_current_location <https://heritalise-eccch.eu/resource/space/villa-portelli-salon> ;
@@ -220,9 +237,10 @@ title: Heritage Monitoring Point
 description: 'A physical sensor or monitoring device installed at a heritage resource.
   Profiles
 
-  ogc.sosa.properties.sensor and adds a CIDOC-CRM E22 Man-Made Object identity layer
+  ogc.sosa.properties.sensor and adds a CIDOC-CRM identity layer (crmdig:D8 Digital
+  Device)
 
-  (local inventory identifier, sensor category, heritage location link) and a mandatory
+  (local inventory identifier, sensor category, heritage location link) and an optional
 
   GeoJSON point for the sensor''s physical position.
 
@@ -234,10 +252,17 @@ allOf:
     type:
       const: MonitoringPoint
       description: "Fixed type token. Maps to crmdig:D8_Digital_Device in the JSON-LD
-        context (corrected 2026-09-16 from an earlier crm:E22_Man-Made_Object workaround
+        context (corrected 2026-09-16 from an earlier crm:E22_Human-Made_Object workaround
         \u2014 see description.md), enabling SHACL shapes to target monitoring points
         by class."
       x-jsonld-id: '@type'
+    sosaType:
+      const: sosa:Sensor
+      description: Fixed SOSA co-type, mapped to rdf:type, so monitoring points can
+        be told apart from other crmdig:D8_Digital_Device records (for example `device`)
+        by SHACL.
+      x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
+      x-jsonld-type: '@id'
     identifier:
       type: string
       description: Local inventory code for this sensor or hotspot within the pilot
@@ -270,8 +295,9 @@ allOf:
       x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper
     position:
       type: object
-      description: GeoJSON Point giving the sensor's physical position. Use 3D coordinates
-        [longitude, latitude, elevation_m] where known.
+      description: 'GeoJSON Point giving the sensor''s physical position. Use 3D coordinates
+        [longitude, latitude, elevation_m] where known. Optional: a handheld meter
+        or a room-level station has no fixed position, only the `locatedIn` space.'
       properties:
         type:
           type: string
@@ -292,22 +318,26 @@ allOf:
   required:
   - id
   - type
+  - sosaType
   - identifier
   - sensorType
   - locatedIn
-  - position
 x-jsonld-extra-terms:
   MonitoringPoint: http://www.cidoc-crm.org/extensions/crmdig/D8_Digital_Device
+  name: http://www.w3.org/2000/01/rdf-schema#label
+  description: http://www.cidoc-crm.org/cidoc-crm/P3_has_note
 x-jsonld-prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   crmdig: http://www.cidoc-crm.org/extensions/crmdig/
   crm: http://www.cidoc-crm.org/cidoc-crm/
   geojson: https://purl.org/geojson/vocab#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
   sosa: http://www.w3.org/ns/sosa/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.monitoring-point
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.2'
-  dateOfLastChange: '2026-11-04'
+  version: '0.4'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -782,6 +812,10 @@ Links to the schema:
       "@type": "@id"
     },
     "type": "@type",
+    "sosaType": {
+      "@id": "rdf:type",
+      "@type": "@id"
+    },
     "identifier": "crm:P1_is_identified_by",
     "sensorType": {
       "@id": "crm:P2_has_type",
@@ -798,13 +832,17 @@ Links to the schema:
       "@type": "@json"
     },
     "MonitoringPoint": "crmdig:D8_Digital_Device",
+    "name": "rdfs:label",
+    "description": "crm:P3_has_note",
     "sosa": "http://www.w3.org/ns/sosa/",
     "time": "http://www.w3.org/2006/time#",
     "ssn-system": "ssn:systems/",
     "ssn": "http://www.w3.org/ns/ssn/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "geojson": "https://purl.org/geojson/vocab#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "@version": 1.1
   }
 }
@@ -817,7 +855,6 @@ You can find the full JSON-LD context here:
 
 * [W3C/OGC SOSA Sensor](https://www.w3.org/TR/vocab-ssn/#SOSASensor)
 * [CRMdig D8 Digital Device (v5.0)](https://www.cidoc-crm.org/extensions/crmdig/)
-* [HERITALISE D8.2 REQ-009](https://heritalise-eccch.eu/)
 
 # For developers
 

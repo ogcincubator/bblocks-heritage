@@ -1,7 +1,7 @@
 
 # Digital Surrogate (Schema)
 
-`ogc.heritage.digital-surrogate` *v0.2*
+`ogc.heritage.digital-surrogate` *v0.3*
 
 A digital file produced by digitising a physical source carrier (e.g. a photograph, drawing or bound volume), modelled as a CRMdig D1 Digital Object with a mandatory PROV derivation chain linking to the source-carrier and a D7 digitisation event sub-object. Profiles ogc.heritage.digital-representation.
 
@@ -92,6 +92,7 @@ A high-resolution scan of a 17th-century architectural plan from the State Archi
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://data.regiadivenaria.it/digital-surrogate/ASTo-VR-mazzo12-n3-scan-2024",
   "type": "DigitalSurrogate",
   "isAbout": "https://data.regiadivenaria.it/heritage-object/galleria-grande",
@@ -122,6 +123,7 @@ A high-resolution scan of a 17th-century architectural plan from the State Archi
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-surrogate/context.jsonld",
+  "provType": "Entity",
   "id": "https://data.regiadivenaria.it/digital-surrogate/ASTo-VR-mazzo12-n3-scan-2024",
   "type": "DigitalSurrogate",
   "isAbout": "https://data.regiadivenaria.it/heritage-object/galleria-grande",
@@ -153,20 +155,20 @@ A high-resolution scan of a 17th-century architectural plan from the State Archi
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
-@prefix ns1: <http://www.ics.forth.gr/isl/CRMdig/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 <https://data.regiadivenaria.it/digital-surrogate/ASTo-VR-mazzo12-n3-scan-2024> a hdto:HC5_Digital_Representation,
+        crmdig:D1_Digital_Object,
         crmdig:D9_Data_Object,
-        ns1:D1_Digital_Object ;
+        prov:Entity ;
     dct:format "image/tiff" ;
     dct:rights "https://creativecommons.org/licenses/by/4.0/" ;
     crm:P129_is_about <https://data.regiadivenaria.it/heritage-object/galleria-grande> ;
     crm:P1_is_identified_by "https://hdl.handle.net/21.T11998/rv-plan-2024-0042" ;
     crm:P3_has_note "complete — full sheet digitised; minor foxing on lower-right corner noted in processing history" ;
     crm:P70i_is_documented_in <https://data.regiadivenaria.it/iiif/3/ASTo-VR-mazzo12-n3-scan-2024/manifest> ;
-    ns1:L11i_was_output_of "{\"colourMode\":\"RGB\",\"date\":\"2024-03-15\",\"equipment\":\"Zeutschel OS 14000 A1 overhead scanner\",\"method\":\"flatbed scan\",\"operator\":\"Archivio di Stato di Torino, Laboratorio Digitalizzazione\",\"processingHistory\":\"Flatbed scan of rolled plan; ICC colour calibration; converted from TIFF master to JPEG access copy.\",\"quality\":\"master\",\"resolution\":\"400dpi\",\"software\":\"Zeutschel OmniScan 12\"}"^^rdf:JSON ;
+    crmdig:L11i_was_output_of "{\"colourMode\":\"RGB\",\"date\":\"2024-03-15\",\"equipment\":\"Zeutschel OS 14000 A1 overhead scanner\",\"method\":\"flatbed scan\",\"operator\":\"Archivio di Stato di Torino, Laboratorio Digitalizzazione\",\"processingHistory\":\"Flatbed scan of rolled plan; ICC colour calibration; converted from TIFF master to JPEG access copy.\",\"quality\":\"master\",\"resolution\":\"400dpi\",\"software\":\"Zeutschel OmniScan 12\"}"^^rdf:JSON ;
     prov:wasDerivedFrom <https://data.regiadivenaria.it/source-carrier/ASTo-VR-mazzo12-n3> .
 
 
@@ -178,6 +180,7 @@ A digital photograph produced from a 1953 photographic negative depicting Villa 
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://data.heritagemalta.org/digital-surrogate/villap-photo-neg-1953-001-dig",
   "type": "DigitalSurrogate",
   "isAbout": "https://data.heritagemalta.org/place/villa-portelli",
@@ -205,6 +208,7 @@ A digital photograph produced from a 1953 photographic negative depicting Villa 
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-surrogate/context.jsonld",
+  "provType": "Entity",
   "id": "https://data.heritagemalta.org/digital-surrogate/villap-photo-neg-1953-001-dig",
   "type": "DigitalSurrogate",
   "isAbout": "https://data.heritagemalta.org/place/villa-portelli",
@@ -233,17 +237,17 @@ A digital photograph produced from a 1953 photographic negative depicting Villa 
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
-@prefix ns1: <http://www.ics.forth.gr/isl/CRMdig/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 <https://data.heritagemalta.org/digital-surrogate/villap-photo-neg-1953-001-dig> a hdto:HC5_Digital_Representation,
+        crmdig:D1_Digital_Object,
         crmdig:D9_Data_Object,
-        ns1:D1_Digital_Object ;
+        prov:Entity ;
     dct:format "image/jpeg" ;
     dct:rights "https://creativecommons.org/licenses/by-nc/4.0/" ;
     crm:P129_is_about <https://data.heritagemalta.org/place/villa-portelli> ;
-    ns1:L11i_was_output_of "{\"colourMode\":\"RGB\",\"date\":\"2023-11-08\",\"equipment\":\"Phase One iXG 50MP with copy stand\",\"method\":\"digital photography from negative\",\"operator\":\"Heritage Malta Conservation Department\",\"processingHistory\":\"35mm negative photographed on copy stand; colour correction and contrast adjustment applied.\",\"quality\":\"access copy\",\"resolution\":\"50MP\",\"software\":\"Capture One 23\"}"^^rdf:JSON ;
+    crmdig:L11i_was_output_of "{\"colourMode\":\"RGB\",\"date\":\"2023-11-08\",\"equipment\":\"Phase One iXG 50MP with copy stand\",\"method\":\"digital photography from negative\",\"operator\":\"Heritage Malta Conservation Department\",\"processingHistory\":\"35mm negative photographed on copy stand; colour correction and contrast adjustment applied.\",\"quality\":\"access copy\",\"resolution\":\"50MP\",\"software\":\"Capture One 23\"}"^^rdf:JSON ;
     prov:wasDerivedFrom <https://data.heritagemalta.org/source-carrier/photo-neg-1953-001> .
 
 
@@ -261,6 +265,7 @@ allOf:
 - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 - type: object
   required:
+  - isAbout
   - type
   - wasDerivedFrom
   - digitisationEvent
@@ -327,7 +332,7 @@ allOf:
           type: string
           description: Free-text description of post-processing steps applied after
             capture.
-      x-jsonld-id: http://www.ics.forth.gr/isl/CRMdig/L11i_was_output_of
+      x-jsonld-id: http://www.cidoc-crm.org/extensions/crmdig/L11i_was_output_of
       x-jsonld-type: '@json'
     mediaType:
       type: string
@@ -353,17 +358,17 @@ allOf:
         \"pages 3\u20135 missing due to damage\", \"recto only\"."
       x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P3_has_note
 x-jsonld-extra-terms:
-  DigitalSurrogate: http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object
+  DigitalSurrogate: http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object
 x-jsonld-prefixes:
-  crmdig: http://www.ics.forth.gr/isl/CRMdig/
+  crmdig: http://www.cidoc-crm.org/extensions/crmdig/
   prov: http://www.w3.org/ns/prov#
   dct: http://purl.org/dc/terms/
   crm: http://www.cidoc-crm.org/cidoc-crm/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.digital-surrogate
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.2'
-  dateOfLastChange: '2026-11-04'
+  version: '0.3'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -379,31 +384,134 @@ Links to the schema:
 {
   "@context": {
     "wasInfluencedBy": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
     },
     "qualifiedInfluence": {
+      "@context": {
+        "influencer": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:influencer",
+          "@type": "@id"
+        },
+        "activity": {
+          "@context": {
+            "wasAssociatedWith": {
+              "@context": {
+                "href": {
+                  "@type": "@id",
+                  "@id": "oa:hasTarget"
+                },
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            }
+          },
+          "@id": "prov:activity",
+          "@type": "@id"
+        },
+        "agent": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
+        }
+      },
       "@id": "prov:qualifiedInfluence",
       "@type": "@id"
     },
-    "type": "@type",
     "hadMember": {
       "@id": "prov:hadMember",
       "@type": "@id"
     },
     "id": "@id",
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "rdfs:label",
     "wasGeneratedBy": {
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
@@ -435,27 +543,6 @@ Links to the schema:
       "@id": "prov:wasRevisionOf",
       "@type": "@id"
     },
-    "generatedAtTime": {
-      "@id": "prov:generatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "invalidatedAtTime": {
-      "@id": "prov:invalidatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "value": "prov:value",
-    "qualifiedPrimarySource": {
-      "@id": "prov:qualifiedPrimarySource",
-      "@type": "@id"
-    },
-    "qualifiedQuotation": {
-      "@id": "prov:qualifiedQuotation",
-      "@type": "@id"
-    },
-    "qualifiedRevision": {
-      "@id": "prov:qualifiedRevision",
-      "@type": "@id"
-    },
     "atLocation": {
       "@id": "prov:atLocation",
       "@type": "@id"
@@ -480,6 +567,27 @@ Links to the schema:
       },
       "@id": "rdfs:seeAlso"
     },
+    "generatedAtTime": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "invalidatedAtTime": {
+      "@id": "prov:invalidatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "value": "prov:value",
+    "qualifiedPrimarySource": {
+      "@id": "prov:qualifiedPrimarySource",
+      "@type": "@id"
+    },
+    "qualifiedQuotation": {
+      "@id": "prov:qualifiedQuotation",
+      "@type": "@id"
+    },
+    "qualifiedRevision": {
+      "@id": "prov:qualifiedRevision",
+      "@type": "@id"
+    },
     "qualifiedGeneration": {
       "@id": "prov:qualifiedGeneration",
       "@type": "@id"
@@ -496,8 +604,18 @@ Links to the schema:
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -721,10 +839,13 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "rdfs:label",
     "identifier": "crm:P1_is_identified_by",
     "isAbout": {
       "@id": "crm:P129_is_about",
+      "@type": "@id"
+    },
+    "archivalContext": {
+      "@id": "dct:relation",
       "@type": "@id"
     },
     "mediaType": "dct:format",
@@ -741,8 +862,9 @@ Links to the schema:
       "@id": "rdf:type",
       "@type": "@id"
     },
+    "type": "@type",
     "digitisationEvent": {
-      "@id": "http://www.ics.forth.gr/isl/CRMdig/L11i_was_output_of",
+      "@id": "crmdig:L11i_was_output_of",
       "@type": "@json"
     },
     "rights": "dct:rights",
@@ -751,12 +873,17 @@ Links to the schema:
       "@type": "@id"
     },
     "completeness": "crm:P3_has_note",
-    "DigitalSurrogate": "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+    "DigitalSurrogate": "crmdig:D1_Digital_Object",
     "prov": "http://www.w3.org/ns/prov#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "dct": "http://purl.org/dc/terms/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "oa": "http://www.w3.org/ns/oa#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "dcat": "http://www.w3.org/ns/dcat#",
@@ -772,11 +899,10 @@ You can find the full JSON-LD context here:
 
 ## Sources
 
-* [CRMdig D1 Digital Object / D7 Digital Machine Event](https://www.ics.forth.gr/isl/CRMdig/)
+* [CRMdig D1 Digital Object / D7 Digital Machine Event](https://www.cidoc-crm.org/extensions/crmdig/)
 * [PROV-O: The PROV Ontology](https://www.w3.org/TR/prov-o/)
 * [IIIF Presentation API 3.0](https://iiif.io/api/presentation/3.0/)
-* [HERITALISE D8.2 CRRS-013 (Digital Surrogate / Migrated Digital Resource)](https://heritalise-eccch.eu/)
-* [HERITALISE D8.2 HM-05 (Digital Photographs, Malta)](https://heritalise-eccch.eu/)
+* [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers
 

@@ -47,10 +47,13 @@ allOf:
           - probable
           - approximate
           - uncertain
+          - unconfirmed
           description: 'Confidence level of the crosswalk between this historical
             place and its current equivalent: confirmed (identical boundary documented),
             probable (strong archival evidence), approximate (partial overlap), uncertain
-            (speculative). Maps to crm:P3_has_note.'
+            (speculative), unconfirmed (a candidate link proposed but not yet assessed
+            by a specialist; unlike uncertain, no judgement has been made). Maps to
+            crm:P3_has_note.'
           x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P3_has_note
       required:
       - mappingConfidence
@@ -59,5 +62,5 @@ x-jsonld-prefixes:
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.historical-place
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  version: '0.3'
+  dateOfLastChange: '2026-12-09'

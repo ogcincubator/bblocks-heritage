@@ -1,6 +1,8 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld",
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/restoration-2024",
+  "crmType": "crm:E5_Event",
   "identifier": "RV-INT-2024-03",
   "eventType": "http://vocab.getty.edu/aat/300053683",
   "startedAtTime": "2024-03-04T00:00:00Z",

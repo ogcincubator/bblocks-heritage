@@ -30,6 +30,7 @@
   },
   "properties": {
     "identifier": "RV-ZONE-CGA",
+    "crmType": "crm:E53_Place",
     "name": "Central Garden Axis",
     "placeType": "http://vocab.getty.edu/aat/300008087",
     "partOf": "https://heritalise-eccch.eu/resource/site/reggia-di-venaria"

@@ -1,0 +1,115 @@
+
+
+{
+  "itemIdentifier": "ogc.heritage.natural-specimen",
+  "name": "Heritage Natural Specimen",
+  "abstract": "A natural-history specimen (fossil, taxidermy mount, herbarium or zoological specimen), modelled as a CIDOC-CRM E20 Biological Object. Profile of heritage-object adding scientific name and geological age.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-09T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "dateOfLastChange": "2026-12-09",
+  "rdfType": [
+    "http://www.cidoc-crm.org/cidoc-crm/E20_Biological_Object"
+  ],
+  "sources": [
+    {
+      "title": "CIDOC-CRM E20 Biological Object",
+      "link": "https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E20"
+    },
+    {
+      "title": "Darwin Core scientificName",
+      "link": "https://dwc.tdwg.org/terms/#dwc:scientificName"
+    }
+  ],
+  "tags": [
+    "heritage",
+    "cidoc-crm",
+    "object",
+    "natural-history",
+    "fossil",
+    "taxidermy"
+  ],
+  "group": "Heritage object profiles",
+  "isProfileOf": [
+    "ogc.heritage.heritage-object"
+  ],
+  "shaclShapes": {
+    "ogc.heritage.natural-specimen": [
+      "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/shapes.shacl"
+    ],
+    "ogc.heritage.heritage-object": [
+      "https://ogcincubator.github.io/bblocks-heritage/_sources/heritage-object/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.heritage.heritage-object"
+  ],
+  "ldContext": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/context.jsonld",
+  "schema": {
+    "application/yaml": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/schema.yaml",
+    "application/json": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/schema.json"
+  },
+  "sourceSchema": "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/schema.yaml",
+  "sourceLdContext": "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/context.jsonld",
+  "resolvedSchemaProperties": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/resolvedProperties.json",
+  "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/natural-specimen/",
+  "description": "## Heritage Natural Specimen\n\nA `NaturalSpecimen` is a natural-history item held as heritage: a fossil, a taxidermy mount, a\nherbarium sheet, a zoological specimen. It is a profile of [`heritage-object`](../heritage-object)\nthat fixes `type` to `NaturalSpecimen` (`crm:E20_Biological_Object`) and adds an optional\n`scientificName` (`dwc:scientificName`, Darwin Core) and `geologicalAge` (`dct:temporal`).\n\nCIDOC-CRM 7.1.3 defines E20 as items \"which live, have lived, or are natural products of or from\nliving organisms\", so fossils and preserved animal remains qualify. Mineral and other\nnon-biological geological specimens do not: type those with the generic `HeritageObject` base.\nTaxidermy mounts are human-prepared but are treated here as natural specimens; CRM allows an item\nto be both E20 and E22, but `type` selects one class, so the dominant nature wins.\n\nMotivated by the Timespan Museum (HHAS, about 250 Jurassic fossils) and the West Highland Museum\n(WHM, Natural World taxidermy collection) requirements.\n",
+  "examples": [
+    {
+      "title": "A Jurassic ammonite fossil (HHAS)",
+      "content": "A fossil from the Helmsdale to Brora Jurassic coast, with scientific name at order level and a geological age.",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/examples/ammonite.json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/natural-specimen/example_1_1.json",
+          "sizeBytes": 436,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/object/ammonite-hhas-fossil-001\",\n  \"type\": \"NaturalSpecimen\",\n  \"identifier\": \"HHAS-FOSSIL-001\",\n  \"title\": \"Ammonite\",\n  \"description\": \"Jurassic ammonite from the East Sutherland coast, one of about 250 fossil specimens in the Timespan collection.\",\n  \"scientificName\": \"Ammonoidea\",\n  \"geologicalAge\": \"Upper Jurassic, 150-160 Ma\",\n  \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/natural-specimen/example_1_1.jsonld",
+          "sizeBytes": 557,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/object/ammonite-hhas-fossil-001\",\n  \"type\": \"NaturalSpecimen\",\n  \"identifier\": \"HHAS-FOSSIL-001\",\n  \"title\": \"Ammonite\",\n  \"description\": \"Jurassic ammonite from the East Sutherland coast, one of about 250 fossil specimens in the Timespan collection.\",\n  \"scientificName\": \"Ammonoidea\",\n  \"geologicalAge\": \"Upper Jurassic, 150-160 Ma\",\n  \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/natural-specimen/example_1_1.ttl",
+          "sizeBytes": 654,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n\n<https://heritalise-eccch.eu/resource/object/ammonite-hhas-fossil-001> a hdto:HC3_Tangible_Heritage_Entity,\n        crm:E20_Biological_Object ;\n    dct:temporal \"Upper Jurassic, 150-160 Ma\" ;\n    dwc:scientificName \"Ammonoidea\" ;\n    crm:P102_has_title \"Ammonite\" ;\n    crm:P1_is_identified_by \"HHAS-FOSSIL-001\" ;\n    crm:P3_has_note \"Jurassic ammonite from the East Sutherland coast, one of about 250 fossil specimens in the Timespan collection.\" .\n\n"
+        }
+      ]
+    },
+    {
+      "title": "A taxidermy mount (WHM)",
+      "content": "A taxidermy mount from the Natural World room, typed as a natural specimen, with scientific name and no geological age.",
+      "snippets": [
+        {
+          "language": "json",
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/natural-specimen/examples/red-deer-mount.json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/natural-specimen/example_2_1.json",
+          "sizeBytes": 279,
+          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/object/red-deer-mount-whm-nat-001\",\n  \"type\": \"NaturalSpecimen\",\n  \"identifier\": \"WHM-NAT-001\",\n  \"title\": \"Red deer stag, taxidermy mount\",\n  \"scientificName\": \"Cervus elaphus\",\n  \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/natural-specimen/example_2_1.jsonld",
+          "sizeBytes": 400,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/object/red-deer-mount-whm-nat-001\",\n  \"type\": \"NaturalSpecimen\",\n  \"identifier\": \"WHM-NAT-001\",\n  \"title\": \"Red deer stag, taxidermy mount\",\n  \"scientificName\": \"Cervus elaphus\",\n  \"hdtoType\": \"hdto:HC3_Tangible_Heritage_Entity\"\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/natural-specimen/example_2_1.ttl",
+          "sizeBytes": 451,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n\n<https://heritalise-eccch.eu/resource/object/red-deer-mount-whm-nat-001> a hdto:HC3_Tangible_Heritage_Entity,\n        crm:E20_Biological_Object ;\n    dwc:scientificName \"Cervus elaphus\" ;\n    crm:P102_has_title \"Red deer stag, taxidermy mount\" ;\n    crm:P1_is_identified_by \"WHM-NAT-001\" .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Natural Specimen\ndescription: 'A natural-history specimen (fossil, taxidermy mount, herbarium sheet,\n  zoological specimen),\n\n  modelled as a CIDOC-CRM E20 Biological Object. Profiles ogc.heritage.heritage-object:\n  it fixes\n\n  `type` to `NaturalSpecimen` and adds an optional scientific name and geological\n  age.\n\n  CRM defines E20 as items that live, have lived, or are natural products of or from\n  living\n\n  organisms, which covers fossils and preserved animal remains. Mineral and other\n  non-biological\n\n  geological specimens are not E20: use the generic `HeritageObject` base for those.\n\n  '\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml\n- type: object\n  required:\n  - type\n  properties:\n    type:\n      const: NaturalSpecimen\n      description: Fixed type token (maps to crm:E20_Biological_Object).\n    scientificName:\n      type: string\n      description: Scientific (Latin) name of the taxon, at whatever rank is known\n        (e.g. \"Ammonoidea\", \"Cervus elaphus\"). Maps to dwc:scientificName.\n      x-jsonld-id: http://rs.tdwg.org/dwc/terms/scientificName\n    geologicalAge:\n      type: string\n      description: Geological age or period of a fossil specimen, free text or a chronostratigraphic\n        term (e.g. \"Upper Jurassic\", \"150-160 Ma\"). Maps to dct:temporal.\n      x-jsonld-id: http://purl.org/dc/terms/temporal\nx-jsonld-prefixes:\n  dwc: http://rs.tdwg.org/dwc/terms/\n  dct: http://purl.org/dc/terms/\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.natural-specimen\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-09'\n",
+  "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
+  "gitPath": "_sources/natural-specimen"
+}

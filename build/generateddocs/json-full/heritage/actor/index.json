@@ -7,7 +7,7 @@
   "status": "under-development",
   "dateTimeAddition": "2026-06-25T00:00:00Z",
   "itemClass": "schema",
-  "version": "0.1",
+  "version": "0.2",
   "rdfType": [
     "http://www.cidoc-crm.org/cidoc-crm/E39_Actor"
   ],
@@ -31,6 +31,7 @@
   "isProfileOf": [
     "ogc.ogc-utils.prov-agent"
   ],
+  "dateOfLastChange": "2026-12-09",
   "shaclShapes": {
     "ogc.heritage.actor": [
       "https://ogcincubator.github.io/bblocks-heritage/_sources/actor/shapes.shacl"
@@ -42,7 +43,6 @@
   "dependsOn": [
     "ogc.ogc-utils.prov-agent"
   ],
-  "dateOfLastChange": "2026-11-04",
   "ldContext": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/context.jsonld",
   "schema": {
     "application/yaml": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/schema.yaml",
@@ -54,7 +54,7 @@
   "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/actor/",
   "validationPassed": true,
   "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/actor/",
-  "description": "## Heritage Actor\n\nAn `Actor` is a person or organization associated with cultural heritage objects, events or\nactivities \u2014 a creator, custodian, restorer, donor \u2014 modelled as a CIDOC-CRM `E39_Actor`.\n\nRather than reinventing agent identity, this block profiles\n[`ogc.ogc-utils.prov-agent`](https://ogcincubator.github.io/bblock-prov-schema/register/bblock/ogc.ogc-utils.prov-agent):\nan `Actor` *is* a PROV-O Agent. `agentType` discriminates `Person` / `Organization` /\n`SoftwareAgent` (mapped to PROV-O's corresponding RDF classes), `name` and `id` carry identity,\nand `actedOnBehalfOf` expresses delegation (e.g. a conservator acting for a museum). This block\nadds two CIDOC-CRM-specific properties: `identifier` (a local authority/catalogue number) and\n`sameAs` (a link to an external authority record, typically Getty ULAN).\n\nAs with [`place`](../place), profiling an external vocabulary means the uplifted `rdf:type` comes\nfrom PROV-O (`prov:Person`, `prov:Organization`...) rather than `crm:E39_Actor` \u2014 the SHACL shape\nhere targets by predicate (`sh:targetSubjectsOf`) rather than by class.\n\n`prov-agent` requires *exactly one* of `name` or `id` (not both): `id` is for bare references to\nan agent described elsewhere, `name` is for an inline, fully-described record like the examples\nhere. An `Actor` with its own resolvable URI should still set `id` \u2014 just not alongside `name` in\nthe same object.\n\nOther blocks reference an `Actor` by `id`:\n\n- an `event` (production, restoration) links to the `Actor`(s) who carried it out\n- a `digital-representation`'s provenance chain can attribute creation/digitisation to an `Actor`\n  via the imported PROV blocks\n",
+  "description": "## Heritage Actor\n\nAn `Actor` is a person or organization associated with cultural heritage objects, events or\nactivities \u2014 a creator, custodian, restorer, donor \u2014 modelled as a CIDOC-CRM `E39_Actor`.\n\nRather than reinventing agent identity, this block profiles\n[`ogc.ogc-utils.prov-agent`](https://ogcincubator.github.io/bblock-prov-schema/register/bblock/ogc.ogc-utils.prov-agent):\nan `Actor` *is* a PROV-O Agent. `agentType` discriminates `prov:Person` / `prov:Organization` /\n`prov:SoftwareAgent` (written as compact IRIs, which map to PROV-O's classes; a bare\n`Person` would expand as a relative IRI), `name` and `id` carry identity,\nand `actedOnBehalfOf` expresses delegation (e.g. a conservator acting for a museum). This block\nadds two CIDOC-CRM-specific properties: `identifier` (a local authority/catalogue number) and\n`sameAs` (a link to an external authority record, typically Getty ULAN).\n\nAs with [`place`](../place), profiling an external vocabulary means the uplifted `rdf:type` comes\nfrom PROV-O (`prov:Person`, `prov:Organization`...) rather than `crm:E39_Actor` \u2014 the SHACL shape\nhere targets by predicate (`sh:targetSubjectsOf`) rather than by class.\n\n`prov-agent` requires *exactly one* of `name` or `id` (not both): `id` is for bare references to\nan agent described elsewhere, `name` is for an inline, fully-described record like the examples\nhere. An `Actor` with its own resolvable URI should still set `id` \u2014 just not alongside `name` in\nthe same object.\n\nOther blocks reference an `Actor` by `id`:\n\n- an `event` (production, restoration) links to the `Actor`(s) who carried it out\n- a `digital-representation`'s provenance chain can attribute creation/digitisation to an `Actor`\n  via the imported PROV blocks\n",
   "examples": [
     {
       "title": "A named restorer matched to a Getty ULAN authority record",
@@ -64,20 +64,20 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/actor/examples/restorer.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/actor/example_1_1.json",
-          "sizeBytes": 210,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\",\n  \"agentType\": \"Person\",\n  \"name\": \"Giulia Bianchi\",\n  \"identifier\": \"RV-STAFF-042\",\n  \"sameAs\": \"http://vocab.getty.edu/ulan/500123456\"\n}\n"
+          "sizeBytes": 238,
+          "code": "{\n  \"provType\": \"Agent\",\n  \"id\": \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\",\n  \"agentType\": \"prov:Person\",\n  \"name\": \"Giulia Bianchi\",\n  \"identifier\": \"RV-STAFF-042\",\n  \"sameAs\": \"http://vocab.getty.edu/ulan/500123456\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/actor/example_1_1.jsonld",
-          "sizeBytes": 320,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\",\n  \"agentType\": \"Person\",\n  \"name\": \"Giulia Bianchi\",\n  \"identifier\": \"RV-STAFF-042\",\n  \"sameAs\": \"http://vocab.getty.edu/ulan/500123456\"\n}"
+          "sizeBytes": 348,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/context.jsonld\",\n  \"provType\": \"Agent\",\n  \"id\": \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\",\n  \"agentType\": \"prov:Person\",\n  \"name\": \"Giulia Bianchi\",\n  \"identifier\": \"RV-STAFF-042\",\n  \"sameAs\": \"http://vocab.getty.edu/ulan/500123456\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/actor/example_1_1.ttl",
-          "sizeBytes": 416,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\n<https://heritalise-eccch.eu/resource/actor/giulia-bianchi> a prov:Person ;\n    rdfs:label \"Giulia Bianchi\" ;\n    crm:P1_is_identified_by \"RV-STAFF-042\" ;\n    owl:sameAs <http://vocab.getty.edu/ulan/500123456> .\n\n"
+          "sizeBytes": 443,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\n<https://heritalise-eccch.eu/resource/actor/giulia-bianchi> a prov:Agent ;\n    rdfs:label \"Giulia Bianchi\" ;\n    crm:P1_is_identified_by \"RV-STAFF-042\" ;\n    owl:sameAs <http://vocab.getty.edu/ulan/500123456> ;\n    prov:type prov:Person .\n\n"
         }
       ]
     },
@@ -89,25 +89,25 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/actor/examples/minimal.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/actor/example_2_1.json",
-          "sizeBytes": 164,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/actor/unidentified-venaria-court-painter-workshop\",\n  \"name\": \"Workshop of an unidentified Venaria court painter\"\n}\n"
+          "sizeBytes": 187,
+          "code": "{\n  \"provType\": \"Agent\",\n  \"id\": \"https://heritalise-eccch.eu/resource/actor/unidentified-venaria-court-painter-workshop\",\n  \"name\": \"Workshop of an unidentified Venaria court painter\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/actor/example_2_1.jsonld",
-          "sizeBytes": 274,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/actor/unidentified-venaria-court-painter-workshop\",\n  \"name\": \"Workshop of an unidentified Venaria court painter\"\n}"
+          "sizeBytes": 297,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/actor/context.jsonld\",\n  \"provType\": \"Agent\",\n  \"id\": \"https://heritalise-eccch.eu/resource/actor/unidentified-venaria-court-painter-workshop\",\n  \"name\": \"Workshop of an unidentified Venaria court painter\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/actor/example_2_1.ttl",
-          "sizeBytes": 212,
-          "code": "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\n<https://heritalise-eccch.eu/resource/actor/unidentified-venaria-court-painter-workshop> rdfs:label \"Workshop of an unidentified Venaria court painter\" .\n\n"
+          "sizeBytes": 276,
+          "code": "@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n\n<https://heritalise-eccch.eu/resource/actor/unidentified-venaria-court-painter-workshop> a prov:Agent ;\n    rdfs:label \"Workshop of an unidentified Venaria court painter\" .\n\n"
         }
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Actor\ndescription: 'A person or organization associated with cultural heritage objects,\n  events or activities,\n\n  modelled as a CIDOC-CRM E39 Actor. Profiles PROV-O''s Agent (`agentType` discriminates\n\n  Person/Organization/SoftwareAgent) and adds a local identifier and an external authority\n\n  match, typically Getty ULAN.\n\n  '\nallOf:\n- $ref: https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-agent/schema.yaml\n- type: object\n  properties:\n    identifier:\n      type: string\n      description: A local authority or catalogue identifier (CIDOC-CRM P1_is_identified_by).\n      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n    sameAs:\n      type: string\n      format: uri\n      description: URI of an equivalent record in an external authority, typically\n        Getty ULAN (owl:sameAs).\n      x-jsonld-id: http://www.w3.org/2002/07/owl#sameAs\n      x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  crm: http://www.cidoc-crm.org/cidoc-crm/\n  owl: http://www.w3.org/2002/07/owl#\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.actor\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-06-25'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage Actor\ndescription: 'A person or organization associated with cultural heritage objects,\n  events or activities,\n\n  modelled as a CIDOC-CRM E39 Actor. Profiles PROV-O''s Agent (`agentType` discriminates\n\n  Person/Organization/SoftwareAgent) and adds a local identifier and an external authority\n\n  match, typically Getty ULAN.\n\n  '\nallOf:\n- $ref: https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-agent/schema.yaml\n- type: object\n  properties:\n    identifier:\n      type: string\n      description: A local authority or catalogue identifier (CIDOC-CRM P1_is_identified_by).\n      x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by\n    sameAs:\n      type: string\n      format: uri\n      description: URI of an equivalent record in an external authority, typically\n        Getty ULAN (owl:sameAs).\n      x-jsonld-id: http://www.w3.org/2002/07/owl#sameAs\n      x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  crm: http://www.cidoc-crm.org/cidoc-crm/\n  owl: http://www.w3.org/2002/07/owl#\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.actor\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.2'\n  dateOfLastChange: '2026-12-09'\n",
   "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
   "gitPath": "_sources/actor"
 }

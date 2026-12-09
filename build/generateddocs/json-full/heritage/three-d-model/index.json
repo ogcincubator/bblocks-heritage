@@ -16,6 +16,17 @@
     {
       "title": "OGC 3D Tiles",
       "link": "https://www.ogc.org/standard/3dtiles/"
+    },
+    {
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    }
+  ],
+  "links": [
+    {
+      "title": "ECHOES project (ECCCH)",
+      "href": "https://www.echoes-eccch.eu/",
+      "rel": "related"
     }
   ],
   "tags": [
@@ -28,7 +39,7 @@
   "isProfileOf": [
     "ogc.heritage.digital-representation"
   ],
-  "dateOfLastChange": "2026-11-04",
+  "dateOfLastChange": "2026-12-09",
   "shaclShapes": {
     "ogc.heritage.three-d-model": [
       "https://ogcincubator.github.io/bblocks-heritage/_sources/three-d-model/shapes.shacl"
@@ -63,20 +74,20 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/three-d-model/examples/gltf.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/three-d-model/example_1_1.json",
-          "sizeBytes": 421,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-model-01\",\n  \"identifier\": \"RV-GG-014-3D-01\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\",\n  \"mediaType\": \"model/gltf-binary\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC8_3D_Model\"\n}\n"
+          "sizeBytes": 445,
+          "code": "{\n  \"provType\": \"Entity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-model-01\",\n  \"identifier\": \"RV-GG-014-3D-01\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\",\n  \"mediaType\": \"model/gltf-binary\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC8_3D_Model\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/three-d-model/example_1_1.jsonld",
-          "sizeBytes": 539,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/three-d-model/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-model-01\",\n  \"identifier\": \"RV-GG-014-3D-01\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\",\n  \"mediaType\": \"model/gltf-binary\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC8_3D_Model\"\n}"
+          "sizeBytes": 563,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/three-d-model/context.jsonld\",\n  \"provType\": \"Entity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-model-01\",\n  \"identifier\": \"RV-GG-014-3D-01\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/great-gallery-painting-014\",\n  \"mediaType\": \"model/gltf-binary\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/giulia-bianchi\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC8_3D_Model\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/three-d-model/example_1_1.ttl",
-          "sizeBytes": 671,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-model-01> a hdto:HC8_3D_Model,\n        crmdig:D9_Data_Object ;\n    dct:format \"model/gltf-binary\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;\n    crm:P1_is_identified_by \"RV-GG-014-3D-01\" ;\n    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/giulia-bianchi> .\n\n"
+          "sizeBytes": 692,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-model-01> a hdto:HC8_3D_Model,\n        crmdig:D9_Data_Object,\n        prov:Entity ;\n    dct:format \"model/gltf-binary\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;\n    crm:P1_is_identified_by \"RV-GG-014-3D-01\" ;\n    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/giulia-bianchi> .\n\n"
         }
       ]
     },
@@ -88,25 +99,25 @@
           "language": "json",
           "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/three-d-model/examples/malta-artefact-model.json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/three-d-model/example_2_1.json",
-          "sizeBytes": 492,
-          "code": "{\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/villa-portelli-balustrade-gltf\",\n  \"identifier\": \"MT-3D-BAL-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/south-balustrade\",\n  \"mediaType\": \"model/gltf+json\",\n  \"url\": \"https://heritalise-eccch.eu/resource/files/south-balustrade.gltf\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/heritage-malta-digitisation\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC8_3D_Model\"\n}\n"
+          "sizeBytes": 516,
+          "code": "{\n  \"provType\": \"Entity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/villa-portelli-balustrade-gltf\",\n  \"identifier\": \"MT-3D-BAL-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/south-balustrade\",\n  \"mediaType\": \"model/gltf+json\",\n  \"url\": \"https://heritalise-eccch.eu/resource/files/south-balustrade.gltf\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/heritage-malta-digitisation\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC8_3D_Model\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/three-d-model/example_2_1.jsonld",
-          "sizeBytes": 610,
-          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/three-d-model/context.jsonld\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/villa-portelli-balustrade-gltf\",\n  \"identifier\": \"MT-3D-BAL-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/south-balustrade\",\n  \"mediaType\": \"model/gltf+json\",\n  \"url\": \"https://heritalise-eccch.eu/resource/files/south-balustrade.gltf\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/heritage-malta-digitisation\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC8_3D_Model\"\n}"
+          "sizeBytes": 634,
+          "code": "{\n  \"@context\": \"https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/three-d-model/context.jsonld\",\n  \"provType\": \"Entity\",\n  \"id\": \"https://heritalise-eccch.eu/resource/digital/villa-portelli-balustrade-gltf\",\n  \"identifier\": \"MT-3D-BAL-001\",\n  \"isAbout\": \"https://heritalise-eccch.eu/resource/object/south-balustrade\",\n  \"mediaType\": \"model/gltf+json\",\n  \"url\": \"https://heritalise-eccch.eu/resource/files/south-balustrade.gltf\",\n  \"wasAttributedTo\": [\n    \"https://heritalise-eccch.eu/resource/actor/heritage-malta-digitisation\"\n  ],\n  \"crmdigType\": \"crmdig:D9_Data_Object\",\n  \"hdtoType\": \"hdto:HC8_3D_Model\"\n}"
         },
         {
           "language": "ttl",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/tests/heritage/three-d-model/example_2_1.ttl",
-          "sizeBytes": 798,
-          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/digital/villa-portelli-balustrade-gltf> a hdto:HC8_3D_Model,\n        crmdig:D9_Data_Object ;\n    dct:format \"model/gltf+json\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/object/south-balustrade> ;\n    crm:P1_is_identified_by \"MT-3D-BAL-001\" ;\n    dcat:accessURL <https://heritalise-eccch.eu/resource/files/south-balustrade.gltf> ;\n    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/heritage-malta-digitisation> .\n\n"
+          "sizeBytes": 819,
+          "code": "@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .\n@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dct: <http://purl.org/dc/terms/> .\n@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n\n<https://heritalise-eccch.eu/resource/digital/villa-portelli-balustrade-gltf> a hdto:HC8_3D_Model,\n        crmdig:D9_Data_Object,\n        prov:Entity ;\n    dct:format \"model/gltf+json\" ;\n    crm:P129_is_about <https://heritalise-eccch.eu/resource/object/south-balustrade> ;\n    crm:P1_is_identified_by \"MT-3D-BAL-001\" ;\n    dcat:accessURL <https://heritalise-eccch.eu/resource/files/south-balustrade.gltf> ;\n    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/heritage-malta-digitisation> .\n\n"
         }
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage 3D Model\ndescription: 'A `digital-representation` constrained to real-time 3D model formats:\n  glTF (binary or JSON),\n\n  Wavefront OBJ, or an OGC 3D Tiles tileset (D8.2 profile B).\n\n  '\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml\n- type: object\n  required:\n  - mediaType\n  properties:\n    hdtoType:\n      const: hdto:HC8_3D_Model\n      description: \"Narrows the inherited hdtoType (from digital-representation) to\n        HC8 \\u2014 this block's own specific HDTO class (HC8 \\u2291 HC5 per D7.1).\"\n    mediaType:\n      type: string\n      enum:\n      - model/gltf-binary\n      - model/gltf+json\n      - model/obj\n      - application/json\n      description: '`model/gltf-binary` (.glb) or `model/gltf+json` (.gltf) for glTF\n        2.0, `model/obj` for Wavefront OBJ, or `application/json` for an OGC 3D Tiles\n        tileset.'\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.three-d-model\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.3'\n  dateOfLastChange: '2026-11-04'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Heritage 3D Model\ndescription: 'A `digital-representation` constrained to real-time 3D model formats:\n  glTF (binary or JSON),\n\n  Wavefront OBJ, or an OGC 3D Tiles tileset (D8.2 profile B).\n\n  '\nallOf:\n- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml\n- type: object\n  required:\n  - isAbout\n  - mediaType\n  properties:\n    hdtoType:\n      const: hdto:HC8_3D_Model\n      description: \"Narrows the inherited hdtoType (from digital-representation) to\n        HC8 \\u2014 this block's own specific HDTO class (HC8 \\u2291 HC5 per D7.1).\"\n    mediaType:\n      type: string\n      enum:\n      - model/gltf-binary\n      - model/gltf+json\n      - model/obj\n      - application/json\n      description: '`model/gltf-binary` (.glb) or `model/gltf+json` (.gltf) for glTF\n        2.0, `model/obj` for Wavefront OBJ, or `application/json` for an OGC 3D Tiles\n        tileset.'\nx-bblocks-metadata:\n  itemIdentifier: ogc.heritage.three-d-model\n  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json\n  version: '0.3'\n  dateOfLastChange: '2026-12-09'\n",
   "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
   "gitPath": "_sources/three-d-model"
 }

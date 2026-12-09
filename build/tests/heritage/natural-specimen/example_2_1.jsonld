@@ -1,0 +1,9 @@
+{
+  "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/natural-specimen/context.jsonld",
+  "id": "https://heritalise-eccch.eu/resource/object/red-deer-mount-whm-nat-001",
+  "type": "NaturalSpecimen",
+  "identifier": "WHM-NAT-001",
+  "title": "Red deer stag, taxidermy mount",
+  "scientificName": "Cervus elaphus",
+  "hdtoType": "hdto:HC3_Tangible_Heritage_Entity"
+}

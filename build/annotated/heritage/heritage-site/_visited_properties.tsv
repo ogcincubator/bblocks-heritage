@@ -150,13 +150,19 @@ path	@id	schema
 /place/_oneOf/16/geometries/_oneOf/2/type		https://beta.schemas.opengis.net/json-fg/geometry-object.json
 /place/_oneOf/16/bbox		https://beta.schemas.opengis.net/json-fg/geometry-object.json
 /place/_oneOf/17/type		https://beta.schemas.opengis.net/json-fg/geometry-object.json
+/properties/crmType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
 /properties/identifier	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
-/properties/name	http://www.cidoc-crm.org/cidoc-crm/P87_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
+/properties/name	http://www.w3.org/2000/01/rdf-schema#label	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /properties/placeType	http://www.cidoc-crm.org/cidoc-crm/P2_has_type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /properties/partOf	http://www.cidoc-crm.org/cidoc-crm/P89_falls_within	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /properties/sameAs	http://www.w3.org/2002/07/owl#sameAs	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /properties/siteType	http://www.cidoc-crm.org/cidoc-crm/P2_has_type	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
 /properties/designation	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
+/properties/designation/reference	http://www.cidoc-crm.org/cidoc-crm/P190_has_symbolic_content	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
+/properties/designation/authority	http://purl.org/dc/terms/publisher	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
+/properties/designation/category	http://purl.org/dc/terms/type	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
+/properties/designation/uri	@id	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
+/properties/theme	http://purl.org/dc/terms/subject	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
 /properties/responsibleOrganisation	http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
 /properties/rights	http://purl.org/dc/terms/rights	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml
 /properties/hdtoType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	/github/workspace/build/annotated/heritage/heritage-site/schema.yaml

@@ -1,5 +1,6 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/derived-survey-product/context.jsonld",
+  "provType": "Entity",
   "type": "DerivedSurveyProduct",
   "id": "https://heritalise-eccch.eu/resource/product/gc-ceiling-mesh-2024",
   "title": "Triangulated Mesh \u2014 Galleria Grande Ceiling (derived from TLS 2024)",

@@ -1,0 +1,8 @@
+{
+  "id": "https://heritalise-eccch.eu/resource/device/artec-leo-timespan",
+  "provType": "Agent",
+  "name": "Artec Leo 3D scanner",
+  "model": "Leo",
+  "manufacturer": "Artec 3D",
+  "crmdigType": "crmdig:D8_Digital_Device"
+}

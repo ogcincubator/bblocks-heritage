@@ -1,5 +1,4 @@
 Validation report for ogc.heritage.historical-statement - Historical Statement
-Generated 2026-11-04T11:33:25.104248+00:00
 === Files ===
 Using examples/venaria_attribution.json from examples
 JSON-LD context is present - uplifting
@@ -12,10 +11,7 @@ Validation passed
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/historical-statement/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/historical-statement/shapes.shacl: no results
 Focus nodes for _sources/historical-statement/shapes.shacl:
  - Shape <file:///github/workspace/_sources/historical-statement/shapes.shacl#HistoricalStatementShape>: <https://data.regiadivenaria.it/historical-statement/attr-morello-galleria-grande-2024-001>
 

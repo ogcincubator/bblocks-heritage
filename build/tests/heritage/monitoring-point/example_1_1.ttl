@@ -2,10 +2,15 @@
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
 
-<https://heritalise-eccch.eu/resource/monitoring-point/venaria-gg-b07-rh01> a crmdig:D8_Digital_Device ;
+<https://heritalise-eccch.eu/resource/monitoring-point/venaria-gg-b07-rh01> a crmdig:D8_Digital_Device,
+        sosa:Sensor ;
+    rdfs:label "Galleria Grande Bay 7 — Relative Humidity Sensor RH01" ;
     crm:P1_is_identified_by "RV-MP-GG-B07-RH01" ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300379649> ;
+    crm:P3_has_note "Capacitive relative humidity sensor mounted at 2.5 m height on the north wall of bay 7, Galleria Grande. Primary MHS hotspot for microclimate monitoring in the painted vault zone." ;
     crm:P44_has_condition "active" ;
     crm:P50_has_current_keeper "Consorzio delle Residenze Reali Sabaude" ;
     crm:P53_has_former_or_current_location <https://heritalise-eccch.eu/resource/space/galleria-grande-bay-7> ;

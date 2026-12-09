@@ -29,7 +29,7 @@
     ]
   },
   "properties": {
-    "choType": "HeritageObject",
+    "choType": "HumanMadeObject",
     "identifier": "MT-BLD-VP-01",
     "title": "Villa Portelli \u2014 Main Villa Building",
     "description": "The principal residential building of Villa Portelli, a historic Baroque-era villa in Malta.",

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Architectural Space",
-  "description": "An interior room, bay, hall, corridor, vault, opening or zone within a building, modelled\nas a CIDOC-CRM E22 Man-Made Object. Profiles ogc.heritage.heritage-object-feature and adds\nthe containment link to a parent building, historical name crosswalk (for legacy\nGuarini-style inventories), floor/bay subdivision identifiers and an optional IFC IfcSpace\nreference. Geometry (footprint) is inherited from heritage-object-feature: embedded\ndirectly, given by reference/topology, or omitted entirely.\n\nInstances carry `properties.choType: \"HeritageObject\"` (inherited). Space category is\nconveyed via `properties.objectType` (Getty AAT room/space concept).\n",
+  "description": "An interior room, bay, hall, corridor, vault, opening or zone within a building, modelled\nas a CIDOC-CRM E22 Human-Made Object. Profiles ogc.heritage.heritage-object-feature and adds\nthe containment link to a parent building, historical name crosswalk (for legacy\nGuarini-style inventories), floor/bay subdivision identifiers and an optional IFC IfcSpace\nreference. Geometry (footprint) is inherited from heritage-object-feature: embedded\ndirectly, given by reference/topology, or omitted entirely.\n\nInstances carry `properties.choType: \"HumanMadeObject\"`. Space category is\nconveyed via `properties.objectType` (Getty AAT room/space concept).\n",
   "allOf": [
     {
       "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/schema.json"
@@ -12,6 +12,10 @@
         "properties": {
           "type": "object",
           "properties": {
+            "choType": {
+              "const": "HumanMadeObject",
+              "description": "Narrows the inherited choType enum to crm:E22_Human-Made_Object: rooms and spaces are human-made."
+            },
             "parentBuilding": {
               "type": "string",
               "format": "uri",
@@ -70,6 +74,18 @@
               "type": "boolean",
               "description": "True when environmental or condition monitoring equipment is deployed in this space (links to monitoring-point records)."
             },
+            "area": {
+              "type": "string",
+              "description": "Floor area with units, free text (e.g. \"35 m2\"). Maps to dct:extent.",
+              "x-jsonld-id": "http://purl.org/dc/terms/extent"
+            },
+            "originalFunction": {
+              "type": "string",
+              "format": "uri",
+              "description": "The function the space was originally built for, as a controlled vocabulary URI (e.g. Getty AAT). Maps to crm:P103_was_intended_for.",
+              "x-jsonld-id": "http://www.cidoc-crm.org/cidoc-crm/P103_was_intended_for",
+              "x-jsonld-type": "@id"
+            },
             "ifcSpaceRef": {
               "type": "string",
               "description": "IFC Global ID (GUID) of the corresponding IfcSpace element in an HBIM model, when available (crm:P1_is_identified_by).",
@@ -81,12 +97,13 @@
     }
   ],
   "x-jsonld-prefixes": {
-    "crm": "http://www.cidoc-crm.org/cidoc-crm/"
+    "crm": "http://www.cidoc-crm.org/cidoc-crm/",
+    "dct": "http://purl.org/dc/terms/"
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.architectural-space",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.2",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.4",
+    "dateOfLastChange": "2026-12-09"
   }
 }

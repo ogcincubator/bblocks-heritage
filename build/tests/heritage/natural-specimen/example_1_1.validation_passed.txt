@@ -1,0 +1,24 @@
+Validation report for ogc.heritage.natural-specimen - Heritage Natural Specimen
+=== Files ===
+Using examples/ammonite.json from examples
+JSON-LD context is present - uplifting
+Output JSON-LD example_1_1.jsonld created
+Output Turtle example_1_1.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/natural-specimen/shapes.shacl: no results
+Focus nodes for _sources/natural-specimen/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/natural-specimen/shapes.shacl#NaturalSpecimenShape>: <https://heritalise-eccch.eu/resource/object/ammonite-hhas-fossil-001>
+
+Validation result for _sources/heritage-object/shapes.shacl: no results
+Focus nodes for _sources/heritage-object/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HC3TangibleHeritageEntityShape>: <https://heritalise-eccch.eu/resource/object/ammonite-hhas-fossil-001>
+ - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HeritageObjectLinksAreIRIs>: <https://heritalise-eccch.eu/resource/object/ammonite-hhas-fossil-001>
+
+=== End SHACL ===
+

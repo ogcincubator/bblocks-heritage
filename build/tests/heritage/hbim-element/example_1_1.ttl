@@ -1,0 +1,37 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
+@prefix hbim: <https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#> .
+@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/synthetic/hbim-element/SynGuid000000000000001> a hdto:HC5_Digital_Representation,
+        crmdig:D9_Data_Object,
+        prov:Entity ;
+    crm:P1_is_identified_by "SynGuid000000000000001" ;
+    hbim:ifcClass "IFCSTAIR" ;
+    hbim:ifcGlobalId "SynGuid000000000000001" ;
+    hbim:ifcProperty [ hbim:lexicalValue "150." ;
+            hbim:propertyName "RiserHeight" ;
+            hbim:propertySet "Pset_StairCommon" ;
+            hbim:unit "mm" ;
+            hbim:value 1.5e+02 ;
+            hbim:valueType "IFCPOSITIVELENGTHMEASURE" ],
+        [ hbim:lexicalValue "4." ;
+            hbim:propertyName "NumberOfRiser" ;
+            hbim:propertySet "Pset_StairCommon" ;
+            hbim:unit "1" ;
+            hbim:value 4 ;
+            hbim:valueType "IFCCOUNTMEASURE" ],
+        [ hbim:lexicalValue ".F." ;
+            hbim:propertyName "IsExternal" ;
+            hbim:propertySet "Pset_StairCommon" ;
+            hbim:value false ;
+            hbim:valueType "IFCBOOLEAN" ] ;
+    hbim:ifcStepId "2011" ;
+    hbim:ifcTag "902001" ;
+    hbim:modelIdentifier "SYN-MODEL-EXAMPLE_Complete" ;
+    hbim:sourceCategory "Stairs" ;
+    hbim:sourceFamilyName "Stair" ;
+    hbim:sourceTypeName "SYN_Stair_Type_A" .
+

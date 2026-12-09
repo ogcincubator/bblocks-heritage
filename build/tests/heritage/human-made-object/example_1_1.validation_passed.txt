@@ -1,0 +1,24 @@
+Validation report for ogc.heritage.human-made-object - Heritage Human-Made Object
+=== Files ===
+Using examples/fishing-creel.json from examples
+JSON-LD context is present - uplifting
+Output JSON-LD example_1_1.jsonld created
+Output Turtle example_1_1.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/human-made-object/shapes.shacl: no results
+Focus nodes for _sources/human-made-object/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/human-made-object/shapes.shacl#HumanMadeObjectShape>: <https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45>
+
+Validation result for _sources/heritage-object/shapes.shacl: no results
+Focus nodes for _sources/heritage-object/shapes.shacl:
+ - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HC3TangibleHeritageEntityShape>: <https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45>
+ - Shape <file:///github/workspace/_sources/heritage-object/shapes.shacl#HeritageObjectLinksAreIRIs>: <https://heritalise-eccch.eu/resource/object/fishing-creel-whm-1923-45>
+
+=== End SHACL ===
+

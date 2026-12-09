@@ -1,7 +1,7 @@
 
 # Heritage Digital Representation (Schema)
 
-`ogc.heritage.digital-representation` *v0.3*
+`ogc.heritage.digital-representation` *v0.5*
 
 A digital asset (image, 3D model, document...) representing or documenting a heritage object, modelled as a CIDOC-CRM E73 Information Object and profiling the PROV-O Entity.
 
@@ -16,7 +16,7 @@ represents or documents a heritage object, modelled as a CIDOC-CRM `E73_Informat
 
 Like `actor` and `event`, this block profiles a PROV-O class: a `DigitalRepresentation` *is* a
 PROV-O `Entity`, so its provenance chain (`wasAttributedTo`, `wasGeneratedBy`, `wasDerivedFrom`)
-comes for free from `ogc.ogc-utils.prov-entity`. This block adds `isAbout` (a required link back
+comes for free from `ogc.ogc-utils.prov-entity`. This block adds `isAbout` (an optional link back
 to the [`heritage-object`](../heritage-object) it represents), `mediaType` and an optional
 `persistentIdentifier`.
 
@@ -28,6 +28,10 @@ format-specific profiles constrain it for a particular kind of asset:
   persistent identifier (profile C)
 - [`fabrication-output`](../fabrication-output) — STL/3MF outputs with a mandatory PROV
   derivation chain back to their source 3D model (profile F)
+- [`audiovisual-resource`](../audiovisual-resource) — audio/video resources (HC7); the
+  [`oral-history`](../oral-history) profile builds on it
+- [`virtual-reconstruction`](../virtual-reconstruction) — reconstructions of lost or past states,
+  with the period depicted and the evidence they rest on (HC7)
 
 ## HDTO alignment
 
@@ -42,7 +46,7 @@ asserted on a plain JSON-LD parse, no post-processing step needed:
   than left as documentation-only metadata.
 - `hdtoType`, required with an `enum` of `hdto:HC5_Digital_Representation` /
   `hdto:HC7_Digital_Audiovisual_Object` / `hdto:HC8_3D_Model` (HC7/HC8 ⊑ HC5 per D7.1).
-  `oral-history` and `three-d-model` narrow this to their own specific HC7/HC8 `const` via their
+  `audiovisual-resource` (and `oral-history` through it) and `three-d-model` narrow this to their own specific HC7/HC8 `const` via their
   own schema; a plain `digital-representation` or `archival-document` instance defaults to HC5.
 
 **Cross-block D9 collision, resolved:** `derived-survey-product` also profiles this block and
@@ -66,6 +70,7 @@ A photograph of the Great Gallery ceiling painting, attributed to the photograph
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-photo-01",
   "identifier": "RV-GG-014-PHOTO-01",
   "isAbout": "https://heritalise-eccch.eu/resource/object/great-gallery-painting-014",
@@ -84,6 +89,7 @@ A photograph of the Great Gallery ceiling painting, attributed to the photograph
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-photo-01",
   "identifier": "RV-GG-014-PHOTO-01",
   "isAbout": "https://heritalise-eccch.eu/resource/object/great-gallery-painting-014",
@@ -106,7 +112,8 @@ A photograph of the Great Gallery ceiling painting, attributed to the photograph
 @prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://heritalise-eccch.eu/resource/digital/great-gallery-painting-014-photo-01> a hdto:HC5_Digital_Representation,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     dct:format "image/jpeg" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/object/great-gallery-painting-014> ;
     crm:P1_is_identified_by "RV-GG-014-PHOTO-01",
@@ -122,6 +129,7 @@ Only `id` and `isAbout` are required — media type, attribution and persistent 
 #### json
 ```json
 {
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/fishing-creel-photo-01",
   "isAbout": "https://heritalise-eccch.eu/resource/object/fishing-creel",
   "crmdigType": "crmdig:D9_Data_Object",
@@ -134,6 +142,7 @@ Only `id` and `isAbout` are required — media type, attribution and persistent 
 ```jsonld
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/fishing-creel-photo-01",
   "isAbout": "https://heritalise-eccch.eu/resource/object/fishing-creel",
   "crmdigType": "crmdig:D9_Data_Object",
@@ -146,9 +155,11 @@ Only `id` and `isAbout` are required — media type, attribution and persistent 
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 
 <https://heritalise-eccch.eu/resource/digital/fishing-creel-photo-01> a hdto:HC5_Digital_Representation,
-        crmdig:D9_Data_Object ;
+        crmdig:D9_Data_Object,
+        prov:Entity ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/object/fishing-creel> .
 
 
@@ -182,8 +193,20 @@ $defs:
         type: string
         format: uri
         description: URI of the heritage object (or other CRM entity) this digital
-          asset represents or documents (CIDOC-CRM P129_is_about).
+          asset represents or documents (CIDOC-CRM P129_is_about). Optional on the
+          base block (HDTO does not require HP22), so that assets whose subject is
+          not yet established can be exchanged without asserting one; profiles that
+          need it (surrogates, 3D models, ...) require it themselves.
         x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P129_is_about
+        x-jsonld-type: '@id'
+      archivalContext:
+        type: string
+        format: uri
+        description: 'URI of the place, collection or other record under which this
+          asset is filed or catalogued in an archive (dct:relation). Deliberately
+          weak: it records archival association only, and asserts neither that the
+          asset depicts the context nor that it is about it (use `isAbout` for that).'
+        x-jsonld-id: http://purl.org/dc/terms/relation
         x-jsonld-type: '@id'
       mediaType:
         type: string
@@ -224,12 +247,11 @@ $defs:
         description: "HDTO co-type (D7.1). Maps via context directly to rdf:type.
           Required on every instance; value must be HC5 (the family default \u2014
           used when this block is not further profiled) or one of HC5's own HDTO subclasses
-          HC7/HC8, which `oral-history`/`three-d-model` narrow to via their own fixed
-          `const`."
+          HC7/HC8, which `audiovisual-resource`/`three-d-model` narrow to via their
+          own fixed `const`."
         x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#type
         x-jsonld-type: '@id'
     required:
-    - isAbout
     - crmdigType
     - hdtoType
 allOf:
@@ -245,8 +267,8 @@ x-jsonld-prefixes:
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.digital-representation
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.3'
-  dateOfLastChange: '2026-11-04'
+  version: '0.5'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -262,10 +284,98 @@ Links to the schema:
 {
   "@context": {
     "wasInfluencedBy": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
     },
     "qualifiedInfluence": {
+      "@context": {
+        "influencer": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:influencer",
+          "@type": "@id"
+        },
+        "activity": {
+          "@context": {
+            "wasAssociatedWith": {
+              "@context": {
+                "href": {
+                  "@type": "@id",
+                  "@id": "oa:hasTarget"
+                },
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            }
+          },
+          "@id": "prov:activity",
+          "@type": "@id"
+        },
+        "agent": {
+          "@context": {
+            "href": {
+              "@type": "@id",
+              "@id": "oa:hasTarget"
+            },
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
+        }
+      },
       "@id": "prov:qualifiedInfluence",
       "@type": "@id"
     },
@@ -275,17 +385,33 @@ Links to the schema:
     },
     "id": "@id",
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "rdfs:label",
     "wasGeneratedBy": {
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
+      "@context": {
+        "href": {
+          "@type": "@id",
+          "@id": "oa:hasTarget"
+        },
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
@@ -317,27 +443,6 @@ Links to the schema:
       "@id": "prov:wasRevisionOf",
       "@type": "@id"
     },
-    "generatedAtTime": {
-      "@id": "prov:generatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "invalidatedAtTime": {
-      "@id": "prov:invalidatedAtTime",
-      "@type": "xsd:dateTime"
-    },
-    "value": "prov:value",
-    "qualifiedPrimarySource": {
-      "@id": "prov:qualifiedPrimarySource",
-      "@type": "@id"
-    },
-    "qualifiedQuotation": {
-      "@id": "prov:qualifiedQuotation",
-      "@type": "@id"
-    },
-    "qualifiedRevision": {
-      "@id": "prov:qualifiedRevision",
-      "@type": "@id"
-    },
     "atLocation": {
       "@id": "prov:atLocation",
       "@type": "@id"
@@ -362,6 +467,27 @@ Links to the schema:
       },
       "@id": "rdfs:seeAlso"
     },
+    "generatedAtTime": {
+      "@id": "prov:generatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "invalidatedAtTime": {
+      "@id": "prov:invalidatedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "value": "prov:value",
+    "qualifiedPrimarySource": {
+      "@id": "prov:qualifiedPrimarySource",
+      "@type": "@id"
+    },
+    "qualifiedQuotation": {
+      "@id": "prov:qualifiedQuotation",
+      "@type": "@id"
+    },
+    "qualifiedRevision": {
+      "@id": "prov:qualifiedRevision",
+      "@type": "@id"
+    },
     "qualifiedGeneration": {
       "@id": "prov:qualifiedGeneration",
       "@type": "@id"
@@ -378,8 +504,18 @@ Links to the schema:
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -603,10 +739,13 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "rdfs:label",
     "identifier": "crm:P1_is_identified_by",
     "isAbout": {
       "@id": "crm:P129_is_about",
+      "@type": "@id"
+    },
+    "archivalContext": {
+      "@id": "dct:relation",
       "@type": "@id"
     },
     "mediaType": "dct:format",
@@ -628,6 +767,11 @@ Links to the schema:
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "dct": "http://purl.org/dc/terms/",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "oa": "http://www.w3.org/ns/oa#",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "dcat": "http://www.w3.org/ns/dcat#",
@@ -645,6 +789,7 @@ You can find the full JSON-LD context here:
 
 * [CIDOC-CRM](https://www.cidoc-crm.org/)
 * [PROV-O](https://www.w3.org/TR/prov-o/)
+* [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers
 

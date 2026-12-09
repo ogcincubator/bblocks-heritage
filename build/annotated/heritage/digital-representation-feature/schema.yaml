@@ -39,6 +39,7 @@ allOf:
       - type: object
         required:
         - choType
+        - isAbout
         properties:
           choType:
             type: string
@@ -53,6 +54,9 @@ x-jsonld-extra-terms:
   isAbout:
     x-jsonld-id: http://www.cidoc-crm.org/cidoc-crm/P129_is_about
     x-jsonld-type: '@id'
+  archivalContext:
+    x-jsonld-id: http://purl.org/dc/terms/relation
+    x-jsonld-type: '@id'
   mediaType: http://purl.org/dc/terms/format
   persistentIdentifier: http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by
   url:
@@ -66,4 +70,4 @@ x-bblocks-metadata:
   itemIdentifier: ogc.heritage.digital-representation-feature
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-12-09'

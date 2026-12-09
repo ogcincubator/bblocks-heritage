@@ -1,7 +1,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Heritage Surface
 description: 'A material finish layer or physical surface feature recognised on an
-  architectural component or heritage object (CIDOC-CRM E25 Man-Made Feature), encoded
+  architectural component or heritage object (CIDOC-CRM E25 Human-Made Feature), encoded
   as a GeoJSON/ JSON-FG Feature: CIDOC-CRM attributes nest under `properties` (GeoJSON
   convention), and a `choType` property carries the CIDOC-CRM class as a second alias
   to `@type`, alongside the fixed `type: "Feature"`. Geometry is either embedded directly
@@ -18,7 +18,7 @@ $defs:
     properties:
       choType:
         const: Surface
-        description: 'CIDOC-CRM class discriminator for this record (maps to crm:E25_Man-Made_Feature
+        description: 'CIDOC-CRM class discriminator for this record (maps to crm:E25_Human-Made_Feature
           via a second alias to @type, alongside the fixed GeoJSON `type: "Feature"`).'
         x-jsonld-id: '@type'
       hostObject:
@@ -116,11 +116,11 @@ allOf:
     properties:
       $ref: '#/$defs/properties'
 x-jsonld-extra-terms:
-  Surface: http://www.cidoc-crm.org/cidoc-crm/E25_Man-Made_Feature
+  Surface: http://www.cidoc-crm.org/cidoc-crm/E25_Human-Made_Feature
 x-jsonld-prefixes:
   crm: http://www.cidoc-crm.org/cidoc-crm/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.surface
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
-  version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  version: '0.2'
+  dateOfLastChange: '2026-12-09'

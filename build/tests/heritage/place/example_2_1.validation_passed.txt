@@ -1,5 +1,4 @@
 Validation report for ogc.heritage.place - Heritage Place
-Generated 2026-11-04T11:33:31.077125+00:00
 === Files ===
 Using examples/minimal.json from examples
 JSON-LD context is present - uplifting
@@ -12,23 +11,17 @@ Validation passed
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/place/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for _sources/place/shapes.shacl: no results
 Focus nodes for _sources/place/shapes.shacl:
- - Shape <file:///github/workspace/_sources/place/shapes.shacl#PlaceLinksAreIRIs>: *none*
+ - Shape <file:///github/workspace/_sources/place/shapes.shacl#PlaceLinksAreIRIs>: <https://heritalise-eccch.eu/resource/place/rv-site>
 
-Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:LinkShape: *none*
- - Shape geojson:GeometryShape: *none*
- - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:FeatureShape: <https://heritalise-eccch.eu/resource/place/rv-site>
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
 
 === End SHACL ===
 

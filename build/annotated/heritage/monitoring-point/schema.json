@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Heritage Monitoring Point",
-  "description": "A physical sensor or monitoring device installed at a heritage resource. Profiles\nogc.sosa.properties.sensor and adds a CIDOC-CRM E22 Man-Made Object identity layer\n(local inventory identifier, sensor category, heritage location link) and a mandatory\nGeoJSON point for the sensor's physical position.\n",
+  "description": "A physical sensor or monitoring device installed at a heritage resource. Profiles\nogc.sosa.properties.sensor and adds a CIDOC-CRM identity layer (crmdig:D8 Digital Device)\n(local inventory identifier, sensor category, heritage location link) and an optional\nGeoJSON point for the sensor's physical position.\n",
   "allOf": [
     {
       "$ref": "https://opengeospatial.github.io/ogcapi-sosa/build/annotated/sosa/properties/sensor/schema.json"
@@ -11,8 +11,14 @@
       "properties": {
         "type": {
           "const": "MonitoringPoint",
-          "description": "Fixed type token. Maps to crmdig:D8_Digital_Device in the JSON-LD context (corrected 2026-09-16 from an earlier crm:E22_Man-Made_Object workaround \u2014 see description.md), enabling SHACL shapes to target monitoring points by class.",
+          "description": "Fixed type token. Maps to crmdig:D8_Digital_Device in the JSON-LD context (corrected 2026-09-16 from an earlier crm:E22_Human-Made_Object workaround \u2014 see description.md), enabling SHACL shapes to target monitoring points by class.",
           "x-jsonld-id": "@type"
+        },
+        "sosaType": {
+          "const": "sosa:Sensor",
+          "description": "Fixed SOSA co-type, mapped to rdf:type, so monitoring points can be told apart from other crmdig:D8_Digital_Device records (for example `device`) by SHACL.",
+          "x-jsonld-id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+          "x-jsonld-type": "@id"
         },
         "identifier": {
           "type": "string",
@@ -45,7 +51,7 @@
         },
         "position": {
           "type": "object",
-          "description": "GeoJSON Point giving the sensor's physical position. Use 3D coordinates [longitude, latitude, elevation_m] where known.",
+          "description": "GeoJSON Point giving the sensor's physical position. Use 3D coordinates [longitude, latitude, elevation_m] where known. Optional: a handheld meter or a room-level station has no fixed position, only the `locatedIn` space.",
           "properties": {
             "type": {
               "type": "string",
@@ -74,26 +80,30 @@
       "required": [
         "id",
         "type",
+        "sosaType",
         "identifier",
         "sensorType",
-        "locatedIn",
-        "position"
+        "locatedIn"
       ]
     }
   ],
   "x-jsonld-extra-terms": {
-    "MonitoringPoint": "http://www.cidoc-crm.org/extensions/crmdig/D8_Digital_Device"
+    "MonitoringPoint": "http://www.cidoc-crm.org/extensions/crmdig/D8_Digital_Device",
+    "name": "http://www.w3.org/2000/01/rdf-schema#label",
+    "description": "http://www.cidoc-crm.org/cidoc-crm/P3_has_note"
   },
   "x-jsonld-prefixes": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "geojson": "https://purl.org/geojson/vocab#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "sosa": "http://www.w3.org/ns/sosa/"
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.monitoring-point",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.2",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.4",
+    "dateOfLastChange": "2026-12-09"
   }
 }

@@ -1,6 +1,8 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/archival-document/context.jsonld",
+  "provType": "Entity",
   "id": "https://heritalise-eccch.eu/resource/digital/villa-portelli-ground-floor-plan",
+  "crmType": "crm:E31_Document",
   "identifier": "MT-CAD-GFP-001",
   "isAbout": "https://heritalise-eccch.eu/resource/site/villa-portelli",
   "mediaType": "application/dwg",

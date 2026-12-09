@@ -1,6 +1,8 @@
 {
   "@context": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/event/context.jsonld",
+  "provType": "Activity",
   "id": "https://heritalise-eccch.eu/resource/event/villa-portelli-founding-1820",
+  "crmType": "crm:E5_Event",
   "identifier": "MT-EVT-1820-FOUND",
   "eventType": "http://vocab.getty.edu/aat/300069748",
   "startedAtTime": "1820-01-01T00:00:00Z",

@@ -9,6 +9,7 @@
     {
       "type": "object",
       "required": [
+        "isAbout",
         "type",
         "wasDerivedFrom",
         "digitisationEvent",
@@ -78,7 +79,7 @@
               "description": "Free-text description of post-processing steps applied after capture."
             }
           },
-          "x-jsonld-id": "http://www.ics.forth.gr/isl/CRMdig/L11i_was_output_of",
+          "x-jsonld-id": "http://www.cidoc-crm.org/extensions/crmdig/L11i_was_output_of",
           "x-jsonld-type": "@json"
         },
         "mediaType": {
@@ -107,10 +108,10 @@
     }
   ],
   "x-jsonld-extra-terms": {
-    "DigitalSurrogate": "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object"
+    "DigitalSurrogate": "http://www.cidoc-crm.org/extensions/crmdig/D1_Digital_Object"
   },
   "x-jsonld-prefixes": {
-    "crmdig": "http://www.ics.forth.gr/isl/CRMdig/",
+    "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "prov": "http://www.w3.org/ns/prov#",
     "dct": "http://purl.org/dc/terms/",
     "crm": "http://www.cidoc-crm.org/cidoc-crm/"
@@ -118,7 +119,7 @@
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.digital-surrogate",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
-    "version": "0.2",
-    "dateOfLastChange": "2026-11-04"
+    "version": "0.3",
+    "dateOfLastChange": "2026-12-09"
   }
 }

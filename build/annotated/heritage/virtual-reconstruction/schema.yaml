@@ -1,0 +1,56 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Heritage Virtual Reconstruction
+description: 'A digital reconstruction of a heritage site, building or object as it
+  may have been at a stated period: a modelled scene, a game-engine build, a 3D model
+  of a lost state. Profiles digital-representation and fixes the HDTO co-type to HC7:
+  D7.1''s HC7 scope note places VR and AR products there, because they may contain
+  information unrelated to the current state of the entity, which is what distinguishes
+  them from HC8 3D models of what survives. Requires the period it depicts and the
+  evidence it is derived from (`wasDerivedFrom`, inherited from PROV-O), so a reconstruction
+  is never mistaken for a record of what survives. HDTO v1.1 has no reconstruction
+  or hypothesis class; this block is a local extension.'
+allOf:
+- $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
+- type: object
+  required:
+  - isAbout
+  - mediaType
+  - depictedPeriod
+  - wasDerivedFrom
+  properties:
+    hdtoType:
+      const: hdto:HC7_Digital_Audiovisual_Object
+      description: Narrows the inherited hdtoType to HC7 Digital Audiovisual Object
+        (HC7 is a subclass of HC5 per D7.1), the class D7.1 gives to VR/AR products.
+    mediaType:
+      type: string
+      enum:
+      - model/gltf-binary
+      - model/gltf+json
+      - model/obj
+      - application/json
+      - application/x-unreal-asset
+      description: '`model/gltf-binary` (.glb) or `model/gltf+json` (.gltf) for glTF
+        2.0, `model/obj` for Wavefront OBJ, `application/json` for an OGC 3D Tiles
+        tileset, or `application/x-unreal-asset` for an Unreal Engine asset or project
+        package. The last has no IANA registration; the `x-` form is a placeholder
+        until one exists.'
+    depictedPeriod:
+      type: string
+      description: The period or date the reconstruction depicts, free text or a period
+        term (e.g. "Iron Age", "Helmsdale in 1890", "c. 600 BC"). Maps to dct:temporal.
+      x-jsonld-id: http://purl.org/dc/terms/temporal
+    wasDerivedFrom:
+      type: array
+      minItems: 1
+      description: URI(s) of the evidence the reconstruction is based on (surveys,
+        excavation records, photographs, documents, or a heritage-proposition-set
+        documenting the interpretive argument). Inherited from PROV-O; at least one
+        is required here.
+x-jsonld-prefixes:
+  dct: http://purl.org/dc/terms/
+x-bblocks-metadata:
+  itemIdentifier: ogc.heritage.virtual-reconstruction
+  register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2026-12-09'

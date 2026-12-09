@@ -1,0 +1,8 @@
+{
+  "id": "https://heritalise-eccch.eu/resource/software/unreal-engine-5",
+  "agentType": "prov:SoftwareAgent",
+  "provType": "Agent",
+  "name": "Unreal Engine 5",
+  "seeAlso": "https://www.unrealengine.com/",
+  "crmdigType": "crmdig:D14_Software"
+}

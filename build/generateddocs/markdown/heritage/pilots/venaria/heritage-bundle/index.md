@@ -844,6 +844,15 @@ description: 'Container for the heritage-register records derived from the Venar
 
   JSON-LD `@graph` whose members are instances of existing blocks (and SKOS concepts).
 
+
+  Each member is routed to its block by an explicit discriminator (`type`, `hdtoType`,
+  `skosType`, or the
+
+  presence of IFC fields), so a member that declares itself, say, an audiovisual resource
+  must be a valid
+
+  audiovisual resource. A member that matches no discriminator is rejected.
+
   '
 type: object
 required:
@@ -856,14 +865,97 @@ properties:
       each valid against its own block.
     items:
       anyOf:
-      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/architectural-space/schema.yaml
-      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-place/schema.yaml
-      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
-      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
-      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-      - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/schema.yaml
+      - allOf:
+        - type: object
+          required:
+          - type
+          - properties
+          properties:
+            type:
+              const: Feature
+            properties:
+              type: object
+              required:
+              - choType
+        - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/architectural-space/schema.yaml
+      - allOf:
+        - type: object
+          required:
+          - type
+          - properties
+          properties:
+            type:
+              const: Feature
+            properties:
+              type: object
+              anyOf:
+              - required:
+                - mappingConfidence
+              - required:
+                - crmType
+                properties:
+                  crmType:
+                    const: crm:E53_Place
+        - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-place/schema.yaml
+      - allOf:
+        - type: object
+          required:
+          - hdtoType
+          properties:
+            hdtoType:
+              const: hdto:HC7_Digital_Audiovisual_Object
+        - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
+      - allOf:
+        - type: object
+          required:
+          - hdtoType
+          properties:
+            hdtoType:
+              const: hdto:HC5_Digital_Representation
+          anyOf:
+          - required:
+            - ifcGlobalId
+          - required:
+            - ifcClass
+        - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+      - allOf:
+        - type: object
+          required:
+          - hdtoType
+          properties:
+            hdtoType:
+              const: hdto:HC5_Digital_Representation
+          not:
+            anyOf:
+            - required:
+              - ifcGlobalId
+            - required:
+              - ifcClass
+        - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
+      - allOf:
+        - type: object
+          required:
+          - type
+          properties:
+            type:
+              const: SourceCarrier
+        - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+      - allOf:
+        - type: object
+          required:
+          - type
+          properties:
+            type:
+              const: HistoricalStatement
+        - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+      - allOf:
+        - type: object
+          required:
+          - type
+          properties:
+            type:
+              const: HumanMadeObject
+        - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/schema.yaml
       - allOf:
         - $ref: https://ogcincubator.github.io/bblocks-skos/build/annotated/skos/concept/schema.yaml
         - required:
@@ -1531,6 +1623,27 @@ Links to the schema:
       "@type": "@id"
     },
     "rights": "dct:rights",
+    "ifcGlobalId": "hbim:ifcGlobalId",
+    "ifcClass": "hbim:ifcClass",
+    "ifcStepId": "hbim:ifcStepId",
+    "ifcTag": "hbim:ifcTag",
+    "modelIdentifier": "hbim:modelIdentifier",
+    "modelSha256": "hbim:modelSha256",
+    "sourceCategory": "hbim:sourceCategory",
+    "sourceFamilyName": "hbim:sourceFamilyName",
+    "sourceTypeName": "hbim:sourceTypeName",
+    "ifcProperties": {
+      "@context": {
+        "propertySet": "hbim:propertySet",
+        "propertyName": "hbim:propertyName",
+        "valueType": "hbim:valueType",
+        "value": "hbim:value",
+        "lexicalValue": "hbim:lexicalValue",
+        "unit": "hbim:unit"
+      },
+      "@id": "hbim:ifcProperty",
+      "@container": "@set"
+    },
     "SourceCarrier": "crm:E31_Document",
     "crmType": {
       "@id": "rdf:type",
@@ -1573,27 +1686,6 @@ Links to the schema:
       "@type": "@id"
     },
     "confidence": "crm:P3_has_note",
-    "ifcGlobalId": "hbim:ifcGlobalId",
-    "ifcClass": "hbim:ifcClass",
-    "ifcStepId": "hbim:ifcStepId",
-    "ifcTag": "hbim:ifcTag",
-    "modelIdentifier": "hbim:modelIdentifier",
-    "modelSha256": "hbim:modelSha256",
-    "sourceCategory": "hbim:sourceCategory",
-    "sourceFamilyName": "hbim:sourceFamilyName",
-    "sourceTypeName": "hbim:sourceTypeName",
-    "ifcProperties": {
-      "@context": {
-        "propertySet": "hbim:propertySet",
-        "propertyName": "hbim:propertyName",
-        "valueType": "hbim:valueType",
-        "value": "hbim:value",
-        "lexicalValue": "hbim:lexicalValue",
-        "unit": "hbim:unit"
-      },
-      "@id": "hbim:ifcProperty",
-      "@container": "@set"
-    },
     "parentSpace": {
       "@id": "crm:P46i_forms_part_of",
       "@type": "@id"

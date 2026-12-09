@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Venaria pilot heritage bundle",
-  "description": "Container for the heritage-register records derived from the Venaria pilot exchange dataset: a\nJSON-LD `@graph` whose members are instances of existing blocks (and SKOS concepts).\n",
+  "description": "Container for the heritage-register records derived from the Venaria pilot exchange dataset: a\nJSON-LD `@graph` whose members are instances of existing blocks (and SKOS concepts).\n\nEach member is routed to its block by an explicit discriminator (`type`, `hdtoType`, `skosType`, or the\npresence of IFC fields), so a member that declares itself, say, an audiovisual resource must be a valid\naudiovisual resource. A member that matches no discriminator is rejected.\n",
   "type": "object",
   "required": [
     "graph"
@@ -13,28 +13,202 @@
       "items": {
         "anyOf": [
           {
-            "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/architectural-space/schema.json"
+            "allOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "properties"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Feature"
+                  },
+                  "properties": {
+                    "type": "object",
+                    "required": [
+                      "choType"
+                    ]
+                  }
+                }
+              },
+              {
+                "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/architectural-space/schema.json"
+              }
+            ]
           },
           {
-            "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-place/schema.json"
+            "allOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "properties"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Feature"
+                  },
+                  "properties": {
+                    "type": "object",
+                    "anyOf": [
+                      {
+                        "required": [
+                          "mappingConfidence"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "crmType"
+                        ],
+                        "properties": {
+                          "crmType": {
+                            "const": "crm:E53_Place"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-place/schema.json"
+              }
+            ]
           },
           {
-            "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.json"
+            "allOf": [
+              {
+                "type": "object",
+                "required": [
+                  "hdtoType"
+                ],
+                "properties": {
+                  "hdtoType": {
+                    "const": "hdto:HC7_Digital_Audiovisual_Object"
+                  }
+                }
+              },
+              {
+                "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.json"
+              }
+            ]
           },
           {
-            "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.json"
+            "allOf": [
+              {
+                "type": "object",
+                "required": [
+                  "hdtoType"
+                ],
+                "properties": {
+                  "hdtoType": {
+                    "const": "hdto:HC5_Digital_Representation"
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "ifcGlobalId"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "ifcClass"
+                    ]
+                  }
+                ]
+              },
+              {
+                "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.json"
+              }
+            ]
           },
           {
-            "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.json"
+            "allOf": [
+              {
+                "type": "object",
+                "required": [
+                  "hdtoType"
+                ],
+                "properties": {
+                  "hdtoType": {
+                    "const": "hdto:HC5_Digital_Representation"
+                  }
+                },
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "ifcGlobalId"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ifcClass"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.json"
+              }
+            ]
           },
           {
-            "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.json"
+            "allOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "SourceCarrier"
+                  }
+                }
+              },
+              {
+                "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.json"
+              }
+            ]
           },
           {
-            "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.json"
+            "allOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "HistoricalStatement"
+                  }
+                }
+              },
+              {
+                "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.json"
+              }
+            ]
           },
           {
-            "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/schema.json"
+            "allOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "HumanMadeObject"
+                  }
+                }
+              },
+              {
+                "$ref": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/schema.json"
+              }
+            ]
           },
           {
             "allOf": [

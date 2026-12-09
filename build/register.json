@@ -3,7 +3,7 @@
   "name": "Cultural Heritage Building Blocks",
   "abstract": "Reusable OGC Building Blocks for modelling cultural heritage data, covering heritage objects,\ndigital representations, provenance, sensor observations and dataset metadata.\n",
   "description": "This register defines reusable, machine-readable specification components for the cultural\nheritage domain, building on CIDOC-CRM, PROV-O, SOSA/SSN, EDM and DCAT. It originated from the\nstandards profiling work of the [HERITALISE](https://heritalise.eu) project (deliverables D8.1\nand D8.2), but is intended as a general-purpose register usable beyond that project.\n",
-  "modified": "2026-12-09T19:14:25.991924",
+  "modified": "2026-12-09T19:42:15.440980",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "4065de2c4e01c848710649f7c39631b6684feb91",

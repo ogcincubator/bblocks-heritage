@@ -643,6 +643,27 @@
       "@type": "@id"
     },
     "rights": "dct:rights",
+    "ifcGlobalId": "hbim:ifcGlobalId",
+    "ifcClass": "hbim:ifcClass",
+    "ifcStepId": "hbim:ifcStepId",
+    "ifcTag": "hbim:ifcTag",
+    "modelIdentifier": "hbim:modelIdentifier",
+    "modelSha256": "hbim:modelSha256",
+    "sourceCategory": "hbim:sourceCategory",
+    "sourceFamilyName": "hbim:sourceFamilyName",
+    "sourceTypeName": "hbim:sourceTypeName",
+    "ifcProperties": {
+      "@context": {
+        "propertySet": "hbim:propertySet",
+        "propertyName": "hbim:propertyName",
+        "valueType": "hbim:valueType",
+        "value": "hbim:value",
+        "lexicalValue": "hbim:lexicalValue",
+        "unit": "hbim:unit"
+      },
+      "@id": "hbim:ifcProperty",
+      "@container": "@set"
+    },
     "SourceCarrier": "crm:E31_Document",
     "crmType": {
       "@id": "rdf:type",
@@ -685,27 +706,6 @@
       "@type": "@id"
     },
     "confidence": "crm:P3_has_note",
-    "ifcGlobalId": "hbim:ifcGlobalId",
-    "ifcClass": "hbim:ifcClass",
-    "ifcStepId": "hbim:ifcStepId",
-    "ifcTag": "hbim:ifcTag",
-    "modelIdentifier": "hbim:modelIdentifier",
-    "modelSha256": "hbim:modelSha256",
-    "sourceCategory": "hbim:sourceCategory",
-    "sourceFamilyName": "hbim:sourceFamilyName",
-    "sourceTypeName": "hbim:sourceTypeName",
-    "ifcProperties": {
-      "@context": {
-        "propertySet": "hbim:propertySet",
-        "propertyName": "hbim:propertyName",
-        "valueType": "hbim:valueType",
-        "value": "hbim:value",
-        "lexicalValue": "hbim:lexicalValue",
-        "unit": "hbim:unit"
-      },
-      "@id": "hbim:ifcProperty",
-      "@container": "@set"
-    },
     "parentSpace": {
       "@id": "crm:P46i_forms_part_of",
       "@type": "@id"

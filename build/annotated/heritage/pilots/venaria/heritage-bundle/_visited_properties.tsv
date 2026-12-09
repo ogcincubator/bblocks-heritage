@@ -1,5 +1,7 @@
 path	@id	schema
 /graph	@graph	/github/workspace/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.yaml
+/graph/_anyOf/0/type		/github/workspace/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.yaml
+/graph/_anyOf/0/properties		/github/workspace/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.yaml
 /graph/_anyOf/0/_oneOf/0/type	@type	https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature-lenient/schema.yaml
 /graph/_anyOf/0/_oneOf/0/id	@id	https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature-lenient/schema.yaml
 /graph/_anyOf/0/_oneOf/0/properties	@nest	https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature-lenient/schema.yaml
@@ -178,7 +180,6 @@ path	@id	schema
 /graph/_anyOf/0/_oneOf/1/topology/relationships/conformsTo	http://purl.org/dc/terms/conformsTo	https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/link-role/schema.yaml
 /graph/_anyOf/0/_oneOf/1/topology/relationships/rel		https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/datatypes/topology/schema.yaml
 /graph/_anyOf/0/id		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/schema.yaml
-/graph/_anyOf/0/properties		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object-feature/schema.yaml
 /graph/_anyOf/0/properties/identifier	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /graph/_anyOf/0/properties/title	http://www.cidoc-crm.org/cidoc-crm/P102_has_title	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /graph/_anyOf/0/properties/alternativeIdentifiers	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
@@ -208,8 +209,10 @@ path	@id	schema
 /graph/_anyOf/0/properties/area	http://purl.org/dc/terms/extent	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/architectural-space/schema.yaml
 /graph/_anyOf/0/properties/originalFunction	http://www.cidoc-crm.org/cidoc-crm/P103_was_intended_for	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/architectural-space/schema.yaml
 /graph/_anyOf/0/properties/ifcSpaceRef	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/architectural-space/schema.yaml
+/graph/_anyOf/1/type		/github/workspace/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.yaml
+/graph/_anyOf/1/properties		/github/workspace/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.yaml
+/graph/_anyOf/1/properties/_anyOf/1/crmType		/github/workspace/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.yaml
 /graph/_anyOf/1/id	@id	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
-/graph/_anyOf/1/properties		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /graph/_anyOf/1/properties/crmType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /graph/_anyOf/1/properties/identifier	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
 /graph/_anyOf/1/properties/name	http://www.w3.org/2000/01/rdf-schema#label	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/place/schema.yaml
@@ -220,6 +223,7 @@ path	@id	schema
 /graph/_anyOf/1/properties/historicalSource	http://www.cidoc-crm.org/cidoc-crm/P70i_is_documented_in	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-place/schema.yaml
 /graph/_anyOf/1/properties/currentEquivalent	http://www.cidoc-crm.org/cidoc-crm/P89_falls_within	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-place/schema.yaml
 /graph/_anyOf/1/properties/mappingConfidence	http://www.cidoc-crm.org/cidoc-crm/P3_has_note	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-place/schema.yaml
+/graph/_anyOf/2/hdtoType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 /graph/_anyOf/2/wasInfluencedBy	http://www.w3.org/ns/prov#wasInfluencedBy	https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml
 /graph/_anyOf/2/wasInfluencedBy/_anyOf/0/_oneOf/1/id	@id	https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml
 /graph/_anyOf/2/wasInfluencedBy/_anyOf/0/_oneOf/1/provType	@type	https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml
@@ -396,7 +400,6 @@ path	@id	schema
 /graph/_anyOf/2/persistentIdentifier	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 /graph/_anyOf/2/url	http://www.w3.org/ns/dcat#accessURL	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 /graph/_anyOf/2/crmdigType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
-/graph/_anyOf/2/hdtoType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 /graph/_anyOf/2/title	http://purl.org/dc/terms/title	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /graph/_anyOf/2/language	http://purl.org/dc/terms/language	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /graph/_anyOf/2/duration	https://schema.org/duration	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
@@ -404,59 +407,60 @@ path	@id	schema
 /graph/_anyOf/2/creator	http://purl.org/dc/terms/creator	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /graph/_anyOf/2/contributor	http://purl.org/dc/terms/contributor	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /graph/_anyOf/2/rights	http://purl.org/dc/terms/rights	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
-/graph/_anyOf/4/crmType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/id	@id	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/type	@type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/carrierType	http://www.cidoc-crm.org/cidoc-crm/P2_has_type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/title	http://www.cidoc-crm.org/cidoc-crm/P102_has_title	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/creator	http://purl.org/dc/terms/creator	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/datePeriod	http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/language	http://purl.org/dc/terms/language	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/repository	http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/archivalCode	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/collection	http://purl.org/dc/terms/isPartOf	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/physicalFormat	http://www.cidoc-crm.org/cidoc-crm/P3_has_note	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/condition	http://www.cidoc-crm.org/cidoc-crm/P44_has_condition	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/rights	http://purl.org/dc/terms/rights	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/4/documentsObject	http://www.cidoc-crm.org/cidoc-crm/P70_documents	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
-/graph/_anyOf/5/id	@id	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/type	@type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/statementType	http://www.cidoc-crm.org/cidoc-crm/P2_has_type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/statement	http://www.cidoc-crm.org/cidoc-crm/P141_assigned	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/statement/text		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/statement/language		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/statement/datePeriod	http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/statement/keywords		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/describedObject	http://www.cidoc-crm.org/cidoc-crm/P140_assigned_attribute_to	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/sourceRecord	http://www.cidoc-crm.org/cidoc-crm/P16_used_specific_object	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/evidenceLocator	http://www.w3.org/ns/oa#hasBody	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/evidenceLocator/source		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/evidenceLocator/selector		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/evidenceLocator/selector/type	@type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/evidenceLocator/selector/conformsTo		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/evidenceLocator/selector/value		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/reviewer	http://www.w3.org/ns/prov#wasAttributedTo	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/confidence	http://www.cidoc-crm.org/cidoc-crm/P3_has_note	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/5/datePeriod	http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
-/graph/_anyOf/6/hdtoType		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcGlobalId	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcGlobalId	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcClass	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcClass	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcStepId	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcStepId	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcTag	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcTag	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/modelIdentifier	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#modelIdentifier	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/modelSha256	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#modelSha256	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/sourceCategory	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceCategory	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/sourceFamilyName	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceFamilyName	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/sourceTypeName	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceTypeName	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcProperties	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcProperty	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcProperties/propertySet	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#propertySet	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcProperties/propertyName	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#propertyName	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcProperties/valueType	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#valueType	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcProperties/value	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#value	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcProperties/lexicalValue	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#lexicalValue	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/6/ifcProperties/unit	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#unit	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
-/graph/_anyOf/7/id	@id	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
+/graph/_anyOf/3/hdtoType		/github/workspace/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.yaml
+/graph/_anyOf/3/ifcGlobalId	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcGlobalId	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcClass	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcClass	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcStepId	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcStepId	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcTag	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcTag	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/modelIdentifier	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#modelIdentifier	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/modelSha256	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#modelSha256	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/sourceCategory	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceCategory	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/sourceFamilyName	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceFamilyName	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/sourceTypeName	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceTypeName	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcProperties	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcProperty	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcProperties/propertySet	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#propertySet	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcProperties/propertyName	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#propertyName	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcProperties/valueType	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#valueType	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcProperties/value	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#value	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcProperties/lexicalValue	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#lexicalValue	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/3/ifcProperties/unit	https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#unit	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/schema.yaml
+/graph/_anyOf/4/hdtoType		/github/workspace/build/annotated/heritage/pilots/venaria/heritage-bundle/schema.yaml
+/graph/_anyOf/5/type	@type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/crmType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/id	@id	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/carrierType	http://www.cidoc-crm.org/cidoc-crm/P2_has_type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/title	http://www.cidoc-crm.org/cidoc-crm/P102_has_title	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/creator	http://purl.org/dc/terms/creator	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/datePeriod	http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/language	http://purl.org/dc/terms/language	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/repository	http://www.cidoc-crm.org/cidoc-crm/P50_has_current_keeper	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/archivalCode	http://www.cidoc-crm.org/cidoc-crm/P1_is_identified_by	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/collection	http://purl.org/dc/terms/isPartOf	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/physicalFormat	http://www.cidoc-crm.org/cidoc-crm/P3_has_note	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/condition	http://www.cidoc-crm.org/cidoc-crm/P44_has_condition	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/rights	http://purl.org/dc/terms/rights	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/5/documentsObject	http://www.cidoc-crm.org/cidoc-crm/P70_documents	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/source-carrier/schema.yaml
+/graph/_anyOf/6/type	@type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/id	@id	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/statementType	http://www.cidoc-crm.org/cidoc-crm/P2_has_type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/statement	http://www.cidoc-crm.org/cidoc-crm/P141_assigned	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/statement/text		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/statement/language		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/statement/datePeriod	http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/statement/keywords		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/describedObject	http://www.cidoc-crm.org/cidoc-crm/P140_assigned_attribute_to	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/sourceRecord	http://www.cidoc-crm.org/cidoc-crm/P16_used_specific_object	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/evidenceLocator	http://www.w3.org/ns/oa#hasBody	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/evidenceLocator/source		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/evidenceLocator/selector		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/evidenceLocator/selector/type	@type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/evidenceLocator/selector/conformsTo		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/evidenceLocator/selector/value		https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/reviewer	http://www.w3.org/ns/prov#wasAttributedTo	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/confidence	http://www.cidoc-crm.org/cidoc-crm/P3_has_note	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
+/graph/_anyOf/6/datePeriod	http://www.cidoc-crm.org/cidoc-crm/P4_has_time-span	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/historical-statement/schema.yaml
 /graph/_anyOf/7/type	@type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
+/graph/_anyOf/7/id	@id	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/heritage-object/schema.yaml
 /graph/_anyOf/7/productionPeriod	http://purl.org/dc/terms/created	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/human-made-object/schema.yaml
 /graph/_anyOf/8/id	@id	https://ogcincubator.github.io/bblocks-skos/build/annotated/skos/common/schema.yaml
 /graph/_anyOf/8/skosType	@type	https://ogcincubator.github.io/bblocks-skos/build/annotated/skos/common/schema.yaml

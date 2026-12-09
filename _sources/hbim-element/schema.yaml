@@ -1,0 +1,92 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: HBIM Element
+description: |
+  A `digital-representation` (HDTO HC5) for one element of an HBIM model, identified by its IFC
+  GlobalId. It records what the model says about the element (IFC class, tag, STEP line, original
+  category, family and type labels, selected IFC properties) and which model export it comes from.
+
+  `isAbout` is optional and usually absent: an exported element is often not yet assigned to a
+  space, a managed heritage object or a classification, and this block does not infer one from a
+  label, a storey or an IFC containment edge. When an assignment is established, `isAbout` carries
+  it.
+x-jsonld-context: context.jsonld
+allOf:
+  - "$ref": bblocks://ogc.heritage.digital-representation
+  - type: object
+    required:
+      - ifcGlobalId
+      - ifcClass
+    properties:
+      hdtoType:
+        const: hdto:HC5_Digital_Representation
+        description: >-
+          Fixed to HC5. An HBIM element is a digital representation, not a 3D model in its own right
+          (HC8 is the output with its own identity).
+      ifcGlobalId:
+        type: string
+        pattern: '^[0-9A-Za-z_$]{22}$'
+        description: The element's IFC GlobalId (22-character compressed GUID).
+      ifcClass:
+        type: string
+        minLength: 1
+        description: IFC entity class as exported, e.g. `IFCSLAB`.
+      ifcStepId:
+        type: string
+        minLength: 1
+        description: Number of the entity's line in the IFC STEP file, without the leading `#`.
+      ifcTag:
+        type: string
+        minLength: 1
+        description: The IFC `Tag` attribute. An IFC attribute only, not a native Revit identifier.
+      modelIdentifier:
+        type: string
+        minLength: 1
+        description: Identifier of the IFC export the element comes from.
+      modelSha256:
+        type: string
+        pattern: '^[0-9a-f]{64}$'
+        description: SHA-256 digest of the IFC export.
+      sourceCategory:
+        type: string
+        description: Original category name in the source model, e.g. `Floors`.
+      sourceFamilyName:
+        type: string
+        description: Original family name in the source model.
+      sourceTypeName:
+        type: string
+        description: Original type name in the source model.
+      ifcProperties:
+        type: array
+        description: >-
+          Selected IFC property occurrences, one per property in a property set. A zero or false value,
+          an empty value and a missing property are different things: do not substitute one for another.
+        items:
+          type: object
+          required:
+            - propertySet
+            - propertyName
+            - valueType
+            - value
+          properties:
+            propertySet:
+              type: string
+              minLength: 1
+              description: Name of the property set, e.g. `Pset_StairCommon`.
+            propertyName:
+              type: string
+              minLength: 1
+            valueType:
+              type: string
+              minLength: 1
+              description: IFC value type, e.g. `IFCBOOLEAN`, `IFCCOUNTMEASURE`.
+            value:
+              type: [number, boolean]
+              description: The value as a number or boolean.
+            lexicalValue:
+              type: string
+              description: The value as written in the IFC file, e.g. `.F.` or `150.`.
+            unit:
+              type: [string, "null"]
+              description: >-
+                Unit symbol from the model's unit definition (`mm` for lengths in the sampled model,
+                `1` for counts), or null when the value has no unit (Booleans).

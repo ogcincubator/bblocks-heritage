@@ -1,0 +1,15 @@
+examples:
+  - title: Unmapped stair element with typed IFC properties (synthetic)
+    content: >-
+      A stair exported from a synthetic HBIM model. No space, object or classification is assigned,
+      so `isAbout` is absent. The riser count keeps its unit symbol `1`, the riser height its
+      length unit, and the Boolean flag has a null unit.
+    snippets:
+      - language: json
+        ref: examples/stair.json
+  - title: Unmapped floor element with a single Boolean property (synthetic)
+    content: >-
+      A floor slab with only a `false` Boolean property. A false flag is not a missing one.
+    snippets:
+      - language: json
+        ref: examples/floor.json

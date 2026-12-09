@@ -1,0 +1,22 @@
+{
+  "name": "Venaria Pilot Exchange Dataset",
+  "abstract": "Partner-aligned JSON structure of the POLITO Venaria pilot extract: current and historical spaces, archival photograph and document metadata, selected HBIM elements with IFC representations, managed heritage objects, classification terms, typed relationships and source provenance. No semantics; transformed to heritage blocks by a jq transform.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-09T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "HERITALISE Venaria pilot dataset v0.1 (POLITO), JSON Schema",
+      "link": "https://heritalise.eu"
+    }
+  ],
+  "tags": [
+    "heritage",
+    "pilot",
+    "venaria",
+    "hbim",
+    "ifc"
+  ],
+  "group": "Pilot exchange formats"
+}

@@ -1,0 +1,8 @@
+examples:
+  - title: Synthetic Venaria-style bundle
+    content: >-
+      The output of the `to-heritage-bundle` transform applied to the synthetic exchange dataset.
+      All identifiers, names and numbers are invented.
+    snippets:
+      - language: json
+        ref: examples/synthetic-bundle.json

@@ -1,0 +1,32 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
+@prefix hbim: <https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#> .
+
+# An HBIM element has exactly one IFC GlobalId and one IFC class.
+<#HbimElementShape>
+    a sh:NodeShape ;
+    sh:targetSubjectsOf hbim:ifcGlobalId ;
+    sh:property [
+        sh:path hbim:ifcGlobalId ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[0-9A-Za-z_$]{22}$" ;
+        sh:message "An HBIM element has exactly one IFC GlobalId (22 characters)." ;
+    ] ;
+    sh:property [
+        sh:path hbim:ifcClass ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "An HBIM element has exactly one IFC class." ;
+    ] ;
+    sh:property [
+        sh:path hbim:ifcProperty ;
+        sh:node <#IfcPropertyShape> ;
+    ] .
+
+<#IfcPropertyShape>
+    a sh:NodeShape ;
+    sh:property [ sh:path hbim:propertySet ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hbim:propertyName ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hbim:valueType ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path hbim:value ; sh:minCount 1 ; sh:maxCount 1 ] .

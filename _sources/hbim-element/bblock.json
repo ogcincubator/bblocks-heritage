@@ -1,0 +1,26 @@
+{
+  "name": "HBIM Element",
+  "abstract": "A digital-representation profile for a building element exported from an HBIM model: its IFC identity (GlobalId, class, tag, STEP line), the model it comes from, the original category, family and type labels, and selected IFC properties with their original lexical values and units. Makes no claim about which room, heritage object or classification the element belongs to.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-09T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 16739-1 Industry Foundation Classes (IFC)",
+      "link": "https://standards.buildingsmart.org/IFC/"
+    },
+    {
+      "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
+      "link": "https://zenodo.org/records/20445938"
+    }
+  ],
+  "tags": [
+    "heritage",
+    "digital-representation",
+    "hbim",
+    "ifc"
+  ],
+  "group": "Digital representation profiles",
+  "isProfileOf": "bblocks://ogc.heritage.digital-representation"
+}

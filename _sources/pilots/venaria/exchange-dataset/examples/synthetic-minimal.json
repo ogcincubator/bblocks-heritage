@@ -1,0 +1,987 @@
+{
+  "dataset_id": "SYNTHETIC_VENARIA_STYLE_EXAMPLE",
+  "version": "0.0",
+  "date": "2026-12-09",
+  "rights_status": "SYNTHETIC_NO_RIGHTS_ISSUES",
+  "formal_commit": "0123456789abcdef0123456789abcdef01234567",
+  "spaces": [
+    {
+      "id": "spaces:L1-SYN0001",
+      "sources": [
+        {
+          "source_id": "FORMAL",
+          "selector": "formal_spatial_register/Entity_ID=L1-SYN0001"
+        }
+      ],
+      "spatial_entity_id": "L1-SYN0001",
+      "formal_code": "SYN-ALP-L1-0001",
+      "building_code": "ALP",
+      "source_code": "R1",
+      "project_level": "Example main level",
+      "source_status": "Issued",
+      "names": [
+        {
+          "value": "Sala di Prova",
+          "language": "it",
+          "name_kind": "historical",
+          "source_label": "SYN-MAP-A"
+        },
+        {
+          "value": "Test Hall",
+          "language": "en",
+          "name_kind": "guide",
+          "source_label": "SYN-GUIDE"
+        },
+        {
+          "value": "Sala di Prova",
+          "language": "it",
+          "name_kind": "guide",
+          "source_label": "SYN-GUIDE"
+        }
+      ]
+    },
+    {
+      "id": "spaces:L1-SYN0002",
+      "sources": [
+        {
+          "source_id": "FORMAL",
+          "selector": "formal_spatial_register/Entity_ID=L1-SYN0002"
+        }
+      ],
+      "spatial_entity_id": "L1-SYN0002",
+      "formal_code": "SYN-BET-L1-0002",
+      "building_code": "BET",
+      "source_code": "R2",
+      "project_level": null,
+      "source_status": "Issued",
+      "names": []
+    },
+    {
+      "id": "spaces:L1-SYN0003",
+      "sources": [
+        {
+          "source_id": "FORMAL",
+          "selector": "formal_spatial_register/Entity_ID=L1-SYN0003"
+        }
+      ],
+      "spatial_entity_id": "L1-SYN0003",
+      "formal_code": "SYN-GAM-L1-0003",
+      "building_code": "GAM",
+      "source_code": "007",
+      "project_level": "Example ground level",
+      "source_status": "Issued",
+      "names": []
+    }
+  ],
+  "historical_spaces": [
+    {
+      "id": "historical_spaces:9001",
+      "sources": [
+        {
+          "source_id": "SPEC",
+          "selector": "rooms/Historical_SPEC_ID=9001"
+        }
+      ],
+      "historical_spec_id": "9001",
+      "source_room_code": "R1",
+      "name_it": "Sala di prova storica",
+      "building_or_sector": "Palazzo Alpha",
+      "level_it": "Piano di Prova",
+      "identity_status": "SYN_IDENTITY_STATUS"
+    },
+    {
+      "id": "historical_spaces:9002",
+      "sources": [
+        {
+          "source_id": "SPEC",
+          "selector": "rooms/Historical_SPEC_ID=9002"
+        }
+      ],
+      "historical_spec_id": "9002",
+      "source_room_code": "R2",
+      "name_it": "Loggia di esempio",
+      "building_or_sector": "Palazzo Beta",
+      "level_it": "Piano di Prova",
+      "identity_status": "SYN_IDENTITY_STATUS"
+    }
+  ],
+  "historical_room_mappings": [
+    {
+      "id": "historical_room_mappings:REVIEW-synA",
+      "sources": [
+        {
+          "source_id": "BRIDGE",
+          "selector": "links/reviewLinkId=REVIEW-synA"
+        }
+      ],
+      "review_link_id": "REVIEW-synA",
+      "historical_space_id": "historical_spaces:9001",
+      "current_space_id": "spaces:L1-SYN0001",
+      "proposed_relation": "SYN_CANDIDATE_KIND",
+      "cardinality": "SYN_CANDIDATE_KIND",
+      "physical_change_event": "SYN_UNDETERMINED",
+      "source_status": "SYN_REVIEW_STATUS",
+      "approved": false,
+      "decision": null
+    },
+    {
+      "id": "historical_room_mappings:REVIEW-synB",
+      "sources": [
+        {
+          "source_id": "BRIDGE",
+          "selector": "links/reviewLinkId=REVIEW-synB"
+        }
+      ],
+      "review_link_id": "REVIEW-synB",
+      "historical_space_id": "historical_spaces:9002",
+      "current_space_id": "spaces:L1-SYN0002",
+      "proposed_relation": "SYN_CANDIDATE_KIND",
+      "cardinality": "SYN_CANDIDATE_KIND",
+      "physical_change_event": "SYN_UNDETERMINED",
+      "source_status": "SYN_REVIEW_STATUS",
+      "approved": false,
+      "decision": null
+    }
+  ],
+  "photographs": [
+    {
+      "id": "photographs:SYN-INV-000001",
+      "sources": [
+        {
+          "source_id": "PHOTO",
+          "selector": "files/inventoryId=SYN-INV-000001"
+        }
+      ],
+      "inventory_id": "SYN-INV-000001",
+      "file_extension": ".jpg",
+      "source_reference_ids": "SYN-IMGREF-001",
+      "legacy_source_object_ids": "101",
+      "evidence_type": "SYN_EVIDENCE_TYPE",
+      "archive_status": "SYN_ARCHIVE_STATUS",
+      "conflict_hold": false,
+      "current_space_approved": false
+    },
+    {
+      "id": "photographs:SYN-INV-000002",
+      "sources": [
+        {
+          "source_id": "PHOTO",
+          "selector": "files/inventoryId=SYN-INV-000002"
+        }
+      ],
+      "inventory_id": "SYN-INV-000002",
+      "file_extension": ".jpg",
+      "source_reference_ids": "SYN-IMGREF-002",
+      "legacy_source_object_ids": "102",
+      "evidence_type": "SYN_EVIDENCE_TYPE",
+      "archive_status": "SYN_ARCHIVE_STATUS",
+      "conflict_hold": false,
+      "current_space_approved": false
+    },
+    {
+      "id": "photographs:SYN-INV-000003",
+      "sources": [
+        {
+          "source_id": "PHOTO",
+          "selector": "files/inventoryId=SYN-INV-000003"
+        }
+      ],
+      "inventory_id": "SYN-INV-000003",
+      "file_extension": ".jpg",
+      "source_reference_ids": "SYN-IMGREF-003",
+      "legacy_source_object_ids": "103",
+      "evidence_type": "SYN_EVIDENCE_TYPE",
+      "archive_status": "SYN_ARCHIVE_STATUS",
+      "conflict_hold": false,
+      "current_space_approved": false
+    }
+  ],
+  "documents": [
+    {
+      "id": "documents:syn-doc-0001",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "record/syn-doc-0001"
+        }
+      ],
+      "source_uid": "syn-doc-0001",
+      "original_record_id": "SYN-REC-0001",
+      "record_kind": "DIGITAL_DOCUMENT_REFERENCE",
+      "title": "Digital document pointer (synthetic)",
+      "title_availability": "READABLE",
+      "source_status": "SYN_SOURCE_STATUS",
+      "spatial_approval": "SYN_UNAPPROVED"
+    },
+    {
+      "id": "documents:syn-doc-0002",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "document/syn-doc-0002"
+        }
+      ],
+      "source_uid": "syn-doc-0002",
+      "original_record_id": null,
+      "record_kind": "DOCUMENT_SOURCE",
+      "title": null,
+      "title_availability": "MISSING",
+      "source_status": null,
+      "spatial_approval": null
+    },
+    {
+      "id": "documents:syn-doc-0003",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "document/syn-doc-0003"
+        }
+      ],
+      "source_uid": "syn-doc-0003",
+      "original_record_id": null,
+      "record_kind": "DOCUMENT_SOURCE",
+      "title": null,
+      "title_availability": "MISSING",
+      "source_status": null,
+      "spatial_approval": null
+    }
+  ],
+  "documentary_claims": [
+    {
+      "id": "documentary_claims:SYN-REL-0001",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "claim/SYN-REL-0001"
+        }
+      ],
+      "claim_id": "SYN-REL-0001",
+      "relation_kind": "synthetic index relation",
+      "date_as_indexed": "1990-01-02",
+      "native_status": "SYNTHETIC_DOCUMENTARY_ACCOUNT",
+      "disposition": "SYN_DISPOSITION"
+    },
+    {
+      "id": "documentary_claims:SYN-REL-0002",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "claim/SYN-REL-0002"
+        }
+      ],
+      "claim_id": "SYN-REL-0002",
+      "relation_kind": "synthetic index relation",
+      "date_as_indexed": "1991-03-04",
+      "native_status": "SYNTHETIC_DOCUMENTARY_ACCOUNT",
+      "disposition": "SYN_DISPOSITION"
+    }
+  ],
+  "hbim_elements": [
+    {
+      "id": "hbim_elements:SynGuid000000000000001",
+      "sources": [
+        {
+          "source_id": "SCHEDULE",
+          "selector": "logical row 2001"
+        },
+        {
+          "source_id": "OBS",
+          "selector": "elements/SynGuid000000000000001"
+        }
+      ],
+      "source_element_guid": "SynGuid000000000000001",
+      "schedule_row": "2001",
+      "source_model_id": null,
+      "source_edition_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "native_revit_element_id": null,
+      "revit_unique_id": null,
+      "original_category": "Stairs",
+      "original_family_name": "Stair",
+      "original_type_name": "SYN_Stair_Type_A",
+      "source_type_guid": "SynTypeGuid0000000001",
+      "legacy_object_reference": null,
+      "legacy_type_group_id": null,
+      "legacy_import_status": null,
+      "source_comparison": "SYN_COMPARISON",
+      "spatial_entity_id": null,
+      "spatial_mapping_status": "NOT_MAPPED",
+      "managed_object_uid": null,
+      "object_mapping_status": "NOT_MAPPED",
+      "hmd_id": null,
+      "classification_mapping_status": "NOT_MAPPED",
+      "hmd_candidate_ids": [
+        "HMD-902"
+      ],
+      "properties": [
+        {
+          "source_field": "Type Mark",
+          "value": "",
+          "unit": null,
+          "unit_status": "NOT_SUPPLIED"
+        },
+        {
+          "source_field": "Type IFC Predefined Type",
+          "value": "",
+          "unit": null,
+          "unit_status": "NOT_SUPPLIED"
+        },
+        {
+          "source_field": "Classification.Uniclass.Ss.Number",
+          "value": "",
+          "unit": null,
+          "unit_status": "NOT_SUPPLIED"
+        }
+      ]
+    },
+    {
+      "id": "hbim_elements:SynGuid000000000000002",
+      "sources": [
+        {
+          "source_id": "SCHEDULE",
+          "selector": "logical row 2002"
+        },
+        {
+          "source_id": "OBS",
+          "selector": "elements/SynGuid000000000000002"
+        }
+      ],
+      "source_element_guid": "SynGuid000000000000002",
+      "schedule_row": "2002",
+      "source_model_id": null,
+      "source_edition_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "native_revit_element_id": null,
+      "revit_unique_id": null,
+      "original_category": "Floors",
+      "original_family_name": "Floor",
+      "original_type_name": "SYN_Floor_Type_B",
+      "source_type_guid": "SynTypeGuid0000000002",
+      "legacy_object_reference": null,
+      "legacy_type_group_id": null,
+      "legacy_import_status": null,
+      "source_comparison": "SYN_COMPARISON",
+      "spatial_entity_id": null,
+      "spatial_mapping_status": "NOT_MAPPED",
+      "managed_object_uid": null,
+      "object_mapping_status": "NOT_MAPPED",
+      "hmd_id": null,
+      "classification_mapping_status": "NOT_MAPPED",
+      "hmd_candidate_ids": [
+        "HMD-903"
+      ],
+      "properties": [
+        {
+          "source_field": "Type Mark",
+          "value": "",
+          "unit": null,
+          "unit_status": "NOT_SUPPLIED"
+        },
+        {
+          "source_field": "Type IFC Predefined Type",
+          "value": "",
+          "unit": null,
+          "unit_status": "NOT_SUPPLIED"
+        },
+        {
+          "source_field": "Classification.Uniclass.Ss.Number",
+          "value": "",
+          "unit": null,
+          "unit_status": "NOT_SUPPLIED"
+        }
+      ]
+    }
+  ],
+  "source_families": [
+    {
+      "id": "source_families:[\"CURRENT\",\"Stairs\",\"Stair\"]",
+      "sources": [
+        {
+          "source_id": "OBS",
+          "selector": "currentFamilies/[\"CURRENT\",\"Stairs\",\"Stair\"]"
+        }
+      ],
+      "source_group_key": "[\"CURRENT\", \"Stairs\", \"Stair\"]",
+      "original_family_name": "Stair",
+      "original_category": "Stairs",
+      "native_identity_status": "OPEN"
+    },
+    {
+      "id": "source_families:[\"CURRENT\",\"Floors\",\"Floor\"]",
+      "sources": [
+        {
+          "source_id": "OBS",
+          "selector": "currentFamilies/[\"CURRENT\",\"Floors\",\"Floor\"]"
+        }
+      ],
+      "source_group_key": "[\"CURRENT\", \"Floors\", \"Floor\"]",
+      "original_family_name": "Floor",
+      "original_category": "Floors",
+      "native_identity_status": "OPEN"
+    }
+  ],
+  "source_types": [
+    {
+      "id": "source_types:SynTypeGuid0000000001",
+      "sources": [
+        {
+          "source_id": "OBS",
+          "selector": "currentTypes/SynTypeGuid0000000001"
+        }
+      ],
+      "type_ifc_guid": "SynTypeGuid0000000001",
+      "original_type_name": "SYN_Stair_Type_A",
+      "source_family_id": "source_families:[\"CURRENT\",\"Stairs\",\"Stair\"]",
+      "original_category": "Stairs",
+      "review_status": "SYN_REVIEW_ONLY"
+    },
+    {
+      "id": "source_types:SynTypeGuid0000000002",
+      "sources": [
+        {
+          "source_id": "OBS",
+          "selector": "currentTypes/SynTypeGuid0000000002"
+        }
+      ],
+      "type_ifc_guid": "SynTypeGuid0000000002",
+      "original_type_name": "SYN_Floor_Type_B",
+      "source_family_id": "source_families:[\"CURRENT\",\"Floors\",\"Floor\"]",
+      "original_category": "Floors",
+      "review_status": "SYN_REVIEW_ONLY"
+    }
+  ],
+  "digital_representations": [
+    {
+      "id": "digital_representations:SynGuid000000000000001",
+      "sources": [
+        {
+          "source_id": "IFC",
+          "selector": "#2011"
+        }
+      ],
+      "model_identifier": "SYN-MODEL-EXAMPLE_Complete",
+      "model_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "ifc_global_id": "SynGuid000000000000001",
+      "step_entity_id": "2011",
+      "ifc_class": "IFCSTAIR",
+      "ifc_tag": "902001",
+      "match_basis": "SYN_MATCH_BASIS",
+      "registered_representation_uid": null,
+      "measured_properties": [
+        {
+          "property_set": "Pset_StairCommon",
+          "name": "IsExternal",
+          "ifc_value_type": "IFCBOOLEAN",
+          "value": false,
+          "source_lexical_value": ".F.",
+          "unit": null,
+          "relation_step": "2021",
+          "property_set_step": "2018",
+          "property_step": "501",
+          "unit_step": null
+        },
+        {
+          "property_set": "Pset_StairCommon",
+          "name": "NumberOfRiser",
+          "ifc_value_type": "IFCCOUNTMEASURE",
+          "value": 4,
+          "source_lexical_value": "4.",
+          "unit": "1",
+          "relation_step": "2021",
+          "property_set_step": "2018",
+          "property_step": "502",
+          "unit_step": null
+        },
+        {
+          "property_set": "Pset_StairCommon",
+          "name": "RiserHeight",
+          "ifc_value_type": "IFCPOSITIVELENGTHMEASURE",
+          "value": 150.0,
+          "source_lexical_value": "150.",
+          "unit": "mm",
+          "relation_step": "2021",
+          "property_set_step": "2018",
+          "property_step": "503",
+          "unit_step": "9"
+        }
+      ]
+    },
+    {
+      "id": "digital_representations:SynGuid000000000000002",
+      "sources": [
+        {
+          "source_id": "IFC",
+          "selector": "#2012"
+        }
+      ],
+      "model_identifier": "SYN-MODEL-EXAMPLE_Complete",
+      "model_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "ifc_global_id": "SynGuid000000000000002",
+      "step_entity_id": "2012",
+      "ifc_class": "IFCSLAB",
+      "ifc_tag": "902002",
+      "match_basis": "SYN_MATCH_BASIS",
+      "registered_representation_uid": null,
+      "measured_properties": [
+        {
+          "property_set": "Pset_SlabCommon",
+          "name": "IsExternal",
+          "ifc_value_type": "IFCBOOLEAN",
+          "value": false,
+          "source_lexical_value": ".F.",
+          "unit": null,
+          "relation_step": "2022",
+          "property_set_step": "2019",
+          "property_step": "501",
+          "unit_step": null
+        }
+      ]
+    }
+  ],
+  "managed_objects": [
+    {
+      "id": "managed_objects:SYN-OBJECT-0001",
+      "sources": [
+        {
+          "source_id": "DAILY",
+          "selector": "objects/SYN-OBJECT-0001"
+        }
+      ],
+      "object_uid": "SYN-OBJECT-0001",
+      "readable_code": "SYN_GAM_EXT_Wall_X1",
+      "spatial_entity_id": "L1-SYN0003",
+      "building_code": "GAM",
+      "side": "SIDE_A",
+      "hmd_id": "HMD-901",
+      "carrier": "SYN_CARRIER",
+      "source_status": "SYN_DRAFT_STATUS_A"
+    }
+  ],
+  "families": [
+    {
+      "id": "families:SYN-FAMILY-0001",
+      "sources": [
+        {
+          "source_id": "DAILY",
+          "selector": "families/SYN-FAMILY-0001"
+        }
+      ],
+      "family_uid": "SYN-FAMILY-0001",
+      "source_name": "SYN_GAM_EXT_Wall_01",
+      "building_code": "GAM",
+      "side": "SIDE_A",
+      "hmd_id": "HMD-901",
+      "role": "REFERENCE",
+      "source_status": "SYN_DRAFT_STATUS_A"
+    }
+  ],
+  "types": [
+    {
+      "id": "types:SYN-TYPE-0001",
+      "sources": [
+        {
+          "source_id": "DAILY",
+          "selector": "types/SYN-TYPE-0001"
+        }
+      ],
+      "type_uid": "SYN-TYPE-0001",
+      "family_uid": "SYN-FAMILY-0001",
+      "source_name": "SYN_REF_TYPE",
+      "role": "SYN_TYPE_ROLE",
+      "source_status": "SYN_DRAFT_STATUS_B"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "classifications:HMD-901",
+      "sources": [
+        {
+          "source_id": "HMD",
+          "selector": "HMD-901"
+        }
+      ],
+      "hmd_id": "HMD-901",
+      "name_en": "Synthetic partition",
+      "token": "SynPartition",
+      "role": "SYN_TERM_ROLE",
+      "individual_approval": "NO",
+      "production_active": "NO"
+    },
+    {
+      "id": "classifications:HMD-902",
+      "sources": [
+        {
+          "source_id": "HMD",
+          "selector": "HMD-902"
+        }
+      ],
+      "hmd_id": "HMD-902",
+      "name_en": "Synthetic stair",
+      "token": "SynStair",
+      "role": "SYN_TERM_ROLE",
+      "individual_approval": "NO",
+      "production_active": "NO"
+    },
+    {
+      "id": "classifications:HMD-903",
+      "sources": [
+        {
+          "source_id": "HMD",
+          "selector": "HMD-903"
+        }
+      ],
+      "hmd_id": "HMD-903",
+      "name_en": "Synthetic floor",
+      "token": "SynFloor",
+      "role": "SYN_TERM_ROLE",
+      "individual_approval": "NO",
+      "production_active": "NO"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "relationships:3e5dd43ddacb4e73e4f85423",
+      "sources": [
+        {
+          "source_id": "BRIDGE",
+          "selector": "links/reviewLinkId=REVIEW-synA"
+        }
+      ],
+      "subject_id": "historical_spaces:9001",
+      "predicate": "candidate_correspondence",
+      "object_id": "spaces:L1-SYN0001",
+      "status": "CANDIDATE",
+      "source_status": "SYN_REVIEW_STATUS"
+    },
+    {
+      "id": "relationships:0ab2df1e50cf6002ae105cdd",
+      "sources": [
+        {
+          "source_id": "BRIDGE",
+          "selector": "links/reviewLinkId=REVIEW-synB"
+        }
+      ],
+      "subject_id": "historical_spaces:9002",
+      "predicate": "candidate_correspondence",
+      "object_id": "spaces:L1-SYN0002",
+      "status": "CANDIDATE",
+      "source_status": "SYN_REVIEW_STATUS"
+    },
+    {
+      "id": "relationships:c7688d241d9496987d574253",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/archived_under_historical_room"
+        }
+      ],
+      "subject_id": "photographs:SYN-INV-000001",
+      "predicate": "archived_under_historical_room",
+      "object_id": "historical_spaces:9001",
+      "status": "ARCHIVAL_MEMBERSHIP",
+      "source_status": "SYN_ARCHIVE_STATUS"
+    },
+    {
+      "id": "relationships:95e5089de82c8b7b5f2d7561",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/archived_under_historical_room"
+        }
+      ],
+      "subject_id": "photographs:SYN-INV-000002",
+      "predicate": "archived_under_historical_room",
+      "object_id": "historical_spaces:9001",
+      "status": "ARCHIVAL_MEMBERSHIP",
+      "source_status": "SYN_ARCHIVE_STATUS"
+    },
+    {
+      "id": "relationships:498574bd13575f50bb8fb9d2",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/archived_under_historical_room"
+        }
+      ],
+      "subject_id": "photographs:SYN-INV-000003",
+      "predicate": "archived_under_historical_room",
+      "object_id": "historical_spaces:9002",
+      "status": "ARCHIVAL_MEMBERSHIP",
+      "source_status": "SYN_ARCHIVE_STATUS"
+    },
+    {
+      "id": "relationships:ce60f68e086f5a9b69255383",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/indexes_claim"
+        }
+      ],
+      "subject_id": "documents:syn-doc-0002",
+      "predicate": "indexes_claim",
+      "object_id": "documentary_claims:SYN-REL-0001",
+      "status": "SOURCE_INDEX",
+      "source_status": null
+    },
+    {
+      "id": "relationships:6b265f756b451d59d5a700f4",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/indexed_under_historical_room"
+        }
+      ],
+      "subject_id": "documentary_claims:SYN-REL-0001",
+      "predicate": "indexed_under_historical_room",
+      "object_id": "historical_spaces:9002",
+      "status": "ARCHIVAL_CONTEXT",
+      "source_status": null
+    },
+    {
+      "id": "relationships:4cf80780f2a46eac24b1509d",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/indexes_claim"
+        }
+      ],
+      "subject_id": "documents:syn-doc-0003",
+      "predicate": "indexes_claim",
+      "object_id": "documentary_claims:SYN-REL-0002",
+      "status": "SOURCE_INDEX",
+      "source_status": null
+    },
+    {
+      "id": "relationships:c0c1f1134316258ff25da2a8",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/indexed_under_historical_room"
+        }
+      ],
+      "subject_id": "documentary_claims:SYN-REL-0002",
+      "predicate": "indexed_under_historical_room",
+      "object_id": "historical_spaces:9002",
+      "status": "ARCHIVAL_CONTEXT",
+      "source_status": null
+    },
+    {
+      "id": "relationships:e4021828feb002fcf9c015a6",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/catalogued_in_historical_context"
+        }
+      ],
+      "subject_id": "documents:syn-doc-0001",
+      "predicate": "catalogued_in_historical_context",
+      "object_id": "historical_spaces:9001",
+      "status": "ARCHIVAL_CONTEXT",
+      "source_status": null
+    },
+    {
+      "id": "relationships:cc9d46475f3993b5d8dbf6ab",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/type_in_source_family_group"
+        }
+      ],
+      "subject_id": "source_types:SynTypeGuid0000000001",
+      "predicate": "type_in_source_family_group",
+      "object_id": "source_families:[\"CURRENT\",\"Stairs\",\"Stair\"]",
+      "status": "EXPORT_GROUP",
+      "source_status": null
+    },
+    {
+      "id": "relationships:8974a02e2c8a91746a51288d",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/has_exported_type"
+        }
+      ],
+      "subject_id": "hbim_elements:SynGuid000000000000001",
+      "predicate": "has_exported_type",
+      "object_id": "source_types:SynTypeGuid0000000001",
+      "status": "EXPORT_MEMBERSHIP",
+      "source_status": null
+    },
+    {
+      "id": "relationships:83f16e49e58620c7259c6f7a",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/corroborated_in_ifc_export"
+        }
+      ],
+      "subject_id": "hbim_elements:SynGuid000000000000001",
+      "predicate": "corroborated_in_ifc_export",
+      "object_id": "digital_representations:SynGuid000000000000001",
+      "status": "EXACT_IDENTIFIER_MATCH",
+      "source_status": null
+    },
+    {
+      "id": "relationships:d7ca0c2ecd44d2b48de2b81d",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/classification_review_hint"
+        }
+      ],
+      "subject_id": "hbim_elements:SynGuid000000000000001",
+      "predicate": "classification_review_hint",
+      "object_id": "classifications:HMD-902",
+      "status": "CANDIDATE",
+      "source_status": null
+    },
+    {
+      "id": "relationships:8c6e524de3bdfe27c8187911",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/type_in_source_family_group"
+        }
+      ],
+      "subject_id": "source_types:SynTypeGuid0000000002",
+      "predicate": "type_in_source_family_group",
+      "object_id": "source_families:[\"CURRENT\",\"Floors\",\"Floor\"]",
+      "status": "EXPORT_GROUP",
+      "source_status": null
+    },
+    {
+      "id": "relationships:d056a9d1fbf0001054df293c",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/has_exported_type"
+        }
+      ],
+      "subject_id": "hbim_elements:SynGuid000000000000002",
+      "predicate": "has_exported_type",
+      "object_id": "source_types:SynTypeGuid0000000002",
+      "status": "EXPORT_MEMBERSHIP",
+      "source_status": null
+    },
+    {
+      "id": "relationships:635d6878dc0f4405da3b8118",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/corroborated_in_ifc_export"
+        }
+      ],
+      "subject_id": "hbim_elements:SynGuid000000000000002",
+      "predicate": "corroborated_in_ifc_export",
+      "object_id": "digital_representations:SynGuid000000000000002",
+      "status": "EXACT_IDENTIFIER_MATCH",
+      "source_status": null
+    },
+    {
+      "id": "relationships:8fd264020dac5bb57607d6d0",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/classification_review_hint"
+        }
+      ],
+      "subject_id": "hbim_elements:SynGuid000000000000002",
+      "predicate": "classification_review_hint",
+      "object_id": "classifications:HMD-903",
+      "status": "CANDIDATE",
+      "source_status": null
+    },
+    {
+      "id": "relationships:599c817f45c6e907201501a8",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/registered_in_space"
+        }
+      ],
+      "subject_id": "managed_objects:SYN-OBJECT-0001",
+      "predicate": "registered_in_space",
+      "object_id": "spaces:L1-SYN0003",
+      "status": "RESEARCH_DRAFT",
+      "source_status": "SYN_DRAFT_STATUS_A"
+    },
+    {
+      "id": "relationships:a05a9364e7407ca1d32152b7",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/registered_classification"
+        }
+      ],
+      "subject_id": "managed_objects:SYN-OBJECT-0001",
+      "predicate": "registered_classification",
+      "object_id": "classifications:HMD-901",
+      "status": "RESEARCH_DRAFT",
+      "source_status": "SYN_DRAFT_STATUS_A"
+    },
+    {
+      "id": "relationships:b7a4d1ddda87cd6e3647d70a",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/registered_classification"
+        }
+      ],
+      "subject_id": "families:SYN-FAMILY-0001",
+      "predicate": "registered_classification",
+      "object_id": "classifications:HMD-901",
+      "status": "RESEARCH_DRAFT",
+      "source_status": "SYN_DRAFT_STATUS_A"
+    },
+    {
+      "id": "relationships:a6c3f403f3b7dc0f0bbc2248",
+      "sources": [
+        {
+          "source_id": "RESEARCH",
+          "selector": "edge/type_of_registered_family"
+        }
+      ],
+      "subject_id": "types:SYN-TYPE-0001",
+      "predicate": "type_of_registered_family",
+      "object_id": "families:SYN-FAMILY-0001",
+      "status": "RESEARCH_DRAFT",
+      "source_status": "SYN_DRAFT_STATUS_B"
+    }
+  ],
+  "provenance": [
+    {
+      "id": "FORMAL",
+      "title": "Synthetic spatial register",
+      "version": "1.0",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    {
+      "id": "SPEC",
+      "title": "Synthetic historical index",
+      "version": "1.0",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    {
+      "id": "SCHEDULE",
+      "title": "Synthetic schedule export",
+      "version": "1",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    {
+      "id": "IFC",
+      "title": "Synthetic IFC export",
+      "version": "1",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    {
+      "id": "DAILY",
+      "title": "Synthetic research register",
+      "version": "0.1",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    {
+      "id": "HMD",
+      "title": null,
+      "version": "0.1",
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    }
+  ]
+}

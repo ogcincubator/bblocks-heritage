@@ -1,0 +1,15 @@
+{
+  "name": "Venaria Pilot Heritage Bundle",
+  "abstract": "A bundle of instances of the heritage register's blocks produced from the Venaria pilot exchange dataset: architectural spaces, historical places with unconfirmed candidate links, archival photographs and documents, documentary claims, HBIM elements and managed objects, with classification terms as SKOS concepts. A container only: each member is validated, and uplifted, by its own block.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-09T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "tags": [
+    "heritage",
+    "pilot",
+    "venaria",
+    "bundle"
+  ],
+  "group": "Pilot exchange formats"
+}

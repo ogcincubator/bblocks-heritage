@@ -1,0 +1,13 @@
+examples:
+  - title: Synthetic Venaria-style dataset
+    content: >-
+      A small, fully invented dataset with the same structure as the partner extract: three spaces
+      (one with a leading-zero source code, one with a null level), two historical rooms with
+      unapproved candidate bridges, three photograph memberships, one titled document pointer, two
+      untitled document sources with their claims, two unmapped HBIM elements with IFC
+      representations (a stair with typed properties, a floor), one managed object with a reference
+      Family and Type, three classification terms and the source editions. All identifiers, names,
+      numbers and digests are made up.
+    snippets:
+      - language: json
+        ref: examples/synthetic-minimal.json

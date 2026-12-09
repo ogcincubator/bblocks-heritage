@@ -1,0 +1,29 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Venaria pilot heritage bundle
+description: |
+  Container for the heritage-register records derived from the Venaria pilot exchange dataset: a
+  JSON-LD `@graph` whose members are instances of existing blocks (and SKOS concepts).
+x-jsonld-context: context.jsonld
+type: object
+required:
+  - graph
+properties:
+  graph:
+    type: array
+    description: >-
+      Current spaces, historical places, archival photographs and documents, documentary claims,
+      HBIM elements, managed objects and classification terms, each valid against its own block.
+    items:
+      anyOf:
+        - $ref: bblocks://ogc.heritage.architectural-space
+        - $ref: bblocks://ogc.heritage.historical-place
+        - $ref: bblocks://ogc.heritage.audiovisual-resource
+        - $ref: bblocks://ogc.heritage.digital-representation
+        - $ref: bblocks://ogc.heritage.source-carrier
+        - $ref: bblocks://ogc.heritage.historical-statement
+        - $ref: bblocks://ogc.heritage.hbim-element
+        - $ref: bblocks://ogc.heritage.human-made-object
+        - allOf:
+            - $ref: bblocks://ogc.skos.concept
+            - required:
+                - skosType

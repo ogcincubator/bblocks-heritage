@@ -1,0 +1,19 @@
+transforms:
+  - id: to-heritage-bundle
+    description: >-
+      Maps the Venaria pilot exchange dataset onto the register's heritage blocks: current and
+      historical spaces, archival photographs and documents, documentary claims, HBIM elements with
+      IFC properties, managed objects, and classification, Family and Type terms as SKOS concepts.
+      Candidate room bridges stay marked `unconfirmed`; nothing is inferred between photographs,
+      HBIM elements and spaces. Nulls are dropped (absence means not mapped); the exchange dataset
+      remains the lossless view. Record URIs use a placeholder namespace (see the jq `base`).
+    type: jq
+    inputs:
+      mediaTypes:
+        - application/json
+    outputs:
+      mediaTypes:
+        - application/json
+      profiles:
+        - bblocks://ogc.heritage.pilots.venaria.heritage-bundle
+    ref: transforms/to-heritage-bundle.jq

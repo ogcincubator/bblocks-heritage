@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "hbim": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#",
+    "dct": "http://purl.org/dc/terms/",
+    "ifcGlobalId": "hbim:ifcGlobalId",
+    "ifcClass": "hbim:ifcClass",
+    "ifcStepId": "hbim:ifcStepId",
+    "ifcTag": "hbim:ifcTag",
+    "modelIdentifier": "hbim:modelIdentifier",
+    "modelSha256": "hbim:modelSha256",
+    "sourceCategory": "hbim:sourceCategory",
+    "sourceFamilyName": "hbim:sourceFamilyName",
+    "sourceTypeName": "hbim:sourceTypeName",
+    "ifcProperties": {
+      "@id": "hbim:ifcProperty",
+      "@container": "@set",
+      "@context": {
+        "propertySet": "hbim:propertySet",
+        "propertyName": "hbim:propertyName",
+        "valueType": "hbim:valueType",
+        "value": "hbim:value",
+        "lexicalValue": "hbim:lexicalValue",
+        "unit": "hbim:unit"
+      }
+    }
+  }
+}

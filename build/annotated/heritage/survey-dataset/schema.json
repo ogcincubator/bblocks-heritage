@@ -97,7 +97,7 @@
                 "crs": {
                   "type": "string",
                   "format": "uri",
-                  "description": "EPSG URI for the coordinate reference system of the output data (e.g. https://www.opengis.net/def/crs/EPSG/0/32632)."
+                  "description": "EPSG URI for the coordinate reference system of the output data (e.g. https://www.opengis.net/def/crs/EPSG/0/25832)."
                 },
                 "density": {
                   "type": "string",
@@ -140,6 +140,6 @@
     "itemIdentifier": "ogc.heritage.survey-dataset",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
     "version": "0.3",
-    "dateOfLastChange": "2026-12-09"
+    "dateOfLastChange": "2026-12-10"
   }
 }

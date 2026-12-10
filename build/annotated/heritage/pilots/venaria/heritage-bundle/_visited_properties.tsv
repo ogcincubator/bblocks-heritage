@@ -402,7 +402,7 @@ path	@id	schema
 /graph/_anyOf/2/crmdigType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 /graph/_anyOf/2/title	http://purl.org/dc/terms/title	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /graph/_anyOf/2/language	http://purl.org/dc/terms/language	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
-/graph/_anyOf/2/duration	https://schema.org/duration	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
+/graph/_anyOf/2/duration	http://purl.org/dc/terms/extent	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /graph/_anyOf/2/transcriptUri	http://www.cidoc-crm.org/cidoc-crm/P70i_is_documented_in	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /graph/_anyOf/2/creator	http://purl.org/dc/terms/creator	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /graph/_anyOf/2/contributor	http://purl.org/dc/terms/contributor	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml

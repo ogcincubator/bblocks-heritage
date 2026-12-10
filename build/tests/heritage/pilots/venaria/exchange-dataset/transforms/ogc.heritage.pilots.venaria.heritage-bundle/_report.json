@@ -67,7 +67,7 @@
             },
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/ontology/ontology.ttl\n - /github/workspace/_sources/ontologies/hbim/ontology.ttl\n - https://www.w3.org/ns/prov-o"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/ontologies/hbim/ontology.ttl\n - https://www.w3.org/ns/prov-o\n - https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/ontology/ontology.ttl"
             },
             {
               "op": "shacl-report",

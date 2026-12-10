@@ -22,7 +22,7 @@ An EDM/ORE aggregation wrapping a heritage object together with its digital repr
 
 **Type:** model
 
-Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and schema.org do not.
+Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and RDF do not.
 
 ### `ogc.heritage.heritage-digital-twin` — Heritage Digital Twin
 
@@ -172,7 +172,7 @@ A spatial location relevant to cultural heritage — a site, building, room or l
 
 **Type:** schema
 
-An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.audiovisual-resource (HDTO HC7) and adds schema.org AudioObject/VideoObject alignment for web visibility.
+An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.audiovisual-resource (HDTO HC7) and binds the interviewee to bibo:interviewee.
 
 ### `ogc.heritage.monitoring-point` — Heritage Monitoring Point
 

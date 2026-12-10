@@ -1609,7 +1609,7 @@ Links to the schema:
       "@type": "@id"
     },
     "language": "dct:language",
-    "duration": "schema:duration",
+    "duration": "dct:extent",
     "transcriptUri": {
       "@id": "crm:P70i_is_documented_in",
       "@type": "@id"

@@ -481,7 +481,7 @@
     },
     "title": "dct:title",
     "language": "dct:language",
-    "duration": "schema:duration",
+    "duration": "dct:extent",
     "transcriptUri": {
       "@id": "crm:P70i_is_documented_in",
       "@type": "@id"
@@ -497,7 +497,7 @@
     "rights": "dct:rights",
     "type": "@type",
     "interviewee": {
-      "@id": "schema:interviewee",
+      "@id": "bibo:interviewee",
       "@type": "@id"
     },
     "consentStatus": "dct:accessRights",
@@ -523,6 +523,7 @@
     "dcat": "http://www.w3.org/ns/dcat#",
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "hdto": "http://isl.ics.forth.gr/ontology/echoes/",
+    "bibo": "http://purl.org/ontology/bibo/",
     "@version": 1.1
   }
 }

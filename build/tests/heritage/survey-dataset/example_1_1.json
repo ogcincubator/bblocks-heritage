@@ -39,7 +39,7 @@
       "acquisitionDate": "2024-03-15",
       "operator": "https://orcid.org/0000-0000-0000-0001",
       "equipment": "Leica RTC360",
-      "crs": "https://www.opengis.net/def/crs/EPSG/0/32632",
+      "crs": "https://www.opengis.net/def/crs/EPSG/0/25832",
       "density": "~3500 pts/m\u00b2",
       "accuracy": "\u00b13 mm",
       "processingHistory": "Registration: Leica Cyclone REGISTER 360 v1.8; automatic noise filter applied; colourised from concurrent RGB imagery."

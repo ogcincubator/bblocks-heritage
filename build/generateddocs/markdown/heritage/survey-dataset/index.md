@@ -143,7 +143,7 @@ A terrestrial laser scan point cloud of the Galleria Grande ceiling, with acquis
       "acquisitionDate": "2024-03-15",
       "operator": "https://orcid.org/0000-0000-0000-0001",
       "equipment": "Leica RTC360",
-      "crs": "https://www.opengis.net/def/crs/EPSG/0/32632",
+      "crs": "https://www.opengis.net/def/crs/EPSG/0/25832",
       "density": "~3500 pts/m\u00b2",
       "accuracy": "\u00b13 mm",
       "processingHistory": "Registration: Leica Cyclone REGISTER 360 v1.8; automatic noise filter applied; colourised from concurrent RGB imagery."
@@ -202,7 +202,7 @@ A terrestrial laser scan point cloud of the Galleria Grande ceiling, with acquis
       "acquisitionDate": "2024-03-15",
       "operator": "https://orcid.org/0000-0000-0000-0001",
       "equipment": "Leica RTC360",
-      "crs": "https://www.opengis.net/def/crs/EPSG/0/32632",
+      "crs": "https://www.opengis.net/def/crs/EPSG/0/25832",
       "density": "~3500 pts/m\u00b2",
       "accuracy": "\u00b13 mm",
       "processingHistory": "Registration: Leica Cyclone REGISTER 360 v1.8; automatic noise filter applied; colourised from concurrent RGB imagery."
@@ -237,7 +237,7 @@ A terrestrial laser scan point cloud of the Galleria Grande ceiling, with acquis
     dct:format "application/vnd.las" ;
     dct:title "TLS Point Cloud — Galleria Grande Ceiling (2024)" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/building/galleria-grande> ;
-    crmdig:L11i_was_output_of "{\"accuracy\":\"±3 mm\",\"acquisitionDate\":\"2024-03-15\",\"acquisitionMethod\":\"TLS\",\"crs\":\"https://www.opengis.net/def/crs/EPSG/0/32632\",\"density\":\"~3500 pts/m²\",\"equipment\":\"Leica RTC360\",\"operator\":\"https://orcid.org/0000-0000-0000-0001\",\"processingHistory\":\"Registration: Leica Cyclone REGISTER 360 v1.8; automatic noise filter applied; colourised from concurrent RGB imagery.\"}"^^rdf:JSON ;
+    crmdig:L11i_was_output_of "{\"accuracy\":\"±3 mm\",\"acquisitionDate\":\"2024-03-15\",\"acquisitionMethod\":\"TLS\",\"crs\":\"https://www.opengis.net/def/crs/EPSG/0/25832\",\"density\":\"~3500 pts/m²\",\"equipment\":\"Leica RTC360\",\"operator\":\"https://orcid.org/0000-0000-0000-0001\",\"processingHistory\":\"Registration: Leica Cyclone REGISTER 360 v1.8; automatic noise filter applied; colourised from concurrent RGB imagery.\"}"^^rdf:JSON ;
     dcat:accessURL <https://heritalise-eccch.eu/resource/files/gc-ceiling-tls-2024.laz> ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 7.6025e+00 4.5129e+01 ) ( 7.6035e+00 4.5129e+01 ) ( 7.6035e+00 4.51295e+01 ) ( 7.6025e+00 4.51295e+01 ) ( 7.6025e+00 4.5129e+01 ) ) ) ] .
@@ -577,7 +577,7 @@ allOf:
               type: string
               format: uri
               description: EPSG URI for the coordinate reference system of the output
-                data (e.g. https://www.opengis.net/def/crs/EPSG/0/32632).
+                data (e.g. https://www.opengis.net/def/crs/EPSG/0/25832).
             density:
               type: string
               description: "Point density or ground sampling distance (e.g. \"~3500
@@ -609,7 +609,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.heritage.survey-dataset
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.3'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-10'
 
 ```
 

@@ -74,18 +74,17 @@ An audio recording of a story told in Scottish Gaelic, linked to the heritage si
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix schema: <https://schema.org/> .
 
 <https://heritalise-eccch.eu/resource/digital/hhas-story-recording-001> a hdto:HC7_Digital_Audiovisual_Object,
         crmdig:D9_Data_Object,
         prov:Entity ;
+    dct:extent "PT7M30S" ;
     dct:format "audio/mpeg" ;
     dct:language "gd" ;
     dct:rights "https://creativecommons.org/licenses/by-nc/4.0/" ;
     dct:title "Story recording (Gaelic)" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/site/helmsdale> ;
-    crm:P1_is_identified_by "HHAS-AV-001" ;
-    schema:duration "PT7M30S" .
+    crm:P1_is_identified_by "HHAS-AV-001" .
 
 
 ```
@@ -138,17 +137,16 @@ A video file captured by drone over an archaeological landscape, attributed to t
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix schema: <https://schema.org/> .
 
 <https://heritalise-eccch.eu/resource/digital/hhas-drone-kilphedir-001> a hdto:HC7_Digital_Audiovisual_Object,
         crmdig:D9_Data_Object,
         prov:Entity ;
+    dct:extent "PT3M12S" ;
     dct:format "video/mp4" ;
     dct:title "Drone footage, Kilphedir Broch" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/site/kilphedir-broch> ;
     crm:P1_is_identified_by "HHAS-AV-002" ;
-    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/timespan> ;
-    schema:duration "PT3M12S" .
+    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/timespan> .
 
 
 ```
@@ -192,8 +190,8 @@ allOf:
       x-jsonld-id: http://purl.org/dc/terms/language
     duration:
       type: string
-      description: Duration in ISO 8601 duration format (schema:duration), e.g. "PT1H23M45S".
-      x-jsonld-id: https://schema.org/duration
+      description: Duration in ISO 8601 duration format (dct:extent), e.g. "PT1H23M45S".
+      x-jsonld-id: http://purl.org/dc/terms/extent
     transcriptUri:
       type: string
       format: uri
@@ -232,13 +230,12 @@ allOf:
       x-jsonld-id: http://purl.org/dc/terms/rights
 x-jsonld-prefixes:
   dct: http://purl.org/dc/terms/
-  schema: https://schema.org/
   crm: http://www.cidoc-crm.org/cidoc-crm/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.audiovisual-resource
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-10'
 
 ```
 
@@ -734,7 +731,7 @@ Links to the schema:
     },
     "title": "dct:title",
     "language": "dct:language",
-    "duration": "schema:duration",
+    "duration": "dct:extent",
     "transcriptUri": {
       "@id": "crm:P70i_is_documented_in",
       "@type": "@id"

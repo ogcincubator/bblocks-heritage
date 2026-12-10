@@ -185,13 +185,13 @@ path	@id	schema
 /hdtoType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 /title	http://purl.org/dc/terms/title	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /language	http://purl.org/dc/terms/language	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
-/duration	https://schema.org/duration	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
+/duration	http://purl.org/dc/terms/extent	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /transcriptUri	http://www.cidoc-crm.org/cidoc-crm/P70i_is_documented_in	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /creator	http://purl.org/dc/terms/creator	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /contributor	http://purl.org/dc/terms/contributor	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /rights	http://purl.org/dc/terms/rights	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 /type	@type	/github/workspace/build/annotated/heritage/oral-history/schema.yaml
-/interviewee	https://schema.org/interviewee	/github/workspace/build/annotated/heritage/oral-history/schema.yaml
+/interviewee	http://purl.org/ontology/bibo/interviewee	/github/workspace/build/annotated/heritage/oral-history/schema.yaml
 /consentStatus	http://purl.org/dc/terms/accessRights	/github/workspace/build/annotated/heritage/oral-history/schema.yaml
 /iiifManifest	http://purl.org/dc/terms/hasFormat	/github/workspace/build/annotated/heritage/oral-history/schema.yaml
 /theme	http://purl.org/dc/terms/subject	/github/workspace/build/annotated/heritage/oral-history/schema.yaml

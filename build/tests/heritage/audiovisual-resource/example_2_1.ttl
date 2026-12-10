@@ -3,15 +3,14 @@
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix schema: <https://schema.org/> .
 
 <https://heritalise-eccch.eu/resource/digital/hhas-drone-kilphedir-001> a hdto:HC7_Digital_Audiovisual_Object,
         crmdig:D9_Data_Object,
         prov:Entity ;
+    dct:extent "PT3M12S" ;
     dct:format "video/mp4" ;
     dct:title "Drone footage, Kilphedir Broch" ;
     crm:P129_is_about <https://heritalise-eccch.eu/resource/site/kilphedir-broch> ;
     crm:P1_is_identified_by "HHAS-AV-002" ;
-    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/timespan> ;
-    schema:duration "PT3M12S" .
+    prov:wasAttributedTo <https://heritalise-eccch.eu/resource/actor/timespan> .
 

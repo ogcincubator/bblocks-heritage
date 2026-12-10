@@ -3,7 +3,7 @@
 
 `ogc.heritage.ontologies.hbim` *v0.1*
 
-Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and schema.org do not.
+Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and RDF do not.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 

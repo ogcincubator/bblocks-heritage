@@ -139,6 +139,6 @@
     "itemIdentifier": "ogc.heritage.monitoring-threshold",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
     "version": "0.2",
-    "dateOfLastChange": "2026-12-09"
+    "dateOfLastChange": "2026-12-10"
   }
 }

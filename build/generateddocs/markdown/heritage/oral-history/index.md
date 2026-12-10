@@ -3,7 +3,7 @@
 
 `ogc.heritage.oral-history` *v0.5*
 
-An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.audiovisual-resource (HDTO HC7) and adds schema.org AudioObject/VideoObject alignment for web visibility.
+An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.audiovisual-resource (HDTO HC7) and binds the interviewee to bibo:interviewee.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -21,8 +21,8 @@ media type and the generic recording properties (`language`, `duration`, `transc
 
 This block adds mandatory fields for the **interviewee**, **language**, **consent status**
 (required for legal compliance), and an **IIIF Presentation API manifest** enabling playback
-and timed annotation in IIIF viewers. It aligns with **schema.org AudioObject/VideoObject**
-for web-visible metadata (`schema:interviewee`, `schema:duration`).
+and timed annotation in IIIF viewers. It binds the interviewee to the Bibliographic Ontology
+(`bibo:interviewee`) and the duration to `dct:extent`.
 
 ## CRM / vocab anchor
 
@@ -30,7 +30,7 @@ for web-visible metadata (`schema:interviewee`, `schema:duration`).
 |---|---|---|
 | `type` | `rdf:type crm:E73_Information_Object` | Fixed const `"OralHistory"` |
 | `title` | `dct:title` | Inherited; human-readable recording title |
-| `interviewee` | `schema:interviewee` | URI → actor; mandatory |
+| `interviewee` | `bibo:interviewee` | URI → actor; mandatory |
 | `language` | `dct:language` | Inherited; BCP 47 code; required here |
 | `consentStatus` | `dct:accessRights` | Consent/access label; mandatory |
 | `iiifManifest` | `dct:hasFormat` | IIIF manifest URI; mandatory |
@@ -38,7 +38,7 @@ for web-visible metadata (`schema:interviewee`, `schema:duration`).
 | `rights` | `dct:rights` | Licence; inherited and required here |
 | `isAbout` | `crm:P129_is_about` | Inherited; URI of heritage entity; required |
 | `transcriptUri` | `crm:P70i_is_documented_in` | Inherited; optional transcript URI |
-| `duration` | `schema:duration` | Inherited; ISO 8601 duration, e.g. "PT1H23M" |
+| `duration` | `dct:extent` | Inherited; ISO 8601 duration, e.g. "PT1H23M" |
 | `contributor` | `dct:contributor` | Inherited; interviewer, technician, etc. |
 | `theme` | `dct:subject` | Thematic keywords or controlled terms |
 | `historicalPeriod` | `crm:P4_has_time-span` | Period addressed in the narrative |
@@ -64,7 +64,7 @@ Canvas, enabling rich viewer integration without modifying this block's schema.
 
 ## SHACL targeting
 
-The shape targets the subjects of `schema:interviewee` rather than the E73 class, since other
+The shape targets the subjects of `bibo:interviewee` rather than the E73 class, since other
 blocks (for example `digital-representation-feature`) also emit E73.
 
 ## Pilot use case
@@ -154,12 +154,12 @@ A video interview with a local resident recounting wartime memories of Villa Por
 
 #### ttl
 ```ttl
+@prefix bibo: <http://purl.org/ontology/bibo/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix schema: <https://schema.org/> .
 
 <https://data.heritagemalta.org/oral-history/villap-oh-2023-004> a hdto:HC7_Digital_Audiovisual_Object,
         crm:E73_Information_Object,
@@ -168,6 +168,7 @@ A video interview with a local resident recounting wartime memories of Villa Por
     dct:accessRights "consented — public access" ;
     dct:contributor <https://data.heritagemalta.org/actor/heritage-malta-oral-history-unit>,
         <https://data.heritagemalta.org/actor/john-farrugia> ;
+    dct:extent "PT1H12M33S" ;
     dct:format "video/mp4" ;
     dct:hasFormat <https://data.heritagemalta.org/iiif/3/villap-oh-2023-004/manifest> ;
     dct:language "mt" ;
@@ -177,12 +178,11 @@ A video interview with a local resident recounting wartime memories of Villa Por
         "domestic life",
         "wartime occupation" ;
     dct:title "Wartime memories of Villa Portelli — Interview with Maria Camilleri" ;
+    bibo:interviewee <https://data.heritagemalta.org/actor/maria-camilleri> ;
     crm:P129_is_about <https://data.heritagemalta.org/place/villa-portelli> ;
     crm:P1_is_identified_by "https://hdl.handle.net/21.T11998/hm-oh-2023-004" ;
     crm:P4_has_time-span "1940–1945" ;
-    crm:P70i_is_documented_in <https://data.heritagemalta.org/oral-history/villap-oh-2023-004/transcript.pdf> ;
-    schema:duration "PT1H12M33S" ;
-    schema:interviewee <https://data.heritagemalta.org/actor/maria-camilleri> .
+    crm:P70i_is_documented_in <https://data.heritagemalta.org/oral-history/villap-oh-2023-004/transcript.pdf> .
 
 
 ```
@@ -244,18 +244,19 @@ A shorter audio recording of a garden keeper's account of traditional horticultu
 
 #### ttl
 ```ttl
+@prefix bibo: <http://purl.org/ontology/bibo/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix schema: <https://schema.org/> .
 
 <https://data.heritagemalta.org/oral-history/villap-oh-2023-007> a hdto:HC7_Digital_Audiovisual_Object,
         crm:E73_Information_Object,
         crmdig:D9_Data_Object,
         prov:Entity ;
     dct:accessRights "pending consent review" ;
+    dct:extent "PT24M10S" ;
     dct:format "audio/mp4" ;
     dct:hasFormat <https://data.heritagemalta.org/iiif/3/villap-oh-2023-007/manifest> ;
     dct:language "mt" ;
@@ -264,9 +265,8 @@ A shorter audio recording of a garden keeper's account of traditional horticultu
         "garden history",
         "horticulture" ;
     dct:title "Traditional horticultural practices at Villa Portelli — Garden keeper account" ;
-    crm:P129_is_about <https://data.heritagemalta.org/heritage-site/villa-portelli-garden> ;
-    schema:duration "PT24M10S" ;
-    schema:interviewee <https://data.heritagemalta.org/actor/joseph-debono> .
+    bibo:interviewee <https://data.heritagemalta.org/actor/joseph-debono> ;
+    crm:P129_is_about <https://data.heritagemalta.org/heritage-site/villa-portelli-garden> .
 
 
 ```
@@ -279,8 +279,8 @@ title: Oral History
 description: 'An audio or video oral history recording or community narrative. Profiles
   audiovisual-resource (itself a profile of digital-representation, CIDOC-CRM E73
   Information Object, HDTO HC7) and adds the interview-specific rules: mandatory interviewee,
-  language, consent status, IIIF manifest and rights, with optional schema.org AudioObject/VideoObject
-  alignment for web-visible metadata.'
+  language, consent status, IIIF manifest and rights, and the Bibliographic Ontology
+  (bibo:interviewee) term for the interviewee.'
 allOf:
 - $ref: https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/audiovisual-resource/schema.yaml
 - type: object
@@ -304,9 +304,9 @@ allOf:
     interviewee:
       type: string
       format: uri
-      description: URI of the person interviewed or narrating (schema:interviewee).
+      description: URI of the person interviewed or narrating (bibo:interviewee).
         Must reference an ogc.heritage.actor record. Required.
-      x-jsonld-id: https://schema.org/interviewee
+      x-jsonld-id: http://purl.org/ontology/bibo/interviewee
       x-jsonld-type: '@id'
     consentStatus:
       type: string
@@ -340,13 +340,13 @@ x-jsonld-extra-terms:
   OralHistory: http://www.cidoc-crm.org/cidoc-crm/E73_Information_Object
 x-jsonld-prefixes:
   crm: http://www.cidoc-crm.org/cidoc-crm/
-  schema: https://schema.org/
+  bibo: http://purl.org/ontology/bibo/
   dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.oral-history
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.5'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-10'
 
 ```
 
@@ -842,7 +842,7 @@ Links to the schema:
     },
     "title": "dct:title",
     "language": "dct:language",
-    "duration": "schema:duration",
+    "duration": "dct:extent",
     "transcriptUri": {
       "@id": "crm:P70i_is_documented_in",
       "@type": "@id"
@@ -858,7 +858,7 @@ Links to the schema:
     "rights": "dct:rights",
     "type": "@type",
     "interviewee": {
-      "@id": "schema:interviewee",
+      "@id": "bibo:interviewee",
       "@type": "@id"
     },
     "consentStatus": "dct:accessRights",
@@ -884,6 +884,7 @@ Links to the schema:
     "dcat": "http://www.w3.org/ns/dcat#",
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "hdto": "http://isl.ics.forth.gr/ontology/echoes/",
+    "bibo": "http://purl.org/ontology/bibo/",
     "@version": 1.1
   }
 }
@@ -896,7 +897,7 @@ You can find the full JSON-LD context here:
 
 * [CIDOC-CRM E73 Information Object](https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E73)
 * [IIIF Presentation API 3.0](https://iiif.io/api/presentation/3.0/)
-* [schema.org AudioObject / VideoObject](https://schema.org/AudioObject)
+* [Bibliographic Ontology (BIBO)](http://purl.org/ontology/bibo/)
 * [ECHOES D7.1 "The Digital Commons" v1.0 (HDTO)](https://zenodo.org/records/20445938)
 
 # For developers

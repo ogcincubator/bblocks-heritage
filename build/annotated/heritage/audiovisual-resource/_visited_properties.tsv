@@ -185,7 +185,7 @@ path	@id	schema
 /hdtoType	http://www.w3.org/1999/02/22-rdf-syntax-ns#type	https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/digital-representation/schema.yaml
 /title	http://purl.org/dc/terms/title	/github/workspace/build/annotated/heritage/audiovisual-resource/schema.yaml
 /language	http://purl.org/dc/terms/language	/github/workspace/build/annotated/heritage/audiovisual-resource/schema.yaml
-/duration	https://schema.org/duration	/github/workspace/build/annotated/heritage/audiovisual-resource/schema.yaml
+/duration	http://purl.org/dc/terms/extent	/github/workspace/build/annotated/heritage/audiovisual-resource/schema.yaml
 /transcriptUri	http://www.cidoc-crm.org/cidoc-crm/P70i_is_documented_in	/github/workspace/build/annotated/heritage/audiovisual-resource/schema.yaml
 /creator	http://purl.org/dc/terms/creator	/github/workspace/build/annotated/heritage/audiovisual-resource/schema.yaml
 /contributor	http://purl.org/dc/terms/contributor	/github/workspace/build/annotated/heritage/audiovisual-resource/schema.yaml

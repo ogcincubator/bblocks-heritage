@@ -1,20 +1,20 @@
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix crm:    <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix dct:    <http://purl.org/dc/terms/> .
-@prefix schema: <https://schema.org/> .
+@prefix bibo:   <http://purl.org/ontology/bibo/> .
 @prefix hdto:   <http://isl.ics.forth.gr/ontology/echoes/> .
 
 # type: "OralHistory" maps via context to crm:E73_Information_Object.
 # E73 is not unique to oral histories (digital-representation-feature emits it too), so the shape
-# targets the subjects of schema:interviewee, which only oral histories carry.
+# targets the subjects of bibo:interviewee, which only oral histories carry.
 <#OralHistoryShape>
     a sh:NodeShape ;
-    sh:targetSubjectsOf schema:interviewee ;
+    sh:targetSubjectsOf bibo:interviewee ;
     sh:property [
-        sh:path schema:interviewee ;
+        sh:path bibo:interviewee ;
         sh:nodeKind sh:IRI ;
         sh:minCount 1 ;
-        sh:message "interviewee (schema:interviewee) must be present and an IRI referencing an actor." ;
+        sh:message "interviewee (bibo:interviewee) must be present and an IRI referencing an actor." ;
     ] ;
     sh:property [
         sh:path dct:language ;

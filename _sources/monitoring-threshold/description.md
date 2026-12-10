@@ -50,8 +50,6 @@ severity and spatial linkage.
 - **CIDOC-CRM**: P2 type classification, P44 condition/severity, P53 spatial linkage, P4 time-span,
   P3 note/rationale.
 - **DCTerms**: `dct:source` for protocol provenance; `dct:modified` for review date.
-- **schema.org ActionAccessSpecification** (○ optional): can be used as an extended rule-semantics
-  overlay alongside this block where rule-engine integration is required.
 
 ## Use cases
 

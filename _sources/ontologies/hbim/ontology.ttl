@@ -9,7 +9,7 @@
 <https://w3id.org/ogc/hosted/heritalise/hbim>
     a owl:Ontology ;
     dct:title "HBIM terms"@en ;
-    dct:description """Terms for describing an element exported from a heritage BIM (HBIM) model through IFC: its IFC identity, the source model it comes from, the original category, family and type labels, and the property occurrences read from the IFC file. It only defines what no published vocabulary covers; identifiers, names, values and units reuse CIDOC-CRM and schema.org."""@en ;
+    dct:description """Terms for describing an element exported from a heritage BIM (HBIM) model through IFC: its IFC identity, the source model it comes from, the original category, family and type labels, and the property occurrences read from the IFC file. It only defines what no published vocabulary covers; identifiers, names, values and units reuse CIDOC-CRM and RDF."""@en ;
     dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     owl:versionInfo "0.1" ;
     rdfs:seeAlso <https://standards.buildingsmart.org/IFC/> .

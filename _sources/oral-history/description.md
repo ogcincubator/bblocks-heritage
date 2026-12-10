@@ -10,8 +10,8 @@ media type and the generic recording properties (`language`, `duration`, `transc
 
 This block adds mandatory fields for the **interviewee**, **language**, **consent status**
 (required for legal compliance), and an **IIIF Presentation API manifest** enabling playback
-and timed annotation in IIIF viewers. It aligns with **schema.org AudioObject/VideoObject**
-for web-visible metadata (`schema:interviewee`, `schema:duration`).
+and timed annotation in IIIF viewers. It binds the interviewee to the Bibliographic Ontology
+(`bibo:interviewee`) and the duration to `dct:extent`.
 
 ## CRM / vocab anchor
 
@@ -19,7 +19,7 @@ for web-visible metadata (`schema:interviewee`, `schema:duration`).
 |---|---|---|
 | `type` | `rdf:type crm:E73_Information_Object` | Fixed const `"OralHistory"` |
 | `title` | `dct:title` | Inherited; human-readable recording title |
-| `interviewee` | `schema:interviewee` | URI → actor; mandatory |
+| `interviewee` | `bibo:interviewee` | URI → actor; mandatory |
 | `language` | `dct:language` | Inherited; BCP 47 code; required here |
 | `consentStatus` | `dct:accessRights` | Consent/access label; mandatory |
 | `iiifManifest` | `dct:hasFormat` | IIIF manifest URI; mandatory |
@@ -27,7 +27,7 @@ for web-visible metadata (`schema:interviewee`, `schema:duration`).
 | `rights` | `dct:rights` | Licence; inherited and required here |
 | `isAbout` | `crm:P129_is_about` | Inherited; URI of heritage entity; required |
 | `transcriptUri` | `crm:P70i_is_documented_in` | Inherited; optional transcript URI |
-| `duration` | `schema:duration` | Inherited; ISO 8601 duration, e.g. "PT1H23M" |
+| `duration` | `dct:extent` | Inherited; ISO 8601 duration, e.g. "PT1H23M" |
 | `contributor` | `dct:contributor` | Inherited; interviewer, technician, etc. |
 | `theme` | `dct:subject` | Thematic keywords or controlled terms |
 | `historicalPeriod` | `crm:P4_has_time-span` | Period addressed in the narrative |
@@ -53,7 +53,7 @@ Canvas, enabling rich viewer integration without modifying this block's schema.
 
 ## SHACL targeting
 
-The shape targets the subjects of `schema:interviewee` rather than the E73 class, since other
+The shape targets the subjects of `bibo:interviewee` rather than the E73 class, since other
 blocks (for example `digital-representation-feature`) also emit E73.
 
 ## Pilot use case

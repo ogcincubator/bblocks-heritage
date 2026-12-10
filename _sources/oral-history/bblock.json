@@ -1,11 +1,11 @@
 {
   "name": "Oral History",
-  "abstract": "An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.audiovisual-resource (HDTO HC7) and adds schema.org AudioObject/VideoObject alignment for web visibility.",
+  "abstract": "An audio or video oral history recording or community narrative, modelled as a CIDOC-CRM E73 Information Object with a mandatory IIIF Presentation API manifest, interviewee reference, language, and consent status. Profiles ogc.heritage.audiovisual-resource (HDTO HC7) and binds the interviewee to bibo:interviewee.",
   "status": "under-development",
   "dateTimeAddition": "2026-07-16T00:00:00Z",
   "itemClass": "schema",
   "version": "0.5",
-  "dateOfLastChange": "2026-12-09",
+  "dateOfLastChange": "2026-12-10",
   "sources": [
     {
       "title": "CIDOC-CRM E73 Information Object",
@@ -16,8 +16,8 @@
       "link": "https://iiif.io/api/presentation/3.0/"
     },
     {
-      "title": "schema.org AudioObject / VideoObject",
-      "link": "https://schema.org/AudioObject"
+      "title": "Bibliographic Ontology (BIBO)",
+      "link": "http://purl.org/ontology/bibo/"
     },
     {
       "title": "ECHOES D7.1 \"The Digital Commons\" v1.0 (HDTO)",
@@ -36,7 +36,7 @@
     "cidoc-crm",
     "oral-history",
     "iiif",
-    "schema.org",
+    "bibo",
     "audio",
     "video",
     "community-heritage"

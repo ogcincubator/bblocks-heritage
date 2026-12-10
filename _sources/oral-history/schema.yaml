@@ -4,8 +4,8 @@ description: >-
   An audio or video oral history recording or community narrative. Profiles
   audiovisual-resource (itself a profile of digital-representation, CIDOC-CRM E73 Information
   Object, HDTO HC7) and adds the interview-specific rules: mandatory interviewee, language,
-  consent status, IIIF manifest and rights, with optional schema.org AudioObject/VideoObject
-  alignment for web-visible metadata.
+  consent status, IIIF manifest and rights, and the Bibliographic Ontology (bibo:interviewee) term for the
+  interviewee.
 x-jsonld-context: context.jsonld
 allOf:
   - $ref: bblocks://ogc.heritage.audiovisual-resource
@@ -30,7 +30,7 @@ allOf:
         type: string
         format: uri
         description: >-
-          URI of the person interviewed or narrating (schema:interviewee). Must reference an
+          URI of the person interviewed or narrating (bibo:interviewee). Must reference an
           ogc.heritage.actor record. Required.
       consentStatus:
         type: string

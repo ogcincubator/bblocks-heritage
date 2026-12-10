@@ -2,11 +2,11 @@
   "@context": {
     "crm": "http://www.cidoc-crm.org/cidoc-crm/",
     "dct": "http://purl.org/dc/terms/",
-    "schema": "https://schema.org/",
+    "bibo": "http://purl.org/ontology/bibo/",
     "type": "@type",
     "OralHistory": "crm:E73_Information_Object",
     "interviewee": {
-      "@id": "schema:interviewee",
+      "@id": "bibo:interviewee",
       "@type": "@id"
     },
     "consentStatus": "dct:accessRights",

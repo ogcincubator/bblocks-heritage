@@ -1,6 +1,6 @@
 {
   "name": "HBIM Ontology",
-  "abstract": "Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and schema.org do not.",
+  "abstract": "Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and RDF do not.",
   "status": "under-development",
   "dateTimeAddition": "2026-12-10T00:00:00Z",
   "itemClass": "model",

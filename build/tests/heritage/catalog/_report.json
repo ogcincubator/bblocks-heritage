@@ -1,0 +1,14 @@
+{
+  "title": "Validation report for ogc.heritage.catalog - HERITALISE Catalog",
+  "bblockName": "HERITALISE Catalog",
+  "bblockId": "ogc.heritage.catalog",
+  "result": true,
+  "items": [],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0
+  }
+}

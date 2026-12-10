@@ -75,6 +75,37 @@
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
 
+<bblocks://ogc.heritage.catalog> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Model ;
+    rdfs:label "HERITALISE Catalog" ;
+    dct:abstract "A DCAT catalog that groups the ontologies defined by HERITALISE, so that a linked data viewer can show Catalog, Ontology, Class and Property."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-10T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/catalog/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.catalog> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/catalog/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-10"^^xsd:date ;
+    skos:inScheme <https://ogcincubator.github.io/bblocks-heritage/> ;
+    skos:prefLabel "HERITALISE Catalog" ;
+    skos:topConceptOf <https://ogcincubator.github.io/bblocks-heritage/> ;
+    dcat:keyword "catalog",
+        "dcat",
+        "heritage" ;
+    prof:hasResource [ dct:format "text/turtle" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-heritage/_sources/catalog/data.ttl> ;
+            prof:hasRole <https://ogcincubator.github.io/data> ] ;
+    bblocks:dependsOn <bblocks://ogc.heritage.ontologies.hbim> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
 <bblocks://ogc.heritage.pilots.venaria.exchange-dataset> a skos:Concept,
         dcat:Dataset,
         bblocks:BBlock,
@@ -350,15 +381,15 @@
     dct:format "text/turtle" ;
     prov:wasAttributedTo _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2026-12-09T19:43:08.802119"^^xsd:dateTime ;
-            prov:startedAtTime "2026-12-09T19:43:08.426081"^^xsd:dateTime ;
+            prov:endedAtTime "2026-12-10T10:05:15.822597"^^xsd:dateTime ;
+            prov:startedAtTime "2026-12-10T10:05:15.456977"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
-                    dct:format "application/json" ;
-                    dct:hasVersion "git:6e7b8903d360bb882e5417fe96f1cb6b2f270f75" ;
-                    rdfs:seeAlso <https://ogcincubator.github.io/bblocks-heritage/build/register.json> ],
-                [ a prov:Entity ;
                     dct:format "application/yaml" ;
-                    rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ] ;
+                    rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ],
+                [ a prov:Entity ;
+                    dct:format "application/json" ;
+                    dct:hasVersion "git:dfd6724316aa87655a8ae132cdf010eb08bcd924" ;
+                    rdfs:seeAlso <https://ogcincubator.github.io/bblocks-heritage/build/register.json> ] ;
             prov:wasAssociatedWith _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ] .
 
 <https://pro.europeana.eu/page/edm-documentation> rdfs:label "Europeana Data Model (EDM)" .
@@ -366,8 +397,6 @@
 <https://qudt.org/> rdfs:label "QUDT Quantities, Units, Dimensions and Types" .
 
 schema:AudioObject rdfs:label "schema.org AudioObject / VideoObject" .
-
-<https://standards.buildingsmart.org/IFC/> rdfs:label "ISO 16739-1 Industry Foundation Classes (IFC)" .
 
 <https://www.cidoc-crm.org/crmsci/> rdfs:label "CRMsci" .
 
@@ -1590,6 +1619,8 @@ schema:AudioObject rdfs:label "schema.org AudioObject / VideoObject" .
 
 <https://isl.ics.forth.gr/ontology/echoes/html/HDT_v1.1.html> rdfs:label "HDTO live ontology page" .
 
+<https://standards.buildingsmart.org/IFC/> rdfs:label "ISO 16739-1 Industry Foundation Classes (IFC)" .
+
 <bblocks://ogc.heritage.digital-representation-feature> a skos:Concept,
         dcat:Dataset,
         bblocks:BBlock,
@@ -1793,6 +1824,39 @@ schema:AudioObject rdfs:label "schema.org AudioObject / VideoObject" .
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
 
+<bblocks://ogc.heritage.ontologies.hbim> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Model ;
+    rdfs:label "HBIM Ontology" ;
+    dct:abstract "Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and schema.org do not."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-10T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.ontologies.hbim> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/ontologies/hbim/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/ontologies/hbim/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-10"^^xsd:date ;
+    dct:source <https://standards.buildingsmart.org/IFC/> ;
+    skos:inScheme <https://ogcincubator.github.io/bblocks-heritage/> ;
+    skos:prefLabel "HBIM Ontology" ;
+    skos:topConceptOf <https://ogcincubator.github.io/bblocks-heritage/> ;
+    dcat:keyword "hbim",
+        "heritage",
+        "ifc",
+        "ontology" ;
+    prof:hasResource [ dct:conformsTo owl:Ontology ;
+            dct:format "text/turtle" ;
+            prof:hasArtifact <https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/ontologies/hbim/ontology.ttl> ;
+            prof:hasRole role:specification ] ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
 <https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E22> rdfs:label "CIDOC-CRM E22 Human-Made Object" .
 
 <https://cidoc-crm.org/html/cidoc_crm_v7.1.3.html#E73> rdfs:label "CIDOC-CRM E73 Information Object" .
@@ -1956,7 +2020,7 @@ schema:AudioObject rdfs:label "schema.org AudioObject / VideoObject" .
             dct:identifier "markdown" ;
             rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/hbim-element/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2026-12-09"^^xsd:date ;
+    dct:modified "2026-12-10"^^xsd:date ;
     dct:source <https://standards.buildingsmart.org/IFC/>,
         <https://zenodo.org/records/20445938> ;
     skos:inScheme <https://ogcincubator.github.io/bblocks-heritage/> ;
@@ -1994,7 +2058,8 @@ schema:AudioObject rdfs:label "schema.org AudioObject / VideoObject" .
             prof:hasArtifact <https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl> ;
             prof:hasRole role:validation ] ;
     prof:isProfileOf <bblocks://ogc.heritage.digital-representation> ;
-    bblocks:dependsOn <bblocks://ogc.heritage.digital-representation> ;
+    bblocks:dependsOn <bblocks://ogc.heritage.digital-representation>,
+        <bblocks://ogc.heritage.ontologies.hbim> ;
     bblocks:hasSourceJsonLdContext <https://ogcincubator.github.io/bblocks-heritage/_sources/hbim-element/context.jsonld> ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
@@ -2605,7 +2670,7 @@ heritage domain, building on CIDOC-CRM, PROV-O, SOSA/SSN, EDM and DCAT. It origi
 standards profiling work of the [HERITALISE](https://heritalise.eu) project (deliverables D8.1
 and D8.2), but is intended as a general-purpose register usable beyond that project.
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:modified "2026-12-09T19:42:15.440980"^^xsd:dateTime ;
+    dct:modified "2026-12-10T10:04:19.031620"^^xsd:dateTime ;
     owl:imports <https://ogcincubator.github.io/bblock-prov-schema/build/register.json>,
         <https://ogcincubator.github.io/bblocks-skos/build/register.json>,
         <https://ogcincubator.github.io/geodcat-ogcapi-records/build/register.json>,
@@ -2618,6 +2683,7 @@ and D8.2), but is intended as a general-purpose register usable beyond that proj
         <bblocks://ogc.heritage.archival-document>,
         <bblocks://ogc.heritage.audiovisual-resource>,
         <bblocks://ogc.heritage.building>,
+        <bblocks://ogc.heritage.catalog>,
         <bblocks://ogc.heritage.condition-assessment>,
         <bblocks://ogc.heritage.derived-survey-product>,
         <bblocks://ogc.heritage.device>,
@@ -2639,6 +2705,7 @@ and D8.2), but is intended as a general-purpose register usable beyond that proj
         <bblocks://ogc.heritage.monitoring-threshold>,
         <bblocks://ogc.heritage.natural-specimen>,
         <bblocks://ogc.heritage.observation>,
+        <bblocks://ogc.heritage.ontologies.hbim>,
         <bblocks://ogc.heritage.oral-history>,
         <bblocks://ogc.heritage.pilots.venaria.exchange-dataset>,
         <bblocks://ogc.heritage.pilots.venaria.heritage-bundle>,

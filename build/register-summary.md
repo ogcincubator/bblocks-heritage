@@ -18,6 +18,12 @@ and D8.2), but is intended as a general-purpose register usable beyond that proj
 
 An EDM/ORE aggregation wrapping a heritage object together with its digital representations and the provider/rights metadata required to publish it to Europeana / ECCCH, modelled as edm:Aggregation (ore:Aggregation).
 
+### `ogc.heritage.ontologies.hbim` — HBIM Ontology
+
+**Type:** model
+
+Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and schema.org do not.
+
 ### `ogc.heritage.heritage-digital-twin` — Heritage Digital Twin
 
 **Type:** schema
@@ -71,6 +77,12 @@ A digital asset (image, 3D model, document...) representing or documenting a her
 **Type:** schema
 
 A person or organization associated with cultural heritage objects, events or activities — creators, custodians, restorers — modelled as a CIDOC-CRM E39 Actor and profiling the PROV-O Agent.
+
+### `ogc.heritage.catalog` — HERITALISE Catalog
+
+**Type:** model
+
+A DCAT catalog that groups the ontologies defined by HERITALISE, so that a linked data viewer can show Catalog, Ontology, Class and Property.
 
 ### `ogc.heritage.human-made-object` — Heritage Human-Made Object
 

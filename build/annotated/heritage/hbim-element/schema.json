@@ -21,52 +21,52 @@
           "type": "string",
           "pattern": "^[0-9A-Za-z_$]{22}$",
           "description": "The element's IFC GlobalId (22-character compressed GUID).",
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcGlobalId"
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/ifcGlobalId"
         },
         "ifcClass": {
           "type": "string",
           "minLength": 1,
           "description": "IFC entity class as exported, e.g. `IFCSLAB`.",
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcClass"
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/ifcClass"
         },
         "ifcStepId": {
           "type": "string",
           "minLength": 1,
           "description": "Number of the entity's line in the IFC STEP file, without the leading `#`.",
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcStepId"
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/ifcStepId"
         },
         "ifcTag": {
           "type": "string",
           "minLength": 1,
           "description": "The IFC `Tag` attribute. An IFC attribute only, not a native Revit identifier.",
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcTag"
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/ifcTag"
         },
         "modelIdentifier": {
           "type": "string",
           "minLength": 1,
           "description": "Identifier of the IFC export the element comes from.",
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#modelIdentifier"
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/modelIdentifier"
         },
         "modelSha256": {
           "type": "string",
           "pattern": "^[0-9a-f]{64}$",
           "description": "SHA-256 digest of the IFC export.",
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#modelSha256"
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/modelSha256"
         },
         "sourceCategory": {
           "type": "string",
           "description": "Original category name in the source model, e.g. `Floors`.",
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceCategory"
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/sourceCategory"
         },
         "sourceFamilyName": {
           "type": "string",
           "description": "Original family name in the source model.",
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceFamilyName"
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/sourceFamilyName"
         },
         "sourceTypeName": {
           "type": "string",
           "description": "Original type name in the source model.",
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceTypeName"
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/sourceTypeName"
         },
         "ifcProperties": {
           "type": "array",
@@ -84,18 +84,18 @@
                 "type": "string",
                 "minLength": 1,
                 "description": "Name of the property set, e.g. `Pset_StairCommon`.",
-                "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#propertySet"
+                "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/propertySet"
               },
               "propertyName": {
                 "type": "string",
                 "minLength": 1,
-                "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#propertyName"
+                "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/propertyName"
               },
               "valueType": {
                 "type": "string",
                 "minLength": 1,
                 "description": "IFC value type, e.g. `IFCBOOLEAN`, `IFCCOUNTMEASURE`.",
-                "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#valueType"
+                "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/valueType"
               },
               "value": {
                 "type": [
@@ -103,12 +103,12 @@
                   "boolean"
                 ],
                 "description": "The value as a number or boolean.",
-                "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#value"
+                "x-jsonld-id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#value"
               },
               "lexicalValue": {
                 "type": "string",
                 "description": "The value as written in the IFC file, e.g. `.F.` or `150.`.",
-                "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#lexicalValue"
+                "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/lexicalValue"
               },
               "unit": {
                 "type": [
@@ -116,24 +116,25 @@
                   "null"
                 ],
                 "description": "Unit symbol from the model's unit definition (`mm` for lengths in the sampled model, `1` for counts), or null when the value has no unit (Booleans).",
-                "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#unit"
+                "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/unit"
               }
             }
           },
-          "x-jsonld-id": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcProperty",
+          "x-jsonld-id": "https://w3id.org/ogc/hosted/heritalise/hbim/ifcProperty",
           "x-jsonld-container": "@set"
         }
       }
     }
   ],
   "x-jsonld-prefixes": {
-    "hbim": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#",
+    "hbim": "https://w3id.org/ogc/hosted/heritalise/hbim/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "dct": "http://purl.org/dc/terms/"
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.heritage.hbim-element",
     "register": "https://ogcincubator.github.io/bblocks-heritage/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-09"
+    "dateOfLastChange": "2026-12-10"
   }
 }

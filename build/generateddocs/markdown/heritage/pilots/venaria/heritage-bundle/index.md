@@ -644,7 +644,7 @@ The output of the `to-heritage-bundle` transform applied to the synthetic exchan
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix hbim: <https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#> .
+@prefix hbim: <https://w3id.org/ogc/hosted/heritalise/hbim/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -688,23 +688,23 @@ The output of the `to-heritage-bundle` transform applied to the synthetic exchan
     crm:P1_is_identified_by "SynGuid000000000000001" ;
     hbim:ifcClass "IFCSTAIR" ;
     hbim:ifcGlobalId "SynGuid000000000000001" ;
-    hbim:ifcProperty [ hbim:lexicalValue ".F." ;
-            hbim:propertyName "IsExternal" ;
-            hbim:propertySet "Pset_StairCommon" ;
-            hbim:value false ;
-            hbim:valueType "IFCBOOLEAN" ],
-        [ hbim:lexicalValue "150." ;
+    hbim:ifcProperty [ rdf:value 1.5e+02 ;
+            hbim:lexicalValue "150." ;
             hbim:propertyName "RiserHeight" ;
             hbim:propertySet "Pset_StairCommon" ;
             hbim:unit "mm" ;
-            hbim:value 1.5e+02 ;
             hbim:valueType "IFCPOSITIVELENGTHMEASURE" ],
-        [ hbim:lexicalValue "4." ;
+        [ rdf:value 4 ;
+            hbim:lexicalValue "4." ;
             hbim:propertyName "NumberOfRiser" ;
             hbim:propertySet "Pset_StairCommon" ;
             hbim:unit "1" ;
-            hbim:value 4 ;
-            hbim:valueType "IFCCOUNTMEASURE" ] ;
+            hbim:valueType "IFCCOUNTMEASURE" ],
+        [ rdf:value false ;
+            hbim:lexicalValue ".F." ;
+            hbim:propertyName "IsExternal" ;
+            hbim:propertySet "Pset_StairCommon" ;
+            hbim:valueType "IFCBOOLEAN" ] ;
     hbim:ifcStepId "2011" ;
     hbim:ifcTag "902001" ;
     hbim:modelIdentifier "SYN-MODEL-EXAMPLE_Complete" ;
@@ -719,10 +719,10 @@ The output of the `to-heritage-bundle` transform applied to the synthetic exchan
     crm:P1_is_identified_by "SynGuid000000000000002" ;
     hbim:ifcClass "IFCSLAB" ;
     hbim:ifcGlobalId "SynGuid000000000000002" ;
-    hbim:ifcProperty [ hbim:lexicalValue ".F." ;
+    hbim:ifcProperty [ rdf:value false ;
+            hbim:lexicalValue ".F." ;
             hbim:propertyName "IsExternal" ;
             hbim:propertySet "Pset_SlabCommon" ;
-            hbim:value false ;
             hbim:valueType "IFCBOOLEAN" ] ;
     hbim:ifcStepId "2012" ;
     hbim:ifcTag "902002" ;
@@ -1637,7 +1637,7 @@ Links to the schema:
         "propertySet": "hbim:propertySet",
         "propertyName": "hbim:propertyName",
         "valueType": "hbim:valueType",
-        "value": "hbim:value",
+        "value": "rdf:value",
         "lexicalValue": "hbim:lexicalValue",
         "unit": "hbim:unit"
       },
@@ -1869,7 +1869,7 @@ Links to the schema:
     "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "dcat": "http://www.w3.org/ns/dcat#",
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
-    "hbim": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#",
+    "hbim": "https://w3id.org/ogc/hosted/heritalise/hbim/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "choType": "@type",
     "parentBuilding": {

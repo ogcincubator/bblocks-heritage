@@ -219,7 +219,7 @@
   "name": "Building Blocks - Cultural Heritage Building Blocks",
   "abstract": "Reusable OGC Building Blocks for modelling cultural heritage data, covering heritage objects,\ndigital representations, provenance, sensor observations and dataset metadata.\n",
   "description": "This register defines reusable, machine-readable specification components for the cultural\nheritage domain, building on CIDOC-CRM, PROV-O, SOSA/SSN, EDM and DCAT. It originated from the\nstandards profiling work of the [HERITALISE](https://heritalise.eu) project (deliverables D8.1\nand D8.2), but is intended as a general-purpose register usable beyond that project.\n",
-  "modified": "2026-12-09T19:42:15.440980",
+  "modified": "2026-12-10T10:04:19.031620",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "4065de2c4e01c848710649f7c39631b6684feb91",
@@ -359,6 +359,69 @@
       "skos:prefLabel": "Heritage Aggregation",
       "openAPIDocument": null,
       "ontology": null,
+      "dependsOn": null,
+      "isProfileOf": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.heritage.ontologies.hbim",
+      "name": "HBIM Ontology",
+      "abstract": "Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and schema.org do not.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-10T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 16739-1 Industry Foundation Classes (IFC)",
+          "link": "https://standards.buildingsmart.org/IFC/"
+        }
+      ],
+      "tags": [
+        "heritage",
+        "ontology",
+        "hbim",
+        "ifc"
+      ],
+      "group": "Ontologies",
+      "shaclShapes": null,
+      "dateOfLastChange": "2026-12-10",
+      "ontology": {
+        "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/ontologies/hbim/ontology.ttl",
+        "prof:hasRole": "role:specification",
+        "dct:format": "text/turtle",
+        "dct:conformsTo": "http://www.w3.org/2002/07/owl#Ontology"
+      },
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/ontologies/hbim/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/ontologies/hbim/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/ontologies/hbim/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.ontologies.hbim"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.ontologies.hbim",
+      "@type": [
+        "bblocks:Model",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "HBIM Ontology",
+      "ldContext": null,
+      "schema": null,
+      "openAPIDocument": null,
       "dependsOn": null,
       "isProfileOf": null,
       "isDescribedBy": null,
@@ -1330,6 +1393,66 @@
       }
     },
     {
+      "itemIdentifier": "ogc.heritage.catalog",
+      "name": "HERITALISE Catalog",
+      "abstract": "A DCAT catalog that groups the ontologies defined by HERITALISE, so that a linked data viewer can show Catalog, Ontology, Class and Property.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-10T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "dependsOn": [
+        "bblocks://ogc.heritage.ontologies.hbim"
+      ],
+      "tags": [
+        "heritage",
+        "catalog",
+        "dcat"
+      ],
+      "group": "Ontologies",
+      "shaclShapes": null,
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://ogcincubator.github.io/bblocks-heritage/_sources/catalog/data.ttl",
+          "format": "text/turtle"
+        }
+      ],
+      "dateOfLastChange": "2026-12-10",
+      "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/catalog/",
+      "validationPassed": true,
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/catalog/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/catalog/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/bblock/ogc.heritage.catalog"
+        }
+      },
+      "@id": "bblocks://ogc.heritage.catalog",
+      "@type": [
+        "bblocks:Model",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "HERITALISE Catalog",
+      "ldContext": null,
+      "schema": null,
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://ogcincubator.github.io/bblocks-heritage/"
+      }
+    },
+    {
       "itemIdentifier": "ogc.heritage.human-made-object",
       "name": "Heritage Human-Made Object",
       "abstract": "A human-made physical heritage item (artwork, tool, furniture, architectural element), modelled as a CIDOC-CRM E22 Human-Made Object. Profile of heritage-object adding an optional production period.",
@@ -2202,6 +2325,10 @@
       "isProfileOf": [
         "bblocks://ogc.heritage.digital-representation"
       ],
+      "dependsOn": [
+        "bblocks://ogc.heritage.digital-representation",
+        "bblocks://ogc.heritage.ontologies.hbim"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -2231,10 +2358,7 @@
           "dct:conformsTo": "shacl:"
         }
       ],
-      "dependsOn": [
-        "bblocks://ogc.heritage.digital-representation"
-      ],
-      "dateOfLastChange": "2026-12-09",
+      "dateOfLastChange": "2026-12-10",
       "ldContext": {
         "prof:hasArtifact": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/hbim-element/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -5058,6 +5182,9 @@
       "@id": "bblocks://ogc.heritage.aggregation"
     },
     {
+      "@id": "bblocks://ogc.heritage.ontologies.hbim"
+    },
+    {
       "@id": "bblocks://ogc.heritage.heritage-digital-twin"
     },
     {
@@ -5083,6 +5210,9 @@
     },
     {
       "@id": "bblocks://ogc.heritage.actor"
+    },
+    {
+      "@id": "bblocks://ogc.heritage.catalog"
     },
     {
       "@id": "bblocks://ogc.heritage.human-made-object"

@@ -657,7 +657,7 @@
         "propertySet": "hbim:propertySet",
         "propertyName": "hbim:propertyName",
         "valueType": "hbim:valueType",
-        "value": "hbim:value",
+        "value": "rdf:value",
         "lexicalValue": "hbim:lexicalValue",
         "unit": "hbim:unit"
       },
@@ -889,7 +889,7 @@
     "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "dcat": "http://www.w3.org/ns/dcat#",
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
-    "hbim": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#",
+    "hbim": "https://w3id.org/ogc/hosted/heritalise/hbim/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "choType": "@type",
     "parentBuilding": {

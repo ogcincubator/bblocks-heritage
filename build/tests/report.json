@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-09T19:43:08.372528+00:00",
+  "generated": "2026-12-10T10:05:15.394612+00:00",
   "summary": {
-    "total": 38,
-    "passed": 38,
+    "total": 40,
+    "passed": 40,
     "failed": 0,
     "result": true
   },
@@ -179,6 +179,20 @@
       "counts": {
         "total": 2,
         "passed": 2,
+        "failed": 0
+      }
+    },
+    "ogc.heritage.ontologies.hbim": {
+      "title": "Validation report for ogc.heritage.ontologies.hbim - HBIM Ontology",
+      "bblockName": "HBIM Ontology",
+      "bblockId": "ogc.heritage.ontologies.hbim",
+      "result": true,
+      "items": [],
+      "globalErrors": {},
+      "hasWarnings": false,
+      "counts": {
+        "total": 0,
+        "passed": 0,
         "failed": 0
       }
     },
@@ -2699,6 +2713,20 @@
       "counts": {
         "total": 2,
         "passed": 2,
+        "failed": 0
+      }
+    },
+    "ogc.heritage.catalog": {
+      "title": "Validation report for ogc.heritage.catalog - HERITALISE Catalog",
+      "bblockName": "HERITALISE Catalog",
+      "bblockId": "ogc.heritage.catalog",
+      "result": true,
+      "items": [],
+      "globalErrors": {},
+      "hasWarnings": false,
+      "counts": {
+        "total": 0,
+        "passed": 0,
         "failed": 0
       }
     },
@@ -5930,7 +5958,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://www.w3.org/ns/prov-o"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/ontologies/hbim/ontology.ttl\n - https://www.w3.org/ns/prov-o"
                 },
                 {
                   "op": "shacl-report",
@@ -6226,7 +6254,7 @@
               "entries": [
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://www.w3.org/ns/prov-o"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/ontologies/hbim/ontology.ttl\n - https://www.w3.org/ns/prov-o"
                 },
                 {
                   "op": "shacl-report",
@@ -17658,7 +17686,7 @@
                 },
                 {
                   "isError": false,
-                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/ontology/ontology.ttl\n - https://www.w3.org/ns/prov-o"
+                  "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/ontology/ontology.ttl\n - /github/workspace/_sources/ontologies/hbim/ontology.ttl\n - https://www.w3.org/ns/prov-o"
                 },
                 {
                   "op": "shacl-report",

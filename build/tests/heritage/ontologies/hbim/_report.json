@@ -1,0 +1,14 @@
+{
+  "title": "Validation report for ogc.heritage.ontologies.hbim - HBIM Ontology",
+  "bblockName": "HBIM Ontology",
+  "bblockId": "ogc.heritage.ontologies.hbim",
+  "result": true,
+  "items": [],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0
+  }
+}

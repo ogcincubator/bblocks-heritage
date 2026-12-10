@@ -1,8 +1,9 @@
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
-@prefix hbim: <https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#> .
+@prefix hbim: <https://w3id.org/ogc/hosted/heritalise/hbim/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/synthetic/hbim-element/SynGuid000000000000002> a hdto:HC5_Digital_Representation,
@@ -11,10 +12,10 @@
     crm:P1_is_identified_by "SynGuid000000000000002" ;
     hbim:ifcClass "IFCSLAB" ;
     hbim:ifcGlobalId "SynGuid000000000000002" ;
-    hbim:ifcProperty [ hbim:lexicalValue ".F." ;
+    hbim:ifcProperty [ rdf:value false ;
+            hbim:lexicalValue ".F." ;
             hbim:propertyName "LoadBearing" ;
             hbim:propertySet "Pset_SlabCommon" ;
-            hbim:value false ;
             hbim:valueType "IFCBOOLEAN" ] ;
     hbim:ifcTag "902002" ;
     hbim:sourceCategory "Floors" ;

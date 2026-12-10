@@ -41,9 +41,11 @@ model said.
 
 ## Vocabulary
 
-The `hbim:` terms use a provisional namespace under the register's own base URL; they do not resolve yet.
-No published vocabulary covers an IFC element together with its original category/family/type labels and
-property occurrences in this shape. Replace with ifcOWL or a published term set if one fits.
+The `hbim:` terms are defined by the [HBIM Ontology](bblocks://ogc.heritage.ontologies.hbim), published at
+`https://w3id.org/ogc/hosted/heritalise/hbim`. Where a published term fits, it is used instead:
+the identifier is also a `crm:P1_is_identified_by` (`hbim:ifcGlobalId` is a sub-property of it), and the
+value of an IFC property occurrence is `rdf:value`. The IFC class stays a
+string; no published vocabulary resolves it independently of the IFC schema version.
 
 ## Examples
 
@@ -124,9 +126,10 @@ A stair exported from a synthetic HBIM model. No space, object or classification
 ```ttl
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
-@prefix hbim: <https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#> .
+@prefix hbim: <https://w3id.org/ogc/hosted/heritalise/hbim/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/synthetic/hbim-element/SynGuid000000000000001> a hdto:HC5_Digital_Representation,
@@ -135,23 +138,23 @@ A stair exported from a synthetic HBIM model. No space, object or classification
     crm:P1_is_identified_by "SynGuid000000000000001" ;
     hbim:ifcClass "IFCSTAIR" ;
     hbim:ifcGlobalId "SynGuid000000000000001" ;
-    hbim:ifcProperty [ hbim:lexicalValue "150." ;
+    hbim:ifcProperty [ rdf:value 1.5e+02 ;
+            hbim:lexicalValue "150." ;
             hbim:propertyName "RiserHeight" ;
             hbim:propertySet "Pset_StairCommon" ;
             hbim:unit "mm" ;
-            hbim:value 1.5e+02 ;
             hbim:valueType "IFCPOSITIVELENGTHMEASURE" ],
-        [ hbim:lexicalValue "4." ;
+        [ rdf:value false ;
+            hbim:lexicalValue ".F." ;
+            hbim:propertyName "IsExternal" ;
+            hbim:propertySet "Pset_StairCommon" ;
+            hbim:valueType "IFCBOOLEAN" ],
+        [ rdf:value 4 ;
+            hbim:lexicalValue "4." ;
             hbim:propertyName "NumberOfRiser" ;
             hbim:propertySet "Pset_StairCommon" ;
             hbim:unit "1" ;
-            hbim:value 4 ;
-            hbim:valueType "IFCCOUNTMEASURE" ],
-        [ hbim:lexicalValue ".F." ;
-            hbim:propertyName "IsExternal" ;
-            hbim:propertySet "Pset_StairCommon" ;
-            hbim:value false ;
-            hbim:valueType "IFCBOOLEAN" ] ;
+            hbim:valueType "IFCCOUNTMEASURE" ] ;
     hbim:ifcStepId "2011" ;
     hbim:ifcTag "902001" ;
     hbim:modelIdentifier "SYN-MODEL-EXAMPLE_Complete" ;
@@ -218,9 +221,10 @@ A floor slab with only a `false` Boolean property. A false flag is not a missing
 ```ttl
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmdig: <http://www.cidoc-crm.org/extensions/crmdig/> .
-@prefix hbim: <https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#> .
+@prefix hbim: <https://w3id.org/ogc/hosted/heritalise/hbim/> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/synthetic/hbim-element/SynGuid000000000000002> a hdto:HC5_Digital_Representation,
@@ -229,10 +233,10 @@ A floor slab with only a `false` Boolean property. A false flag is not a missing
     crm:P1_is_identified_by "SynGuid000000000000002" ;
     hbim:ifcClass "IFCSLAB" ;
     hbim:ifcGlobalId "SynGuid000000000000002" ;
-    hbim:ifcProperty [ hbim:lexicalValue ".F." ;
+    hbim:ifcProperty [ rdf:value false ;
+            hbim:lexicalValue ".F." ;
             hbim:propertyName "LoadBearing" ;
             hbim:propertySet "Pset_SlabCommon" ;
-            hbim:value false ;
             hbim:valueType "IFCBOOLEAN" ] ;
     hbim:ifcTag "902002" ;
     hbim:sourceCategory "Floors" ;
@@ -284,46 +288,46 @@ allOf:
       type: string
       pattern: ^[0-9A-Za-z_$]{22}$
       description: The element's IFC GlobalId (22-character compressed GUID).
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcGlobalId
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/ifcGlobalId
     ifcClass:
       type: string
       minLength: 1
       description: IFC entity class as exported, e.g. `IFCSLAB`.
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcClass
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/ifcClass
     ifcStepId:
       type: string
       minLength: 1
       description: Number of the entity's line in the IFC STEP file, without the leading
         `#`.
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcStepId
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/ifcStepId
     ifcTag:
       type: string
       minLength: 1
       description: The IFC `Tag` attribute. An IFC attribute only, not a native Revit
         identifier.
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcTag
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/ifcTag
     modelIdentifier:
       type: string
       minLength: 1
       description: Identifier of the IFC export the element comes from.
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#modelIdentifier
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/modelIdentifier
     modelSha256:
       type: string
       pattern: ^[0-9a-f]{64}$
       description: SHA-256 digest of the IFC export.
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#modelSha256
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/modelSha256
     sourceCategory:
       type: string
       description: Original category name in the source model, e.g. `Floors`.
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceCategory
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/sourceCategory
     sourceFamilyName:
       type: string
       description: Original family name in the source model.
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceFamilyName
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/sourceFamilyName
     sourceTypeName:
       type: string
       description: Original type name in the source model.
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#sourceTypeName
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/sourceTypeName
     ifcProperties:
       type: array
       description: 'Selected IFC property occurrences, one per property in a property
@@ -341,26 +345,26 @@ allOf:
             type: string
             minLength: 1
             description: Name of the property set, e.g. `Pset_StairCommon`.
-            x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#propertySet
+            x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/propertySet
           propertyName:
             type: string
             minLength: 1
-            x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#propertyName
+            x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/propertyName
           valueType:
             type: string
             minLength: 1
             description: IFC value type, e.g. `IFCBOOLEAN`, `IFCCOUNTMEASURE`.
-            x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#valueType
+            x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/valueType
           value:
             type:
             - number
             - boolean
             description: The value as a number or boolean.
-            x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#value
+            x-jsonld-id: http://www.w3.org/1999/02/22-rdf-syntax-ns#value
           lexicalValue:
             type: string
             description: The value as written in the IFC file, e.g. `.F.` or `150.`.
-            x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#lexicalValue
+            x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/lexicalValue
           unit:
             type:
             - string
@@ -368,17 +372,18 @@ allOf:
             description: Unit symbol from the model's unit definition (`mm` for lengths
               in the sampled model, `1` for counts), or null when the value has no
               unit (Booleans).
-            x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#unit
-      x-jsonld-id: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#ifcProperty
+            x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/unit
+      x-jsonld-id: https://w3id.org/ogc/hosted/heritalise/hbim/ifcProperty
       x-jsonld-container: '@set'
 x-jsonld-prefixes:
-  hbim: https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#
+  hbim: https://w3id.org/ogc/hosted/heritalise/hbim/
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.heritage.hbim-element
   register: https://ogcincubator.github.io/bblocks-heritage/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-10'
 
 ```
 
@@ -886,7 +891,7 @@ Links to the schema:
         "propertySet": "hbim:propertySet",
         "propertyName": "hbim:propertyName",
         "valueType": "hbim:valueType",
-        "value": "hbim:value",
+        "value": "rdf:value",
         "lexicalValue": "hbim:lexicalValue",
         "unit": "hbim:unit"
       },
@@ -908,7 +913,7 @@ Links to the schema:
     "dcat": "http://www.w3.org/ns/dcat#",
     "crmdig": "http://www.cidoc-crm.org/extensions/crmdig/",
     "hdto": "http://isl.ics.forth.gr/ontology/echoes/",
-    "hbim": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#",
+    "hbim": "https://w3id.org/ogc/hosted/heritalise/hbim/",
     "@version": 1.1
   }
 }

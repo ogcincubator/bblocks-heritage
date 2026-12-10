@@ -1,0 +1,33 @@
+
+
+{
+  "itemIdentifier": "ogc.heritage.ontologies.hbim",
+  "name": "HBIM Ontology",
+  "abstract": "Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and schema.org do not.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-10T00:00:00Z",
+  "itemClass": "model",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 16739-1 Industry Foundation Classes (IFC)",
+      "link": "https://standards.buildingsmart.org/IFC/"
+    }
+  ],
+  "tags": [
+    "heritage",
+    "ontology",
+    "hbim",
+    "ifc"
+  ],
+  "group": "Ontologies",
+  "shaclShapes": {},
+  "dateOfLastChange": "2026-12-10",
+  "ontology": "https://ogcincubator.github.io/bblocks-heritage/build/annotated/heritage/ontologies/hbim/ontology.ttl",
+  "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/ontologies/hbim/",
+  "validationPassed": true,
+  "description": "# HBIM Ontology\n\nThe terms that [`hbim-element`](bblocks://ogc.heritage.hbim-element) needs and that no published\nvocabulary provides. Ontology IRI: `https://w3id.org/ogc/hosted/heritalise/hbim`. Terms use slash\nIRIs under it, for example `https://w3id.org/ogc/hosted/heritalise/hbim/ifcGlobalId`.\n\n## What it reuses instead of defining\n\n| Need | Reused term |\n|---|---|\n| Typed value of an IFC property occurrence | `rdf:value` |\n| Element identifier | `hbim:ifcGlobalId` is a sub-property of `crm:P1_is_identified_by` |\n\n## What it defines\n\nOne class, `IfcPropertyOccurrence`, and these properties (`unit` is the unit symbol from the model, such as `mm`, and is absent for values without a unit): `ifcGlobalId`, `ifcClass`, `ifcStepId`,\n`ifcTag`, `modelIdentifier`, `modelSha256`, `sourceCategory`, `sourceFamilyName`, `sourceTypeName`,\n`ifcProperty`, `propertySet`, `propertyName`, `valueType`, `lexicalValue`, `unit`. Each one carries `rdfs:isDefinedBy` pointing\nat the ontology, which the [HERITALISE Catalog](bblocks://ogc.heritage.catalog) groups with the other\nHERITALISE ontologies.\n\n`ifcClass` keeps the exported string (`IFCSLAB`). Resolving it to an ifcOWL or buildingSMART ontology\nclass is possible but depends on the IFC schema version of each export, so it is left out for now.\n",
+  "annotatedSchema": null,
+  "gitRepository": "https://github.com/ogcincubator/bblocks-heritage",
+  "gitPath": "_sources/ontologies/hbim"
+}

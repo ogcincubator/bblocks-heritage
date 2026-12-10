@@ -1,0 +1,115 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix hbim: <https://w3id.org/ogc/hosted/heritalise/hbim/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+hbim:ifcClass a owl:DatatypeProperty ;
+    rdfs:label "IFC class"@en ;
+    rdfs:comment "The IFC entity class of the element as exported, for example IFCSLAB. Kept as the exported string; it is not resolved to an IFC ontology class."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:ifcGlobalId a owl:DatatypeProperty ;
+    rdfs:label "IFC GlobalId"@en ;
+    rdfs:comment "The 22-character compressed GUID that identifies an element in an IFC model. A specialisation of CIDOC-CRM P1 is identified by that keeps the IFC GlobalId distinguishable from other identifiers of the same element."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf crm:P1_is_identified_by .
+
+hbim:ifcProperty a owl:ObjectProperty ;
+    rdfs:label "IFC property"@en ;
+    rdfs:comment "Links an element to one occurrence of an IFC property read from the model."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range hbim:IfcPropertyOccurrence .
+
+hbim:ifcStepId a owl:DatatypeProperty ;
+    rdfs:label "IFC STEP line number"@en ;
+    rdfs:comment "Number of the element's line in the IFC STEP file, without the leading #. Only meaningful within one export."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:ifcTag a owl:DatatypeProperty ;
+    rdfs:label "IFC tag"@en ;
+    rdfs:comment "The IFC Tag attribute of the element. It is an IFC attribute only, not a native identifier of the authoring tool."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:lexicalValue a owl:DatatypeProperty ;
+    rdfs:label "lexical value"@en ;
+    rdfs:comment "The value as written in the IFC file, for example .F. or 150. Kept next to the typed value so a consumer can recover exactly what the model said."@en ;
+    rdfs:domain hbim:IfcPropertyOccurrence ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:modelIdentifier a owl:DatatypeProperty ;
+    rdfs:label "model identifier"@en ;
+    rdfs:comment "Identifier of the IFC export the element comes from."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:modelSha256 a owl:DatatypeProperty ;
+    rdfs:label "model SHA-256"@en ;
+    rdfs:comment "SHA-256 digest of the IFC export the element comes from, as 64 lowercase hexadecimal characters."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:propertyName a owl:DatatypeProperty ;
+    rdfs:label "property name"@en ;
+    rdfs:comment "Name of the IFC property, for example RiserHeight."@en ;
+    rdfs:domain hbim:IfcPropertyOccurrence ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:propertySet a owl:DatatypeProperty ;
+    rdfs:label "property set"@en ;
+    rdfs:comment "Name of the IFC property set the property belongs to, for example Pset_StairCommon."@en ;
+    rdfs:domain hbim:IfcPropertyOccurrence ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:sourceCategory a owl:DatatypeProperty ;
+    rdfs:label "source category"@en ;
+    rdfs:comment "Original category name of the element in the source model, for example Floors."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:sourceFamilyName a owl:DatatypeProperty ;
+    rdfs:label "source family name"@en ;
+    rdfs:comment "Original family name of the element in the source model."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:sourceTypeName a owl:DatatypeProperty ;
+    rdfs:label "source type name"@en ;
+    rdfs:comment "Original type name of the element in the source model."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:unit a owl:DatatypeProperty ;
+    rdfs:label "unit"@en ;
+    rdfs:comment "Unit symbol of the value from the model's unit definition, for example mm for lengths or 1 for counts. Absent when the value has no unit, such as a Boolean."@en ;
+    rdfs:domain hbim:IfcPropertyOccurrence ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:valueType a owl:DatatypeProperty ;
+    rdfs:label "IFC value type"@en ;
+    rdfs:comment "The IFC value type of the property, for example IFCBOOLEAN or IFCCOUNTMEASURE."@en ;
+    rdfs:domain hbim:IfcPropertyOccurrence ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> ;
+    rdfs:range xsd:string .
+
+hbim:IfcPropertyOccurrence a owl:Class ;
+    rdfs:label "IFC property occurrence"@en ;
+    rdfs:comment "One occurrence of an IFC property on an element: the property set it belongs to, the property name, the IFC value type, the typed value and the value as written in the IFC file. Its typed value uses rdf:value."@en ;
+    rdfs:isDefinedBy <https://w3id.org/ogc/hosted/heritalise/hbim> .
+
+<https://w3id.org/ogc/hosted/heritalise/hbim> a owl:Ontology ;
+    dct:description "Terms for describing an element exported from a heritage BIM (HBIM) model through IFC: its IFC identity, the source model it comes from, the original category, family and type labels, and the property occurrences read from the IFC file. It only defines what no published vocabulary covers; identifiers, names, values and units reuse CIDOC-CRM and schema.org."@en ;
+    dct:license <https://www.apache.org/licenses/LICENSE-2.0> ;
+    dct:title "HBIM terms"@en ;
+    rdfs:seeAlso <https://standards.buildingsmart.org/IFC/> ;
+    owl:versionInfo "0.1" .
+

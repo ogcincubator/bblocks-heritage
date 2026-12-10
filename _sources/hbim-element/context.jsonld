@@ -1,7 +1,8 @@
 {
   "@context": {
-    "hbim": "https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#",
+    "hbim": "https://w3id.org/ogc/hosted/heritalise/hbim/",
     "dct": "http://purl.org/dc/terms/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "ifcGlobalId": "hbim:ifcGlobalId",
     "ifcClass": "hbim:ifcClass",
     "ifcStepId": "hbim:ifcStepId",
@@ -18,7 +19,7 @@
         "propertySet": "hbim:propertySet",
         "propertyName": "hbim:propertyName",
         "valueType": "hbim:valueType",
-        "value": "hbim:value",
+        "value": "rdf:value",
         "lexicalValue": "hbim:lexicalValue",
         "unit": "hbim:unit"
       }

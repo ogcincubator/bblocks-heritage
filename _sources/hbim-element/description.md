@@ -30,6 +30,8 @@ model said.
 
 ## Vocabulary
 
-The `hbim:` terms use a provisional namespace under the register's own base URL; they do not resolve yet.
-No published vocabulary covers an IFC element together with its original category/family/type labels and
-property occurrences in this shape. Replace with ifcOWL or a published term set if one fits.
+The `hbim:` terms are defined by the [HBIM Ontology](bblocks://ogc.heritage.ontologies.hbim), published at
+`https://w3id.org/ogc/hosted/heritalise/hbim`. Where a published term fits, it is used instead:
+the identifier is also a `crm:P1_is_identified_by` (`hbim:ifcGlobalId` is a sub-property of it), and the
+value of an IFC property occurrence is `rdf:value`. The IFC class stays a
+string; no published vocabulary resolves it independently of the IFC schema version.

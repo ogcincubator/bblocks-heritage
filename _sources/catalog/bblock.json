@@ -1,0 +1,11 @@
+{
+  "name": "HERITALISE Catalog",
+  "abstract": "A DCAT catalog that groups the ontologies defined by HERITALISE, so that a linked data viewer can show Catalog, Ontology, Class and Property.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-10T00:00:00Z",
+  "itemClass": "model",
+  "version": "0.1",
+  "dependsOn": ["bblocks://ogc.heritage.ontologies.hbim"],
+  "tags": ["heritage", "catalog", "dcat"],
+  "group": "Ontologies"
+}

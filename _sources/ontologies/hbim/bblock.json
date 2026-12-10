@@ -1,0 +1,16 @@
+{
+  "name": "HBIM Ontology",
+  "abstract": "Terms for describing an element exported from a heritage BIM model through IFC: its IFC identity, source model, original category, family and type labels, and property occurrences. Only covers what CIDOC-CRM and schema.org do not.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-10T00:00:00Z",
+  "itemClass": "model",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 16739-1 Industry Foundation Classes (IFC)",
+      "link": "https://standards.buildingsmart.org/IFC/"
+    }
+  ],
+  "tags": ["heritage", "ontology", "hbim", "ifc"],
+  "group": "Ontologies"
+}

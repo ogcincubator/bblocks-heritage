@@ -1,6 +1,7 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix hdto: <http://isl.ics.forth.gr/ontology/echoes/> .
-@prefix hbim: <https://ogcincubator.github.io/bblocks-heritage/vocab/hbim#> .
+@prefix hbim: <https://w3id.org/ogc/hosted/heritalise/hbim/> .
 
 # An HBIM element has exactly one IFC GlobalId and one IFC class.
 <#HbimElementShape>
@@ -29,4 +30,4 @@
     sh:property [ sh:path hbim:propertySet ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path hbim:propertyName ; sh:minCount 1 ; sh:maxCount 1 ] ;
     sh:property [ sh:path hbim:valueType ; sh:minCount 1 ; sh:maxCount 1 ] ;
-    sh:property [ sh:path hbim:value ; sh:minCount 1 ; sh:maxCount 1 ] .
+    sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ] .

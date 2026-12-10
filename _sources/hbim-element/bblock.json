@@ -22,5 +22,8 @@
     "ifc"
   ],
   "group": "Digital representation profiles",
-  "isProfileOf": "bblocks://ogc.heritage.digital-representation"
+  "isProfileOf": "bblocks://ogc.heritage.digital-representation",
+  "dependsOn": [
+    "bblocks://ogc.heritage.ontologies.hbim"
+  ]
 }

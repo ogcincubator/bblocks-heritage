@@ -383,14 +383,14 @@
     dct:format "text/turtle" ;
     prov:wasAttributedTo _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2026-12-10T11:03:59.134466"^^xsd:dateTime ;
-            prov:startedAtTime "2026-12-10T11:03:58.818640"^^xsd:dateTime ;
+            prov:endedAtTime "2026-12-10T11:43:09.980319"^^xsd:dateTime ;
+            prov:startedAtTime "2026-12-10T11:43:09.488437"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
                     dct:format "application/yaml" ;
                     rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ],
                 [ a prov:Entity ;
                     dct:format "application/json" ;
-                    dct:hasVersion "git:2ce2b38c4b6a8ddbca1aa09cb71dc3c2b88a1968" ;
+                    dct:hasVersion "git:5cb13e0f9caea0b7becf5a2ac2d06a690c86b724" ;
                     rdfs:seeAlso <https://ogcincubator.github.io/bblocks-heritage/build/register.json> ] ;
             prov:wasAssociatedWith _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ] .
 
@@ -2670,7 +2670,7 @@ heritage domain, building on CIDOC-CRM, PROV-O, SOSA/SSN, EDM and DCAT. It origi
 standards profiling work of the [HERITALISE](https://heritalise.eu) project (deliverables D8.1
 and D8.2), but is intended as a general-purpose register usable beyond that project.
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:modified "2026-12-10T11:03:14.284779"^^xsd:dateTime ;
+    dct:modified "2026-12-10T11:42:32.511155"^^xsd:dateTime ;
     owl:imports <https://ogcincubator.github.io/bblock-prov-schema/build/register.json>,
         <https://ogcincubator.github.io/bblocks-skos/build/register.json>,
         <https://ogcincubator.github.io/geodcat-ogcapi-records/build/register.json>,

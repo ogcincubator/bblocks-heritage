@@ -3,7 +3,7 @@
   "name": "Cultural Heritage Building Blocks",
   "abstract": "Reusable OGC Building Blocks for modelling cultural heritage data, covering heritage objects,\ndigital representations, provenance, sensor observations and dataset metadata.\n",
   "description": "This register defines reusable, machine-readable specification components for the cultural\nheritage domain, building on CIDOC-CRM, PROV-O, SOSA/SSN, EDM and DCAT. It originated from the\nstandards profiling work of the [HERITALISE](https://heritalise.eu) project (deliverables D8.1\nand D8.2), but is intended as a general-purpose register usable beyond that project.\n",
-  "modified": "2026-12-10T11:03:14.284779",
+  "modified": "2026-12-10T11:42:32.511155",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "4065de2c4e01c848710649f7c39631b6684feb91",
@@ -72,13 +72,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/aggregation/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/aggregation/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/aggregation/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/aggregation/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -113,13 +113,13 @@
       "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/ontologies/hbim/",
       "validationPassed": true,
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/ontologies/hbim/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/ontologies/hbim/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/ontologies/hbim/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -187,13 +187,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/heritage-digital-twin/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-digital-twin/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/heritage-digital-twin/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-digital-twin/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -253,13 +253,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/heritage-object/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-object/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/heritage-object/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-object/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -325,13 +325,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/heritage-proposition-set/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-proposition-set/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/heritage-proposition-set/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-proposition-set/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -392,13 +392,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/historical-statement/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/historical-statement/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/historical-statement/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/historical-statement/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -455,13 +455,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/monitoring-threshold/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/monitoring-threshold/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/monitoring-threshold/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/monitoring-threshold/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -533,13 +533,13 @@
         }
       ],
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/pilots/venaria/exchange-dataset/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/pilots/venaria/exchange-dataset/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/pilots/venaria/exchange-dataset/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -592,13 +592,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/source-carrier/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/source-carrier/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/source-carrier/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/source-carrier/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -672,13 +672,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/digital-representation/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/digital-representation/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/digital-representation/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/digital-representation/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -741,13 +741,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/actor/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/actor/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/actor/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/actor/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -784,13 +784,13 @@
       "sourceFiles": "https://ogcincubator.github.io/bblocks-heritage/_sources/catalog/",
       "validationPassed": true,
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/catalog/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/catalog/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/catalog/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -849,13 +849,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/human-made-object/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/human-made-object/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/human-made-object/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/human-made-object/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -920,13 +920,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/natural-specimen/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/natural-specimen/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/natural-specimen/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/natural-specimen/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -997,13 +997,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/archival-document/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/archival-document/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/archival-document/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/archival-document/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1069,13 +1069,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/audiovisual-resource/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/audiovisual-resource/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/audiovisual-resource/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/audiovisual-resource/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1156,13 +1156,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/derived-survey-product/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/derived-survey-product/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/derived-survey-product/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/derived-survey-product/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1243,13 +1243,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/digital-surrogate/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/digital-surrogate/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/digital-surrogate/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/digital-surrogate/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1318,13 +1318,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/fabrication-output/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/fabrication-output/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/fabrication-output/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/fabrication-output/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1388,13 +1388,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/hbim-element/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/hbim-element/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/hbim-element/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/hbim-element/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1467,13 +1467,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/three-d-model/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/three-d-model/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/three-d-model/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/three-d-model/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1532,13 +1532,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/virtual-reconstruction/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/virtual-reconstruction/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/virtual-reconstruction/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/virtual-reconstruction/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1612,13 +1612,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/event/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/event/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/event/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/event/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1685,13 +1685,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/device/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/device/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/device/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/device/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1758,13 +1758,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/software-agent/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/software-agent/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/software-agent/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/software-agent/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1827,13 +1827,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/place/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/place/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/place/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/place/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1918,13 +1918,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/oral-history/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/oral-history/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/oral-history/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/oral-history/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1986,13 +1986,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/monitoring-point/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/monitoring-point/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/monitoring-point/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/monitoring-point/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2062,13 +2062,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/observation/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/observation/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/observation/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/observation/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2141,13 +2141,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/heritage-site/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-site/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/heritage-site/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-site/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2211,13 +2211,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/historical-place/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/historical-place/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/historical-place/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/historical-place/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2280,13 +2280,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/route/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/route/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/route/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/route/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2359,13 +2359,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/condition-assessment/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/condition-assessment/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/condition-assessment/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/condition-assessment/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2451,13 +2451,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/digital-representation-feature/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/digital-representation-feature/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/digital-representation-feature/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/digital-representation-feature/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2531,13 +2531,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/heritage-object-feature/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-object-feature/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/heritage-object-feature/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/heritage-object-feature/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2610,13 +2610,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/surface/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/surface/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/surface/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/surface/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2714,13 +2714,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/survey-dataset/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/survey-dataset/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/survey-dataset/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/survey-dataset/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2794,13 +2794,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/architectural-space/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/architectural-space/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/architectural-space/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/architectural-space/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2873,13 +2873,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/building/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/building/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/building/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/building/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2984,13 +2984,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/ogcincubator/bblocks-heritage/blob/master/build/tests/heritage/pilots/venaria/heritage-bundle/",
       "documentation": {
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/pilots/venaria/heritage-bundle/index.md"
-        },
         "json-full": {
           "mediatype": "application/json",
           "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/json-full/heritage/pilots/venaria/heritage-bundle/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://ogcincubator.github.io/bblocks-heritage/build/generateddocs/markdown/heritage/pilots/venaria/heritage-bundle/index.md"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",

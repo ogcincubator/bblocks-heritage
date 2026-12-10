@@ -13,8 +13,8 @@ Validation passed
 === SHACL ===
 Error processing closure source ../../examples/referenced-objects-closure.ttl: <urlopen error [Errno 2] No such file or directory: 'examples/referenced-objects-closure.ttl'> - SHACL validation will run against an incomplete closure graph
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
- - https://www.w3.org/ns/prov-o
  - https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/ontology/ontology.ttl
+ - https://www.w3.org/ns/prov-o
 Validation result for _sources/survey-dataset/shapes.shacl: no results
 Focus nodes for _sources/survey-dataset/shapes.shacl:
  - Shape <file:///github/workspace/_sources/survey-dataset/shapes.shacl#SurveyDatasetShape>/sh:or/rdf:first/sh:not: *none*

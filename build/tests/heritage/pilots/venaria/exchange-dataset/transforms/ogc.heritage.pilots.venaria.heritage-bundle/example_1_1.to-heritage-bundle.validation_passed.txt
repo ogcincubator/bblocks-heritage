@@ -13,9 +13,9 @@ Validation passed
 === SHACL ===
 Error processing closure source ../../examples/referenced-objects-closure.ttl: <urlopen error [Errno 2] No such file or directory: 'examples/referenced-objects-closure.ttl'> - SHACL validation will run against an incomplete closure graph
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
- - /github/workspace/_sources/ontologies/hbim/ontology.ttl
- - https://www.w3.org/ns/prov-o
  - https://ogcincubator.github.io/topo-feature/build/annotated/geo/topo/ontology/ontology.ttl
+ - https://www.w3.org/ns/prov-o
+ - /github/workspace/_sources/ontologies/hbim/ontology.ttl
 Validation result for _sources/architectural-space/shapes.shacl: no results
 Focus nodes for _sources/architectural-space/shapes.shacl:
  - Shape <file:///github/workspace/_sources/architectural-space/shapes.shacl#ArchitecturalSpaceShape>: <https://example.org/pilots/venaria/documents/syn-doc-0002>,<https://example.org/pilots/venaria/documents/syn-doc-0003>,<https://example.org/pilots/venaria/managed_objects/SYN-OBJECT-0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0001>,<https://example.org/pilots/venaria/spaces/L1-SYN0002>,<https://example.org/pilots/venaria/spaces/L1-SYN0003>

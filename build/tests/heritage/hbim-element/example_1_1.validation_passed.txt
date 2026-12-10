@@ -12,8 +12,8 @@ Validation passed
 
 === SHACL ===
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
- - /github/workspace/_sources/ontologies/hbim/ontology.ttl
  - https://www.w3.org/ns/prov-o
+ - /github/workspace/_sources/ontologies/hbim/ontology.ttl
 Validation result for _sources/hbim-element/shapes.shacl: no results
 Focus nodes for _sources/hbim-element/shapes.shacl:
  - Shape <file:///github/workspace/_sources/hbim-element/shapes.shacl#HbimElementShape>: <https://example.org/synthetic/hbim-element/SynGuid000000000000001>

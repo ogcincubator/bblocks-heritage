@@ -39,7 +39,7 @@
       "acquisitionMethod": "UAV-photogrammetry",
       "acquisitionDate": "2025-06-10",
       "equipment": "DJI Matrice 300 RTK with Zenmuse P1",
-      "crs": "https://www.opengis.net/def/crs/EPSG/0/32633",
+      "crs": "https://www.opengis.net/def/crs/EPSG/0/25833",
       "density": "3 cm/pixel ground sampling distance",
       "accuracy": "\u00b15 cm",
       "processingHistory": "Processed in Agisoft Metashape 2.1 at medium quality: dense point cloud \u2192 mesh \u2192 texture. 42 GCPs used."
